@@ -6,7 +6,7 @@
 <?import javafx.geometry.*?>
 
 <StackPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="com.msservices.geopolitik.controllers.MarketConfirmControllers"
+           fx:controller="com.msservices.geopolitik.controllers.weapons.MarketConfirmControllers"
            stylesheets="/com/msservices/geopolitik/styles/weaponsStyles/marketConfirmStyles.css">
 
     <VBox spacing="15" styleClass="panel-confirmar" maxWidth="360">

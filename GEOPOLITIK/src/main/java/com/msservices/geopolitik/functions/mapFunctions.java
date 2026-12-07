@@ -10,7 +10,6 @@ import static com.msservices.geopolitik.init.loadMap.getMapWidth;
 public class mapFunctions {
 
     public static double getColor(int x, int y){
-        System.out.println((int) getMapColors()[y * getMapWidth() + x]);
         return (int) getMapColors()[y * getMapWidth() + x];
     }
 

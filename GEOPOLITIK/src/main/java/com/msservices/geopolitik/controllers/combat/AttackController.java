@@ -1,4 +1,4 @@
-package com.msservices.geopolitik.controllers;
+package com.msservices.geopolitik.controllers.combat;
 
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.attackQueries;

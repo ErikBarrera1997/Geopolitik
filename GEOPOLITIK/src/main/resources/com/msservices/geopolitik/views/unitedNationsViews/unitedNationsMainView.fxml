@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.unitedNations.unitedNationsMainController"
+            minWidth="600" minHeight="450"
+            stylesheets="/com/msservices/geopolitik/styles/unitedNationsStyles/unitedNationsMainStyles.css">
+
+    <top>
+        <MenuBar fx:id="topMenuBar">
+            <Menu text="Comercio internacional"/>
+            <Menu text="Sanciones"/>
+            <Menu text="Asamblea"/>
+            <Menu text="Conflictos"/>
+        </MenuBar>
+    </top>
+
+    <center>
+        <VBox spacing="12" alignment="TOP_CENTER" styleClass="main-container">
+
+            <!-- Encabezado -->
+            <HBox alignment="CENTER" spacing="10">
+                <Label fx:id="unIcon" prefWidth="50" prefHeight="50" styleClass="un-icon"/>
+                <Label fx:id="titleLabel" text="Naciones Unidas" styleClass="title-label"/>
+            </HBox>
+
+            <!-- Carrusel de resoluciones -->
+            <HBox fx:id="resolutionCarousel" alignment="CENTER" spacing="15" styleClass="carousel-container">
+                <Label fx:id="carouselItem1" prefWidth="140" prefHeight="70" styleClass="carousel-item"/>
+                <Label fx:id="carouselItem2" prefWidth="140" prefHeight="70" styleClass="carousel-item"/>
+                <Label fx:id="carouselItem3" prefWidth="140" prefHeight="70" styleClass="carousel-item"/>
+                <Label fx:id="carouselItem4" prefWidth="140" prefHeight="70" styleClass="carousel-item"/>
+                <Label fx:id="carouselItem5" prefWidth="140" prefHeight="70" styleClass="carousel-item"/>
+            </HBox>
+
+            <!-- Lista de resoluciones -->
+            <ScrollPane prefWidth="700" prefHeight="350" fitToWidth="true" fitToHeight="true">
+                <VBox fx:id="resolutionList" spacing="3" styleClass="lista-resoluciones" fillWidth="true"/>
+            </ScrollPane>
+
+            <!-- Botón inferior -->
+            <HBox alignment="CENTER_RIGHT" prefWidth="700">
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="backButton" text="Atrás" styleClass="boton-atras"/>
+            </HBox>
+
+        </VBox>
+    </center>
+</BorderPane>

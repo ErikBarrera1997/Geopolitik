@@ -6,7 +6,7 @@
 <?import javafx.geometry.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.msservices.geopolitik.controllers.NewsController"
+            fx:controller="com.msservices.geopolitik.controllers.news.NewsController"
             stylesheets="/com/msservices/geopolitik/styles/newsStyles.css">
 
     <center>

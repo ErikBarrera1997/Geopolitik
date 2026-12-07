@@ -1,4 +1,4 @@
-package com.msservices.geopolitik.controllers;
+package com.msservices.geopolitik.controllers.news;
 
 import com.msservices.geopolitik.interfaces.interaction;
 import javafx.fxml.FXML;
