@@ -1,9 +1,12 @@
-package com.msservices.geopolitik.controllers;
+package com.msservices.geopolitik.controllers.main;
 
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.connection.queries.countryQueries.Country;
 import com.msservices.geopolitik.connection.queries.countryQueries.CountryResources;
+import com.msservices.geopolitik.controllers.country.CountryViewControllers;
+import com.msservices.geopolitik.controllers.population.PopulationController;
+import com.msservices.geopolitik.controllers.mainMenuBar.WarMinisterController;
 import com.msservices.geopolitik.functions.mapFunctions;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.init.loadMap;
@@ -339,6 +342,22 @@ public class MenuController {
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());
             stage.setTitle("Investigación");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void openUnitedNations() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/unitedNationsViews/unitedNationsMainView.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(imagenPrincipal.getScene().getWindow());
+            stage.setTitle("Naciones Unidas");
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {

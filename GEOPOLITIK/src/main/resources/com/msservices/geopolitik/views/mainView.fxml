@@ -7,7 +7,7 @@
 <?import javafx.geometry.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.msservices.geopolitik.controllers.MenuController"
+            fx:controller="com.msservices.geopolitik.controllers.main.MenuController"
             minWidth="800" minHeight="500">
     <stylesheets>
         /com/msservices/geopolitik/styles/mainViewStyles.css
@@ -20,7 +20,9 @@
                 <MenuItem text="Fuerzas armadas" onAction="#openWarMinister"/>
             </Menu>
             <Menu text="Ministro de economía"/>
-            <Menu text="Mundo"/>
+            <Menu text="Mundo">
+                <MenuItem text="Naciones Unidas" onAction="#openUnitedNations"/>
+            </Menu>
             <Menu text="Trucos"/>
             <Menu text="Ayuda"/>
         </MenuBar>

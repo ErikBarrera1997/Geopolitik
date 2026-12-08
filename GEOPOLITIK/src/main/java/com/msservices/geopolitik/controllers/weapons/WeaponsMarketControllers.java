@@ -1,4 +1,4 @@
-package com.msservices.geopolitik.controllers;
+package com.msservices.geopolitik.controllers.weapons;
 
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.init.loadWeapons;

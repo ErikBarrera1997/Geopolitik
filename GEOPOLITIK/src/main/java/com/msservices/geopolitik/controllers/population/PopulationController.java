@@ -1,4 +1,4 @@
-package com.msservices.geopolitik.controllers;
+package com.msservices.geopolitik.controllers.population;
 
 import com.msservices.geopolitik.init.loadFlags;
 import com.msservices.geopolitik.interfaces.interaction;

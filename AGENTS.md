@@ -59,10 +59,14 @@ Note `matchs/match.json` lives at the repo root while `data/` lives under `GEOPO
 
 Query classes take a `Connection` in the constructor; they are never singletons and get instantiated per controller.
 
+## Controller packages
+
+`controllers/` is grouped one folder per flow, mirroring the views: `main/` (menu shell), `mainMenuBar/` (flows opened from the `MenuBar`), `country/`, `combat/`, `diplomacy/`, `weapons/`, `laboratory/`, `news/`, `population/`, `production/`, `unitedNations/`. When moving a controller, update its `package`, every `import` that references it, and the `fx:controller` attribute of each FXML it serves. `mainMenuBar/WarMinisterController` is the only controller moved out of `main/` and is wired from the `Ministro de guerra > Fuerzas armadas` menu item.
+
 ## FXML conventions
 
-- Views in `views/`, grouped into `combatViews/`, `countryViews/`, `diplomacyViews/`, `weaponsViews/`. Resources live under `src/main/resources/com/msservices/geopolitik/`.
-- CSS is in `styles/`, usually a subdirectory (`combatStyles/`, `countryStyles/`, `diplomacyStyles/`, `laboratoryStyles/`, `weaponsStyles/`) but sometimes flat (`newsStyles.css`, `populationStyles.css`, `warMinisterStyles.css`, `mainViewStyles.css`). Match the existing file, don't reorganize.
+- Views in `views/`, grouped into `combatViews/`, `countryViews/`, `diplomacyViews/`, `productionViews/`, `unitedNationsViews/`, `weaponsViews/`. Resources live under `src/main/resources/com/msservices/geopolitik/`.
+- CSS is in `styles/`, usually a subdirectory (`combatStyles/`, `countryStyles/`, `diplomacyStyles/`, `laboratoryStyles/`, `unitedNationsStyles/`, `weaponsStyles/`) but sometimes flat (`newsStyles.css`, `populationStyles.css`, `warMinisterStyles.css`, `mainViewStyles.css`). Match the existing file, don't reorganize.
 - FXML is only the skeleton. **Lists are empty `VBox`/`FlowPane` containers with an `fx:id`; rows are built imperatively in the controller.** Follow this, don't add `ListView`/`TableView`.
 - Row construction lives in a `crearFila`/`buildRow` helper that applies CSS classes from a string constants pool.
 - Escape `$` in FXML `text` attributes: `text="\$000000000"`. A leading `$` is parsed as a property binding and blows up at load.
@@ -73,6 +77,14 @@ Query classes take a `Connection` in the constructor; they are never singletons 
 `MenuController` has one `openX()` method per modal dialog: `FXMLLoader` (absolute classpath resource) + `new Stage()` + `initModality(Modality.APPLICATION_MODAL)` + `initOwner(<ImageView>.getScene().getWindow())` + `stage.showAndWait()`. Data reaches the new controller through a public setter called on the instance from `loader.getController()`, because FXML instantiates controllers with a no-arg constructor. Add a setter rather than trying to inject.
 
 Controllers implement `interfaces.interaction` (`goBack()`/`goAhead()`); `goBack()` conventionally closes the stage.
+
+## MenuBar flows
+
+`mainView.fxml` has one `Menu` per menu-bar flow (`Partida`, `Ministro de guerra`, `Ministro de economía`, `Mundo`, `Trucos`, `Ayuda`). Each entry is a `Menu` with `MenuItem` children doing the work (`Ministro de guerra > Fuerzas armadas` → `#openWarMinister`, `Mundo > Naciones Unidas` → `#openUnitedNations`). A `Menu` itself never fires `onAction`, so don't wire behavior directly on one.
+
+`onAction="#handler"` resolves against the controller's public methods **and its `@FXML`-annotated non-public ones**; a `private` handler without `@FXML` makes `mainView.fxml` fail to load with "Error resolving onAction". Annotate it.
+
+`openUnitedNations()` loads `views/unitedNationsViews/unitedNationsMainView.fxml` (`controllers/unitedNations/unitedNationsMainController`, stylesheet `styles/unitedNationsStyles/unitedNationsMainStyles.css`) as an application-modal stage, like every other `openX()`. The view is a static shell for now: the carousel labels and `resolutionList` (a `VBox`) have no data source and there are no UN queries; `backButton` only closes the stage. Its styles follow the `countryView` palette (green panels, parchment lists, gold buttons).
 
 ## Schema gotchas
 

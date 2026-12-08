@@ -1,4 +1,4 @@
-package com.msservices.geopolitik.controllers;
+package com.msservices.geopolitik.controllers.diplomacy;
 
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.diplomacyQueries.CountryDiplomacyStatus;

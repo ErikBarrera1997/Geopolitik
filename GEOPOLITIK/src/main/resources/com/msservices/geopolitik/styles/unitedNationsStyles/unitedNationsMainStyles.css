@@ -1,0 +1,149 @@
+/* Estilo general */
+.root {
+    -fx-font-family: "Georgia";
+    -fx-background-color: #2e4e2e;
+}
+
+/* Barra de menu */
+.menu-bar {
+    -fx-background-color: linear-gradient(to bottom, #3e5e3e, #2e4e2e);
+    -fx-padding: 2 5;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 0 0 1 0;
+}
+.menu-bar .menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 3;
+    -fx-background-insets: 0;
+    -fx-padding: 4 10;
+}
+.menu-bar .menu .label {
+    -fx-text-fill: #f0ead0;
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+}
+.menu-bar .menu:hover {
+    -fx-background-color: linear-gradient(to bottom, #5a7a4a, #4a6a3a);
+    -fx-background-radius: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, 1);
+}
+.menu-bar .menu:hover .label {
+    -fx-text-fill: #fffde0;
+}
+
+/* Panel principal */
+.main-container {
+    -fx-background-color: #3a5a3a;
+    -fx-padding: 20;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 1, 1);
+}
+
+/* Icono de la ONU */
+.un-icon {
+    -fx-background-color: #d9c97a;
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
+}
+
+/* Titulo */
+.title-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f0ead0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 3, 0, 1, 1);
+}
+
+/* Carrusel de resoluciones */
+.carousel-container {
+    -fx-background-color: #c4b06a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
+}
+.carousel-item {
+    -fx-background-color: #d9c97a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-text-fill: #1a3a1a;
+    -fx-font-size: 13px;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
+}
+.carousel-item:hover {
+    -fx-background-color: #b8a45e;
+    -fx-cursor: hand;
+}
+
+/* Lista de resoluciones */
+.lista-resoluciones {
+    -fx-background-color: #d9c97a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 5;
+    -fx-spacing: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
+}
+.lista-resoluciones .label {
+    -fx-text-fill: #1a3a1a;
+    -fx-font-size: 13px;
+}
+
+/* Filas de resoluciones */
+.fila-resolucion {
+    -fx-background-color: #c4b06a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 4 6;
+    -fx-cursor: hand;
+}
+.fila-resolucion:hover {
+    -fx-background-color: #b8a45e;
+}
+.fila-resolucion:pressed {
+    -fx-background-color: #a8944e;
+}
+
+/* ScrollPane general */
+.scroll-pane {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+}
+
+/* Boton atras */
+.boton-atras {
+    -fx-background-color: linear-gradient(to bottom, #c49a3a, #a8842a);
+    -fx-text-fill: #1a3a1a;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8 24;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
+}
+.boton-atras:hover {
+    -fx-background-color: linear-gradient(to bottom, #d4aa4a, #b8943a);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 1, 1);
+}
+.boton-atras:pressed {
+    -fx-background-color: linear-gradient(to bottom, #a8842a, #987420);
+}

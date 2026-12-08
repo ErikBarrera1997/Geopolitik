@@ -1,5 +1,6 @@
-package com.msservices.geopolitik.controllers;
+package com.msservices.geopolitik.controllers.country;
 
+import com.msservices.geopolitik.controllers.combat.AttackController;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.provinceQueries.ProvinceData;
 import com.msservices.geopolitik.connection.queries.defenseQueries.ProvinceDefense;

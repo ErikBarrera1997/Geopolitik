@@ -7,7 +7,7 @@
 <?import javafx.geometry.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.msservices.geopolitik.controllers.AttackController"
+            fx:controller="com.msservices.geopolitik.controllers.combat.AttackController"
             stylesheets="/com/msservices/geopolitik/styles/combatStyles/attackStyles.css">
 
     <center>
