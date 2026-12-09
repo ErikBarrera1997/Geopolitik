@@ -119,7 +119,7 @@ public class WeaponsMarketControllers implements interaction {
         nameLabel.setWrapText(true);
         nameLabel.setAlignment(Pos.CENTER);
 
-        Label costLabel = new Label("$" + String.format("%.0f", loadWeapons.getWeaponCost(index)));
+        Label costLabel = new Label("$" + com.msservices.geopolitik.i18n.I18n.formatNumber(loadWeapons.getWeaponCost(index), 0));
         costLabel.setStyle("-fx-text-fill: #d9c97a; -fx-font-size: 9px;");
         costLabel.setAlignment(Pos.CENTER);
 
@@ -241,7 +241,7 @@ public class WeaponsMarketControllers implements interaction {
         if (cartIndices.isEmpty()) return;
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/weaponsViews/marketConfirmView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/weaponsViews/marketConfirmView.fxml"));
             Parent root = loader.load();
             MarketConfirmControllers controller = loader.getController();
 

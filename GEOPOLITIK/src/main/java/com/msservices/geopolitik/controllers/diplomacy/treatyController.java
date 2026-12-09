@@ -111,7 +111,7 @@ public class treatyController implements interaction {
     private void loadMoney() {
         countryQueries queries = new countryQueries(DatabaseConnection.getInstance().getConnection());
         double money = queries.getCountryMoney(sourceCountryId);
-        moneyLabel.setText("$" + String.format("%.0f", money));
+        moneyLabel.setText("$" + com.msservices.geopolitik.i18n.I18n.formatNumber(money, 0));
     }
 
     private void loadFlags() {

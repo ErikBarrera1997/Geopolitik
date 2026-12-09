@@ -115,7 +115,7 @@ public class diplomacyActionsController implements interaction {
 
     private void openWarDeclaration() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/warDeclarationView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/warDeclarationView.fxml"));
             Parent root = loader.load();
             warDeclarationController controller = loader.getController();
             controller.setCountryData(PLAYER_COUNTRY_ID, countryId);
@@ -128,7 +128,7 @@ public class diplomacyActionsController implements interaction {
 
     private void openCancelTreaty(String action) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/cancelTreaty.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/cancelTreaty.fxml"));
             Parent root = loader.load();
             cancelTreatyController controller = loader.getController();
             controller.setContext(PLAYER_COUNTRY_ID, countryId, countryName, action);

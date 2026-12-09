@@ -115,7 +115,7 @@ public class CountryViewControllers implements interaction {
             ProvinceData data = pQueries.getProvinceData(provinceName, countryId);
             if (data == null) return;
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/countryViews/provinceView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/countryViews/provinceView.fxml"));
             Parent root = loader.load();
             ProvinceViewControllers controller = loader.getController();
             controller.setProvinceData(data, countryName);
@@ -133,7 +133,7 @@ public class CountryViewControllers implements interaction {
     @FXML
     private void openCountryDiplomacia() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/countryDiplomacyView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/countryDiplomacyView.fxml"));
             Parent root = loader.load();
             RelacionesController controller = loader.getController();
             controller.setCountryId(currentCountryId);

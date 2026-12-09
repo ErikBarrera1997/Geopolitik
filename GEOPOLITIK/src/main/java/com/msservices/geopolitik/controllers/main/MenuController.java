@@ -177,7 +177,7 @@ public class MenuController {
 
         lblPoblacion.setText("Población: " + recursos.population());
         lblFinanzas.setText("Finanzas: " + recursos.ingresos());
-        lblArea.setText("Área: " + String.format("%.1f", recursos.area()));
+        lblArea.setText("Área: " + com.msservices.geopolitik.i18n.I18n.formatNumber(recursos.area(), 1));
         lblGasNatural.setText("Gas natural: " + recursos.gasNatural());
         lblPetroleo.setText("Petróleo: " + recursos.petroleo());
         lblMadera.setText("Madera: " + recursos.madera());
@@ -252,7 +252,7 @@ public class MenuController {
         if (countryPop == null) return;
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/populationView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/populationView.fxml"));
             Parent root = loader.load();
             PopulationController controller = loader.getController();
             controller.setPopulationData(countryPop.countryName(), countryPop.totalPopulation(), 11);
@@ -288,7 +288,7 @@ public class MenuController {
 
     private void openWeaponsMarket() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/weaponsViews/weaponsMarketView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/weaponsViews/weaponsMarketView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
@@ -304,7 +304,7 @@ public class MenuController {
     @FXML
     private void openWarMinister() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/warMinisterView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/warMinisterView.fxml"));
             Parent root = loader.load();
             WarMinisterController controller = loader.getController();
             controller.setCountryId(11);
@@ -321,7 +321,7 @@ public class MenuController {
 
     private void openNews() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/newsView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/newsView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
@@ -336,7 +336,7 @@ public class MenuController {
 
     private void openLaboratory() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/laboratoryView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/laboratoryView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
@@ -352,7 +352,7 @@ public class MenuController {
     @FXML
     private void openUnitedNations() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/unitedNationsViews/unitedNationsMainView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/unitedNationsViews/unitedNationsMainView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
@@ -367,7 +367,7 @@ public class MenuController {
 
     private void openDiplomacia() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/diplomacyView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/diplomacyView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
@@ -382,7 +382,7 @@ public class MenuController {
 
     private void openProductionView() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/productionViews/productionView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/productionViews/productionView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
@@ -427,7 +427,7 @@ public class MenuController {
 
     private void openCountryView(Country country) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/countryViews/countryView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/countryViews/countryView.fxml"));
             Parent root = loader.load();
             CountryViewControllers controller = loader.getController();
             controller.setCountryData(country.name(), country.idCountry());
