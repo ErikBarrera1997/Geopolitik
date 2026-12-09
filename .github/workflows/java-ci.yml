@@ -25,4 +25,12 @@ jobs:
 
     - name: Build and test
       working-directory: GEOPOLITIK
-      run: xvfb-run mvn -B verify
+      run: |
+        for attempt in 1 2 3; do
+          if xvfb-run mvn -B -s "$GITHUB_WORKSPACE/.github/maven-settings.xml" verify; then
+            exit 0
+          fi
+          echo "Maven falló en el intento $attempt/3; reintentando en 20 s..."
+          sleep 20
+        done
+        exit 1

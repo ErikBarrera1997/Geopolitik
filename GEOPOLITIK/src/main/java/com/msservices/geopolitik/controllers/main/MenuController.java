@@ -1,5 +1,6 @@
-package com.msservices.geopolitik.controllers;
+package com.msservices.geopolitik.controllers.main;
 
+import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.connection.queries.countryQueries.Country;
@@ -20,7 +21,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Menu;
+import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
@@ -155,7 +158,19 @@ public class MenuController {
     private Menu menuMinistroGuerra;
 
     @FXML
+    private RadioMenuItem languageSpanishItem;
+
+    @FXML
+    private RadioMenuItem languageEnglishItem;
+
+    @FXML
     public void initialize() {
+        ToggleGroup languageGroup = new ToggleGroup();
+        languageSpanishItem.setToggleGroup(languageGroup);
+        languageEnglishItem.setToggleGroup(languageGroup);
+        languageSpanishItem.setSelected(I18n.locale().getLanguage().equals("es"));
+        languageEnglishItem.setSelected(I18n.locale().getLanguage().equals("en"));
+
         loadMap.loadMapFromMatch(imagenPrincipal);
 
         cargarDatosPais();
@@ -175,19 +190,19 @@ public class MenuController {
         CountryResources recursos = countryQueries.getCountryResources(11);
         if (recursos == null) return;
 
-        lblPoblacion.setText("Población: " + recursos.population());
-        lblFinanzas.setText("Finanzas: " + recursos.ingresos());
-        lblArea.setText("Área: " + String.format("%.1f", recursos.area()));
-        lblGasNatural.setText("Gas natural: " + recursos.gasNatural());
-        lblPetroleo.setText("Petróleo: " + recursos.petroleo());
-        lblMadera.setText("Madera: " + recursos.madera());
-        lblPesca.setText("Pesca: " + recursos.pesca());
-        lblUranio.setText("Uranio: " + recursos.uranio());
-        lblOro.setText("Oro: " + recursos.oro());
-        lblAgricultura.setText("Agricultura: " + recursos.agricultura());
-        lblAcero.setText("Acero: " + recursos.acero());
-        lblIndustria.setText("Industria: " + recursos.industria());
-        lblElectricidad.setText("Electricidad: " + recursos.electricidad());
+        lblPoblacion.setText(I18n.format("menu.population", I18n.formatNumber(recursos.population(), 0)));
+        lblFinanzas.setText(I18n.format("menu.finances", I18n.formatNumber(recursos.ingresos(), 0)));
+        lblArea.setText(I18n.format("menu.area", I18n.formatNumber(recursos.area(), 1)));
+        lblGasNatural.setText(I18n.format("menu.resource.gas", I18n.formatNumber(recursos.gasNatural(), 0)));
+        lblPetroleo.setText(I18n.format("menu.resource.oil", I18n.formatNumber(recursos.petroleo(), 0)));
+        lblMadera.setText(I18n.format("menu.resource.wood", I18n.formatNumber(recursos.madera(), 0)));
+        lblPesca.setText(I18n.format("menu.resource.fish", I18n.formatNumber(recursos.pesca(), 0)));
+        lblUranio.setText(I18n.format("menu.resource.uranium", I18n.formatNumber(recursos.uranio(), 0)));
+        lblOro.setText(I18n.format("menu.resource.gold", I18n.formatNumber(recursos.oro(), 0)));
+        lblAgricultura.setText(I18n.format("menu.resource.agriculture", I18n.formatNumber(recursos.agricultura(), 0)));
+        lblAcero.setText(I18n.format("menu.resource.steel", I18n.formatNumber(recursos.acero(), 0)));
+        lblIndustria.setText(I18n.format("menu.resource.industry", I18n.formatNumber(recursos.industria(), 0)));
+        lblElectricidad.setText(I18n.format("menu.resource.electricity", I18n.formatNumber(recursos.electricidad(), 0)));
     }
 
     private void cargarIconos() {
@@ -211,6 +226,30 @@ public class MenuController {
         iconAcero.setImage(loadImages.getIcon("steel"));
         iconIndustria.setImage(loadImages.getIcon("industry"));
         iconElectricidad.setImage(loadImages.getIcon("electricity"));
+    }
+
+    @FXML
+    private void selectSpanish() {
+        changeLanguage("es");
+    }
+
+    @FXML
+    private void selectEnglish() {
+        changeLanguage("en");
+    }
+
+    private void changeLanguage(String languageCode) {
+        I18n.setLanguage(languageCode);
+        try {
+            Stage stage = (Stage) imagenPrincipal.getScene().getWindow();
+            FXMLLoader loader = I18n.loader(
+                    getClass().getResource("/com/msservices/geopolitik/views/mainView.fxml"));
+            Parent root = loader.load();
+            stage.getScene().setRoot(root);
+            stage.setTitle(I18n.text("app.title"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
@@ -252,14 +291,14 @@ public class MenuController {
         if (countryPop == null) return;
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/populationView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/populationView.fxml"));
             Parent root = loader.load();
             PopulationController controller = loader.getController();
             controller.setPopulationData(countryPop.countryName(), countryPop.totalPopulation(), 11);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());
-            stage.setTitle("Población - " + countryPop.countryName());
+            stage.setTitle(I18n.format("population.title", countryPop.countryName()));
             stage.setResizable(false);
             stage.setScene(new Scene(root));
             stage.showAndWait();
@@ -275,25 +314,26 @@ public class MenuController {
         if (recursos == null) return;
 
         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-        alert.setTitle("Finanzas");
-        alert.setHeaderText("Resumen financiero");
-        alert.setContentText("Ingresos: " + recursos.ingresos() + "\n" +
-                "Petróleo: " + recursos.petroleo() + "\n" +
-                "Gas natural: " + recursos.gasNatural() + "\n" +
-                "Oro: " + recursos.oro() + "\n" +
-                "Acero: " + recursos.acero());
+        alert.setTitle(I18n.text("finance.title"));
+        alert.setHeaderText(I18n.text("finance.summary"));
+        alert.setContentText(String.join("\n",
+                I18n.format("menu.finance.line", I18n.text("finance.income"), I18n.formatNumber(recursos.ingresos(), 0)),
+                I18n.format("menu.finance.line", I18n.text("finance.oil"), I18n.formatNumber(recursos.petroleo(), 0)),
+                I18n.format("menu.finance.line", I18n.text("finance.naturalGas"), I18n.formatNumber(recursos.gasNatural(), 0)),
+                I18n.format("menu.finance.line", I18n.text("finance.gold"), I18n.formatNumber(recursos.oro(), 0)),
+                I18n.format("menu.finance.line", I18n.text("finance.steel"), I18n.formatNumber(recursos.acero(), 0))));
         alert.initOwner(imagenPrincipal.getScene().getWindow());
         alert.showAndWait();
     }
 
     private void openWeaponsMarket() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/weaponsViews/weaponsMarketView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/weaponsViews/weaponsMarketView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());
-            stage.setTitle("Mercado de armas");
+            stage.setTitle(I18n.text("ui.mercado.de.armas"));
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {
@@ -304,14 +344,14 @@ public class MenuController {
     @FXML
     private void openWarMinister() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/warMinisterView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/warMinisterView.fxml"));
             Parent root = loader.load();
             WarMinisterController controller = loader.getController();
             controller.setCountryId(11);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());
-            stage.setTitle("Ministro de guerra");
+            stage.setTitle(I18n.text("ui.ministro.de.guerra"));
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {
@@ -321,12 +361,12 @@ public class MenuController {
 
     private void openNews() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/newsView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/newsView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());
-            stage.setTitle("Noticias");
+            stage.setTitle(I18n.text("ui.noticias"));
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {
@@ -336,12 +376,12 @@ public class MenuController {
 
     private void openLaboratory() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/laboratoryView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/laboratoryView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());
-            stage.setTitle("Investigación");
+            stage.setTitle(I18n.text("ui.investigacion"));
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {
@@ -352,12 +392,12 @@ public class MenuController {
     @FXML
     private void openUnitedNations() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/unitedNationsViews/unitedNationsMainView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/unitedNationsViews/unitedNationsMainView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());
-            stage.setTitle("Naciones Unidas");
+            stage.setTitle(I18n.text("ui.naciones.unidas"));
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {
@@ -367,12 +407,12 @@ public class MenuController {
 
     private void openDiplomacia() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/diplomacyView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/diplomacyView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());
-            stage.setTitle("Diplomacia");
+            stage.setTitle(I18n.text("ui.diplomacia"));
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {
@@ -382,12 +422,12 @@ public class MenuController {
 
     private void openProductionView() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/productionViews/productionView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/productionViews/productionView.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());
-            stage.setTitle("Producción");
+            stage.setTitle(I18n.text("ui.produccion"));
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {
@@ -427,7 +467,7 @@ public class MenuController {
 
     private void openCountryView(Country country) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/countryViews/countryView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/countryViews/countryView.fxml"));
             Parent root = loader.load();
             CountryViewControllers controller = loader.getController();
             controller.setCountryData(country.name(), country.idCountry());

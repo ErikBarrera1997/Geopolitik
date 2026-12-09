@@ -22,43 +22,43 @@
             </HBox>
 
             <!-- Título -->
-            <Label text="Fuerzas armadas" styleClass="titulo"/>
+            <Label text="%ui.fuerzas.armadas" styleClass="titulo"/>
 
             <!-- Sección de listas -->
             <HBox spacing="20" alignment="CENTER" VBox.vgrow="ALWAYS">
                 <!-- Ejército -->
                 <VBox spacing="5" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                    <Label text="Ejército" styleClass="subtitulo"/>
+                    <Label text="%ui.ejercito" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaEjercito" spacing="3" styleClass="lista-scroll" fillWidth="true"/>
                     </ScrollPane>
                     <Rectangle fx:id="iconReclutamiento" width="30" height="30" styleClass="icono-blanco"/>
-                    <Label text="Centro de reclutamiento" styleClass="texto-dato"/>
+                    <Label text="%ui.centro.de.reclutamiento" styleClass="texto-dato"/>
                 </VBox>
 
                 <!-- Fuerza aérea -->
                 <VBox spacing="5" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                    <Label text="Fuerza aérea" styleClass="subtitulo"/>
+                    <Label text="%ui.fuerza.aerea" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaAerea" spacing="3" styleClass="lista-scroll" fillWidth="true"/>
                     </ScrollPane>
                     <Rectangle fx:id="iconProduccion" width="30" height="30" styleClass="icono-blanco"/>
-                    <Label text="Producción de armas" styleClass="texto-dato"/>
+                    <Label text="%ui.produccion.de.armas" styleClass="texto-dato"/>
                 </VBox>
 
                 <!-- Marina de guerra -->
                 <VBox spacing="5" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                    <Label text="Marina de guerra" styleClass="subtitulo"/>
+                    <Label text="%ui.marina.de.guerra" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaMarina" spacing="3" styleClass="lista-scroll" fillWidth="true"/>
                     </ScrollPane>
                     <Rectangle fx:id="iconProhibidas" width="30" height="30" styleClass="icono-blanco"/>
-                    <Label text="Armas prohibidas" styleClass="texto-dato"/>
+                    <Label text="%ui.armas.prohibidas" styleClass="texto-dato"/>
                 </VBox>
             </HBox>
 
             <!-- Botón Atrás -->
-            <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            <Button fx:id="botonAtras" text="%common.back" styleClass="boton-atras"/>
         </VBox>
     </center>
 </BorderPane>
