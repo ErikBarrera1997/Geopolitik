@@ -8,7 +8,7 @@ Este resumen refleja el código y los datos del repositorio; distingue las panta
 - **La nación del jugador está fijada por código como id `11` (Israel)** en varios controladores. No se resuelve desde `match.json`.
 - **El estado temporal no se guarda entre ejecuciones.** La investigación y parte de la lógica de juego viven en memoria.
 - **No hay pruebas automatizadas del proyecto.** `mvn verify` compila, pero no valida el comportamiento de las pantallas ni la lógica de juego.
-- **El idioma de la interfaz está en español**, pero no hay selector ni traducción de nombres/descripciones procedentes de SQLite o JSON. El recurso español centraliza las nuevas cadenas localizadas; los textos FXML antiguos se migran gradualmente.
+- **La interfaz ofrece español e inglés** con selector persistente y formatos numéricos localizados. Se traducen etiquetas y catálogos visibles conocidos; los nombres propios se conservan y el contenido nuevo de SQLite/JSON sin equivalencia aparece en el idioma de origen.
 
 ## Funciones visibles que todavía son parciales
 

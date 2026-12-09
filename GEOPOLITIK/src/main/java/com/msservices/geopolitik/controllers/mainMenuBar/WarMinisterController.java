@@ -1,5 +1,6 @@
 package com.msservices.geopolitik.controllers.mainMenuBar;
 
+import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.defenseQueries.ArmyUnit;
 import com.msservices.geopolitik.connection.queries.weaponQueries;
@@ -81,7 +82,10 @@ public class WarMinisterController implements interaction {
     }
 
     private Label buildArmyLabel(ArmyUnit unit) {
-        String text = unit.name() + "  |  Elementos: " + unit.totalQuantity() + "  |  Moral: " + com.msservices.geopolitik.i18n.I18n.formatNumber(unit.avgMorale(), 0);
+        String text = I18n.format("warMinister.unit",
+                I18n.catalog(unit.name()),
+                I18n.formatNumber(unit.totalQuantity(), 0),
+                I18n.formatNumber(unit.avgMorale(), 0));
         Label label = new Label(text);
         label.setStyle("-fx-text-fill: #1a3a1a; -fx-font-size: 12px;");
         return label;

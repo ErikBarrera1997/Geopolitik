@@ -12,10 +12,10 @@
 
     <top>
         <MenuBar fx:id="topMenuBar">
-            <Menu text="Comercio internacional"/>
-            <Menu text="Sanciones"/>
-            <Menu text="Asamblea"/>
-            <Menu text="Conflictos"/>
+            <Menu text="%ui.comercio.internacional"/>
+            <Menu text="%ui.sanciones"/>
+            <Menu text="%ui.asamblea"/>
+            <Menu text="%ui.conflictos"/>
         </MenuBar>
     </top>
 
@@ -25,7 +25,7 @@
             <!-- Encabezado -->
             <HBox alignment="CENTER" spacing="10">
                 <Label fx:id="unIcon" prefWidth="50" prefHeight="50" styleClass="un-icon"/>
-                <Label fx:id="titleLabel" text="Naciones Unidas" styleClass="title-label"/>
+                <Label fx:id="titleLabel" text="%ui.naciones.unidas" styleClass="title-label"/>
             </HBox>
 
             <!-- Carrusel de resoluciones -->
@@ -45,7 +45,7 @@
             <!-- Botón inferior -->
             <HBox alignment="CENTER_RIGHT" prefWidth="700">
                 <Region HBox.hgrow="ALWAYS"/>
-                <Button fx:id="backButton" text="Atrás" styleClass="boton-atras"/>
+                <Button fx:id="backButton" text="%common.back" styleClass="boton-atras"/>
             </HBox>
 
         </VBox>

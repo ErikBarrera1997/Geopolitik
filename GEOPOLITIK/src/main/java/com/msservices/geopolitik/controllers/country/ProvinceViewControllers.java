@@ -1,5 +1,6 @@
 package com.msservices.geopolitik.controllers.country;
 
+import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.controllers.combat.AttackController;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.provinceQueries.ProvinceData;
@@ -60,7 +61,9 @@ public class ProvinceViewControllers implements interaction {
             HBox row = new HBox(5);
             row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
             row.getStyleClass().add("fila-dato");
-            Label nameLabel = new Label(entry.getKey() + ": " + entry.getValue());
+            Label nameLabel = new Label(I18n.format("menu.finance.line",
+                    I18n.catalog(entry.getKey()),
+                    I18n.formatNumber(entry.getValue(), 0)));
             row.getChildren().add(nameLabel);
             listaRecursos.getChildren().add(row);
         }
@@ -88,21 +91,23 @@ public class ProvinceViewControllers implements interaction {
         HBox row = new HBox(5);
         row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         row.getStyleClass().add("fila-dato");
-        Label label = new Label(defense.weaponName() + ": " + defense.quantity());
+        Label label = new Label(I18n.format("menu.finance.line",
+                I18n.catalog(defense.weaponName()),
+                I18n.formatNumber(defense.quantity(), 0)));
         row.getChildren().add(label);
         defenseList.getChildren().add(row);
     }
 
     private void openCombatView() {
         try {
-            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/combatViews/combatView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/combatViews/combatView.fxml"));
             Parent root = loader.load();
             AttackController controller = loader.getController();
             controller.setCountryData(currentCountryId, currentCountryName);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(botonAcciones.getScene().getWindow());
-            stage.setTitle("Acciones militares");
+            stage.setTitle(I18n.text("ui.acciones.militares"));
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {

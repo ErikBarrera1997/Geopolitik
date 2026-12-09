@@ -14,40 +14,40 @@
 
             <!-- Encabezado -->
             <HBox spacing="20" alignment="CENTER_LEFT">
-                <Label text="Provincia" styleClass="titulo"/>
-                <Label fx:id="lblNombreProvincia" text="Nombre" styleClass="titulo"/>
+                <Label text="%ui.provincia" styleClass="titulo"/>
+                <Label fx:id="lblNombreProvincia" text="%ui.nombre" styleClass="titulo"/>
             </HBox>
 
             <!-- Etiquetas amarillas con texto -->
             <VBox spacing="8" alignment="CENTER_LEFT">
                 <HBox spacing="10" alignment="CENTER_LEFT">
                     <Rectangle fx:id="iconPoblacion" width="20" height="20" styleClass="icono"/>
-                    <Label text="Población:" styleClass="subtitulo"/>
+                    <Label text="%ui.etiqueta.poblacion" styleClass="subtitulo"/>
                     <Label fx:id="valorPoblacion" text="000000" styleClass="texto-dato"/>
                 </HBox>
 
                 <HBox spacing="10" alignment="CENTER_LEFT">
                     <Rectangle fx:id="iconPIB" width="20" height="20" styleClass="icono"/>
-                    <Label text="PIB:" styleClass="subtitulo"/>
+                    <Label text="%ui.pib" styleClass="subtitulo"/>
                     <Label fx:id="valorPIB" text="0" styleClass="texto-dato"/>
                 </HBox>
 
                 <HBox spacing="10" alignment="CENTER_LEFT">
                     <Rectangle fx:id="iconSoberania" width="20" height="20" styleClass="icono"/>
-                    <Label text="Soberanía:" styleClass="subtitulo"/>
-                    <Label fx:id="valorSoberania" text="país" styleClass="texto-dato"/>
+                    <Label text="%ui.soberania" styleClass="subtitulo"/>
+                    <Label fx:id="valorSoberania" text="%ui.pais" styleClass="texto-dato"/>
                 </HBox>
             </VBox>
 
             <!-- Lista de recursos -->
-            <Label text="Recursos" styleClass="subtitulo"/>
+            <Label text="%ui.recursos" styleClass="subtitulo"/>
             <ScrollPane prefHeight="100" prefWidth="280" fitToWidth="true">
                 <VBox fx:id="listaRecursos" spacing="5" styleClass="lista-scroll"/>
             </ScrollPane>
 
             <!-- Defensas -->
             <HBox spacing="10" alignment="CENTER_LEFT">
-                <Label text="Defensas" styleClass="subtitulo"/>
+                <Label text="%ui.defensas" styleClass="subtitulo"/>
                 <Circle fx:id="lockDefensas" radius="10" fill="#7b2d8e" styleClass="lock-icon"/>
             </HBox>
             <ScrollPane fx:id="defenseScroll" prefHeight="500" prefWidth="280" fitToWidth="true" visible="false" managed="false">
@@ -56,8 +56,8 @@
 
             <!-- Botones -->
             <HBox spacing="40" alignment="CENTER">
-                <Button fx:id="botonAcciones" text="Acciones militares" styleClass="boton-accion"/>
-                <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+                <Button fx:id="botonAcciones" text="%ui.acciones.militares" styleClass="boton-accion"/>
+                <Button fx:id="botonAtras" text="%common.back" styleClass="boton-atras"/>
             </HBox>
         </VBox>
     </center>

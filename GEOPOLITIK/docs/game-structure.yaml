@@ -1252,8 +1252,8 @@ unused_code:
     - "provinceQueries.RESOURCE_COLUMNS"
   unreferenced_resource:
     - "data/combat_effects_dialogs.json"
-  broken_fxml_reference:
-    - "views/diplomacyViews/transactionView.fxml declara fx:controller='controllers.TreatyConfirmationController', clase inexistente."
+  unwired_view:
+    - "views/diplomacyViews/transactionView.fxml apunta a transactionController, que está vacío; la vista no se carga desde ningún flujo."
 
 # =============================================================================
 # 12. PARTICULARIDADES CONOCIDAS
