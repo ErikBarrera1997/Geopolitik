@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.unitedNations.sanctionsController"
+            minWidth="720" minHeight="520"
+            stylesheets="/com/msservices/geopolitik/styles/unitedNationsStyles/sanctionsStyles.css">
+
+    <center>
+        <VBox spacing="12" alignment="TOP_CENTER" styleClass="main-container">
+
+            <!-- Encabezado -->
+            <HBox alignment="CENTER" spacing="10">
+                <Label fx:id="sanctionsIcon" prefWidth="50" prefHeight="50" styleClass="sanctions-icon"/>
+                <VBox alignment="CENTER_LEFT" spacing="2">
+                    <Label fx:id="titleLabel" text="Sanciones actuales" styleClass="title-label"/>
+                </VBox>
+            </HBox>
+
+            <!-- Lista de sanciones -->
+            <ScrollPane prefWidth="660" prefHeight="350" fitToWidth="true" fitToHeight="true">
+                <VBox fx:id="sanctionList" spacing="4" styleClass="lista-sanciones" fillWidth="true"/>
+            </ScrollPane>
+
+            <!-- Botón inferior -->
+            <HBox alignment="CENTER_RIGHT" prefWidth="660">
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="backButton" text="Atrás" styleClass="boton-atras"/>
+            </HBox>
+
+        </VBox>
+    </center>
+</BorderPane>

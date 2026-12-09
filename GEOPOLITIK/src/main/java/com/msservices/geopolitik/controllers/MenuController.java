@@ -1,4 +1,4 @@
-package com.msservices.geopolitik.controllers.main;
+package com.msservices.geopolitik.controllers;
 
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryQueries;

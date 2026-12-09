@@ -12,10 +12,16 @@
 
     <top>
         <MenuBar fx:id="topMenuBar">
-            <Menu text="Comercio internacional"/>
-            <Menu text="Sanciones"/>
+            <Menu text="Comercio internacional">
+                <MenuItem text="Tratados actuales" onAction="#openInternationalTrade"/>
+            </Menu>
+            <Menu text="Sanciones">
+                <MenuItem text="Sanciones actuales" onAction="#openSanctions"/>
+            </Menu>
             <Menu text="Asamblea"/>
-            <Menu text="Conflictos"/>
+            <Menu text="Conflictos">
+                <MenuItem text="Conflictos actuales" onAction="#openConflicts"/>
+            </Menu>
         </MenuBar>
     </top>
 
