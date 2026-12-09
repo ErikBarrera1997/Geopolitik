@@ -97,7 +97,7 @@ public class MarketConfirmControllers implements interaction {
             lblQty.setStyle("-fx-text-fill: #1a3a1a; -fx-font-size: 12px;");
             lblQty.setPrefWidth(40);
 
-            Label lblSubtotal = new Label("$" + String.format("%.0f", subtotal));
+            Label lblSubtotal = new Label("$" + com.msservices.geopolitik.i18n.I18n.formatNumber(subtotal, 0));
             lblSubtotal.setStyle("-fx-text-fill: #5a3a1a; -fx-font-size: 12px; -fx-font-weight: bold;");
 
             row.getChildren().addAll(icon, lblName, lblQty, lblSubtotal);
@@ -108,15 +108,15 @@ public class MarketConfirmControllers implements interaction {
         countryQueries q = new countryQueries(DatabaseConnection.getInstance().getConnection());
         double money = q.getCountryMoney(11);
 
-        lblCosto.setText("$" + String.format("%.0f", total));
-        lblIngresos.setText("$" + String.format("%.0f", money));
+        lblCosto.setText("$" + com.msservices.geopolitik.i18n.I18n.formatNumber(total, 0));
+        lblIngresos.setText("$" + com.msservices.geopolitik.i18n.I18n.formatNumber(money, 0));
 
         if (money < total) {
-            lblTotal.setText("No te lo puedes permitir");
+            lblTotal.setText(com.msservices.geopolitik.i18n.I18n.text("market.unaffordable"));
             lblTotal.setStyle("-fx-text-fill: #8b0000; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #d9c97a; -fx-padding: 6 12; -fx-border-radius: 4; -fx-background-radius: 4;");
             botonComprar.setDisable(true);
         } else {
-            lblTotal.setText("Total: $" + String.format("%.0f", total));
+            lblTotal.setText(com.msservices.geopolitik.i18n.I18n.format("market.total", "$" + com.msservices.geopolitik.i18n.I18n.formatNumber(total, 0)));
             lblTotal.setStyle("-fx-text-fill: #c49a3a; -fx-font-size: 15px; -fx-font-weight: bold;");
             botonComprar.setDisable(false);
         }

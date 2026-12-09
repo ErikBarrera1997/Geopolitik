@@ -132,7 +132,7 @@ public class diplomacyCountryController implements interaction {
 
     private void openDiplomacyActions(int countryId, String countryName, boolean allied) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/diplomacyActions.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/diplomacyActions.fxml"));
             Parent root = loader.load();
             diplomacyActionsController controller = loader.getController();
             controller.setContext(countryId, countryName, allied);
@@ -152,7 +152,7 @@ public class diplomacyCountryController implements interaction {
 
     private void openTradeView(String actionName) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/tradeView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/tradeView.fxml"));
             Parent root = loader.load();
             treatyController controller = loader.getController();
             controller.setCountryData(COUNTRY_ID, COUNTRY_ID, actionName);

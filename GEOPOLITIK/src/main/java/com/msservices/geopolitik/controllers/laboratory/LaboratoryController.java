@@ -78,7 +78,7 @@ public class LaboratoryController implements interaction {
     }
 
     private void actualizarPrecioTotal() {
-        precioTotal.setText("$" + String.format("%.0f", dineroRestante));
+        precioTotal.setText("$" + com.msservices.geopolitik.i18n.I18n.formatNumber(dineroRestante, 0));
     }
 
     private void cargarMejoras() {
@@ -185,7 +185,7 @@ public class LaboratoryController implements interaction {
 
         String produccion = improvement.productionValue() == null
                 ? "—"
-                : String.format("%.2f", improvement.productionValue());
+                : com.msservices.geopolitik.i18n.I18n.formatNumber(improvement.productionValue(), 2);
         Label productionLabel = new Label("Producción: " + produccion);
         productionLabel.getStyleClass().add("texto-secundario");
 

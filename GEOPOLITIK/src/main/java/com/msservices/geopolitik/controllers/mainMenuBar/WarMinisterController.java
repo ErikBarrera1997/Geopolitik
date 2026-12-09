@@ -81,7 +81,7 @@ public class WarMinisterController implements interaction {
     }
 
     private Label buildArmyLabel(ArmyUnit unit) {
-        String text = unit.name() + "  |  Elementos: " + unit.totalQuantity() + "  |  Moral: " + String.format("%.0f", unit.avgMorale());
+        String text = unit.name() + "  |  Elementos: " + unit.totalQuantity() + "  |  Moral: " + com.msservices.geopolitik.i18n.I18n.formatNumber(unit.avgMorale(), 0);
         Label label = new Label(text);
         label.setStyle("-fx-text-fill: #1a3a1a; -fx-font-size: 12px;");
         return label;

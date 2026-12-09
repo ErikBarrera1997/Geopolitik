@@ -17,7 +17,7 @@ public class App extends Application {
         double screenWidth = screen.getVisualBounds().getWidth();
         double screenHeight = screen.getVisualBounds().getHeight();
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("views/mainView.fxml"));
+        FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("views/mainView.fxml"));
         Scene scene = new Scene(loader.load(), screenWidth, screenHeight);
         stage.setTitle("Geopolitik");
         stage.setScene(scene);

@@ -95,7 +95,7 @@ public class ProvinceViewControllers implements interaction {
 
     private void openCombatView() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/combatViews/combatView.fxml"));
+            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/combatViews/combatView.fxml"));
             Parent root = loader.load();
             AttackController controller = loader.getController();
             controller.setCountryData(currentCountryId, currentCountryName);
