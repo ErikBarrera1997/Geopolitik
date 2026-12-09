@@ -23,63 +23,63 @@
             <HBox spacing="10" alignment="CENTER" VBox.vgrow="ALWAYS">
                 <!-- Izquierda -->
                 <VBox spacing="10" alignment="TOP_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                    <Label text="Últimos sucesos" styleClass="subtitulo"/>
+                    <Label text="%ui.ultimos.sucesos" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaSucesos" spacing="5" styleClass="lista-scroll" fillWidth="true"/>
                     </ScrollPane>
 
-                    <Label text="Aliados" styleClass="subtitulo"/>
+                    <Label text="%ui.aliados" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaAliados" spacing="5" styleClass="lista-scroll" fillWidth="true">
-                            <Label text="&lt;nombre&gt;" styleClass="texto-dato"/>
+                            <Label text="%ui.nombre" styleClass="texto-dato"/>
                         </VBox>
                     </ScrollPane>
 
-                    <Label text="Enemigos" styleClass="subtitulo"/>
+                    <Label text="%ui.enemigos" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaEnemigos" spacing="5" styleClass="lista-scroll" fillWidth="true">
-                            <Label text="&lt;nombre&gt;" styleClass="texto-dato"/>
+                            <Label text="%ui.nombre" styleClass="texto-dato"/>
                         </VBox>
                     </ScrollPane>
 
-                    <Button fx:id="botonStatus" text="Status quo" maxWidth="Infinity" styleClass="boton-status"/>
+                    <Button fx:id="botonStatus" text="%ui.status.quo" maxWidth="Infinity" styleClass="boton-status"/>
                 </VBox>
 
                 <!-- Derecha -->
                 <VBox fx:id="listaDiplomacia" spacing="8" alignment="TOP_LEFT" styleClass="lista-diplomacia" HBox.hgrow="ALWAYS" maxWidth="Infinity" VBox.vgrow="ALWAYS">
                     <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
                         <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Firmar tratado de no agresión" styleClass="texto-dato"/>
+                        <Label text="%ui.firmar.tratado.de.no.agresion" styleClass="texto-dato"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
                         <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Acuerdo comercial" styleClass="texto-dato"/>
+                        <Label text="%ui.acuerdo.comercial" styleClass="texto-dato"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
                         <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Crear alianza militar" styleClass="texto-dato"/>
+                        <Label text="%ui.crear.alianza.militar" styleClass="texto-dato"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
                         <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Solicitar acceso a espacio aéreo" styleClass="texto-dato"/>
+                        <Label text="%ui.solicitar.acceso.a.espacio.aereo" styleClass="texto-dato"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
                         <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Enviar apoyo económico" styleClass="texto-dato"/>
+                        <Label text="%ui.enviar.apoyo.economico" styleClass="texto-dato"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
                         <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Enviar apoyo militar" styleClass="texto-dato"/>
+                        <Label text="%ui.enviar.apoyo.militar" styleClass="texto-dato"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
                         <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Enviar ultimátum" styleClass="texto-dato"/>
+                        <Label text="%ui.enviar.ultimatum" styleClass="texto-dato"/>
                     </HBox>
                 </VBox>
             </HBox>
 
             <!-- Botón Atrás -->
-            <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            <Button fx:id="botonAtras" text="%common.back" styleClass="boton-atras"/>
         </VBox>
     </center>
 </BorderPane>

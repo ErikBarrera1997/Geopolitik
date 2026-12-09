@@ -17,7 +17,7 @@
                 <Insets top="20" right="20" bottom="20" left="20"/>
             </padding>
 
-            <Label text="Población" styleClass="titulo"/>
+            <Label text="%ui.titulo.poblacion" styleClass="titulo"/>
 
             <HBox spacing="8" alignment="CENTER_LEFT">
                 <ImageView fx:id="flagImage" fitWidth="80" fitHeight="40" preserveRatio="true"/>
@@ -25,14 +25,14 @@
 
             <HBox spacing="8" alignment="CENTER_LEFT">
                 <Rectangle fx:id="iconHabitantes" width="20" height="20" styleClass="icono"/>
-                <Label text="Total:" styleClass="subtitulo"/>
+                <Label text="%ui.total" styleClass="subtitulo"/>
                 <Label fx:id="valorTotal" text="00000000" styleClass="valor"/>
-                <Label text="habitantes" styleClass="texto-dato"/>
+                <Label text="%ui.habitantes" styleClass="texto-dato"/>
             </HBox>
 
             <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="panel-scroll">
                 <LineChart fx:id="graficaPoblacion" prefHeight="200" prefWidth="400"
-                           title="Evolución de la población"
+                           title="%ui.evolucion.de.la.poblacion"
                            styleClass="grafica">
                     <xAxis>
                         <NumberAxis fx:id="xAxis" label="Turno" tickUnit="1" forceZeroInRange="false"/>
@@ -43,7 +43,7 @@
                 </LineChart>
             </ScrollPane>
 
-            <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            <Button fx:id="botonAtras" text="%common.back" styleClass="boton-atras"/>
         </VBox>
     </center>
 </BorderPane>

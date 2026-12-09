@@ -1,6 +1,6 @@
 # Diplomacy Windows Documentation
 
-> This document describes the diplomacy UI **as it is currently implemented**. Several parts are still placeholders or are not wired to game logic yet; they are listed in [Pending integration](#pending-integration). Update this file as new diplomacy features are added.
+> This document describes the diplomacy UI **as it is currently implemented**. Several parts are still placeholders or are not wired to game logic yet; they are listed in [Pending integration](#pending-integration). The Spanish overview is in [`diplomacia-es.md`](diplomacia-es.md); keep both documents aligned when the flows change.
 
 ## 1. Window overview
 
@@ -12,7 +12,7 @@
 | War declaration | `views/diplomacyViews/warDeclarationView.fxml` | `controllers.diplomacy.warDeclarationController` | `styles/diplomacyStyles/warDeclarationStyles.css` | "Declarar la guerra" in the enemy action list |
 | Cancel alliance | `views/diplomacyViews/cancelTreaty.fxml` | `controllers.diplomacy.cancelTreatyController` | `styles/diplomacyStyles/cancelTreatyStyles.css` | "Romper alianza comercial" / "Romper alianza militar" in the ally action list |
 | Country relations | `views/diplomacyViews/countryDiplomacyView.fxml` | `controllers.RelacionesController` | `styles/diplomacyStyles/countryDiplomacyStyles.css` | `CountryViewControllers.openCountryDiplomacia()` |
-| Transaction confirmation | `views/diplomacyViews/transactionView.fxml` | `controllers.TreatyConfirmationController` (does not exist) | none | Not referenced by any code |
+| Transaction confirmation | `views/diplomacyViews/transactionView.fxml` | `controllers.diplomacy.transactionController` (empty) | none | Not referenced by any code |
 
 All paths above are classpath resources under `src/main/resources/com/msservices/geopolitik/`.
 
@@ -384,7 +384,7 @@ The working directory must be `GEOPOLITIK/`: `DatabaseConnection` opens `db/midd
 - `militaryList` and `ultimatumList` are intentionally empty; no items are loaded.
 - The economic support amount is not checked against the displayed money total.
 - `tradeController` and `transactionController` are empty classes.
-- `transactionView.fxml` points to `controllers.TreatyConfirmationController`, which does not exist in the source tree, and no code loads `transactionView.fxml`.
+- `transactionView.fxml` points to the empty `controllers.diplomacy.transactionController`; no code loads the view.
 - `countryDiplomacyView.fxml` / `RelacionesController` does not open the diplomacy-actions window.
 - `getDiplomacyRate` and the `DiplomacyRate`, `NonAgressionAgreement`, `ComercialAgreement` and `InternationalComunity` tables are unused.
 - No diplomacy action persists changes; there are no INSERT/UPDATE/DELETE statements in the diplomacy query classes.

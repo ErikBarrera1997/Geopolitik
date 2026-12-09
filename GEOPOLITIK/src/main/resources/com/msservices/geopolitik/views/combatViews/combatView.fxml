@@ -13,7 +13,7 @@
         <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel-accion">
 
             <!-- Título -->
-            <Label text="Selecciona una acción" styleClass="titulo"/>
+            <Label text="%ui.selecciona.una.accion" styleClass="titulo"/>
 
             <!-- Lista con scroll -->
             <ScrollPane prefHeight="250" prefWidth="300" fitToWidth="true">
@@ -21,7 +21,7 @@
             </ScrollPane>
 
             <!-- Botón Atrás -->
-            <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            <Button fx:id="botonAtras" text="%common.back" styleClass="boton-atras"/>
         </VBox>
     </center>
 </BorderPane>

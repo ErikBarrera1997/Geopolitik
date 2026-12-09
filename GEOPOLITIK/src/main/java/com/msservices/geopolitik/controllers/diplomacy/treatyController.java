@@ -1,5 +1,6 @@
 package com.msservices.geopolitik.controllers.diplomacy;
 
+import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.connection.queries.countryResourceQueries.countryResource;
@@ -49,19 +50,23 @@ public class treatyController implements interaction {
     @FXML private Button signTreatyButton;
     @FXML private Button backButton;
 
-    private static final String ACTION_COMMERCIAL = "Acuerdo comercial";
-    private static final String ACTION_NON_AGGRESSION = "Firmar tratado de no agresión";
-    private static final String ACTION_MILITARY_ALLIANCE = "Crear alianza militar";
-    private static final String ACTION_AIRSPACE = "Solicitar acceso a espacio aéreo";
-    private static final String ACTION_ECONOMIC_SUPPORT = "Enviar apoyo económico";
-    private static final String ACTION_MILITARY_SUPPORT = "Enviar apoyo militar";
-    private static final String ACTION_ULTIMATUM = "Enviar ultimátum";
+    private static final String ACTION_COMMERCIAL = "diplomacy.action.trade";
+    private static final String ACTION_NON_AGGRESSION = "diplomacy.action.nonAggression";
+    private static final String ACTION_MILITARY_ALLIANCE = "diplomacy.action.militaryAlliance";
+    private static final String ACTION_AIRSPACE = "diplomacy.action.airspace";
+    private static final String ACTION_ECONOMIC_SUPPORT = "diplomacy.action.economicSupport";
+    private static final String ACTION_MILITARY_SUPPORT = "diplomacy.action.militarySupport";
+    private static final String ACTION_ULTIMATUM = "diplomacy.action.ultimatum";
 
     private int sourceCountryId;
     private int targetCountryId;
     private String actionName;
     private HBox selectedRow;
     private countryResource selectedResource;
+
+    private boolean actionIs(String actionKey) {
+        return I18n.matches(actionKey, actionName);
+    }
 
     public void setCountryData(int sourceCountryId, int targetCountryId, String actionName) {
         this.sourceCountryId = sourceCountryId;
@@ -70,10 +75,10 @@ public class treatyController implements interaction {
         treatyNameLabel.setText(actionName);
         loadFlags();
         applyActionLayout();
-        if (ACTION_COMMERCIAL.equals(actionName)) {
+        if (actionIs(ACTION_COMMERCIAL)) {
             loadResources();
         }
-        if (ACTION_ECONOMIC_SUPPORT.equals(actionName)) {
+        if (actionIs(ACTION_ECONOMIC_SUPPORT)) {
             loadMoney();
         }
         militaryList.getChildren().clear();
@@ -85,14 +90,14 @@ public class treatyController implements interaction {
     }
 
     private void applyActionLayout() {
-        boolean commercial = ACTION_COMMERCIAL.equals(actionName);
-        boolean economicSupport = ACTION_ECONOMIC_SUPPORT.equals(actionName);
-        boolean militarySupport = ACTION_MILITARY_SUPPORT.equals(actionName);
-        boolean ultimatum = ACTION_ULTIMATUM.equals(actionName);
+        boolean commercial = actionIs(ACTION_COMMERCIAL);
+        boolean economicSupport = actionIs(ACTION_ECONOMIC_SUPPORT);
+        boolean militarySupport = actionIs(ACTION_MILITARY_SUPPORT);
+        boolean ultimatum = actionIs(ACTION_ULTIMATUM);
         boolean gauge = commercial
-                || ACTION_NON_AGGRESSION.equals(actionName)
-                || ACTION_MILITARY_ALLIANCE.equals(actionName)
-                || ACTION_AIRSPACE.equals(actionName)
+                || actionIs(ACTION_NON_AGGRESSION)
+                || actionIs(ACTION_MILITARY_ALLIANCE)
+                || actionIs(ACTION_AIRSPACE)
                 || ultimatum;
 
         setVisible(resourcesBox, commercial);
@@ -111,7 +116,7 @@ public class treatyController implements interaction {
     private void loadMoney() {
         countryQueries queries = new countryQueries(DatabaseConnection.getInstance().getConnection());
         double money = queries.getCountryMoney(sourceCountryId);
-        moneyLabel.setText("$" + com.msservices.geopolitik.i18n.I18n.formatNumber(money, 0));
+        moneyLabel.setText("$" + I18n.formatNumber(money, 0));
     }
 
     private void loadFlags() {
@@ -148,7 +153,7 @@ public class treatyController implements interaction {
                 row.getChildren().add(imageView);
             }
 
-            Label nameLabel = new Label(r.resourceName());
+            Label nameLabel = new Label(I18n.catalog(r.resourceName()));
             row.getChildren().add(nameLabel);
 
             row.setOnMouseClicked(e -> selectResource(row, r));
@@ -177,8 +182,8 @@ public class treatyController implements interaction {
         }
         String percent = percentField.getText();
         agreement.setText(percent.isEmpty()
-                ? selectedResource.resourceName()
-                : selectedResource.resourceName() + ": " + percent + "%");
+                ? I18n.catalog(selectedResource.resourceName())
+                : I18n.catalog(selectedResource.resourceName()) + ": " + percent + "%");
     }
 
     private String resourceIcon(String name) {

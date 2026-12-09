@@ -1,5 +1,6 @@
 package com.msservices.geopolitik.controllers.combat;
 
+import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.attackQueries;
 import com.msservices.geopolitik.connection.queries.attackQueries.ProvinceObjective;
@@ -57,10 +58,10 @@ public class AttackController implements interaction, attack {
     private static final int ORIGIN_COUNTRY_ID = 11;
 
     private static final String[][] ATTACK_TYPES = {
-        {"Atacar infraestructura civil", "civillian_inf_objectives", "CIVIL_INFRA"},
-        {"Atacar infraestructura militar", "military_inf_objectives", "MILITARY_INFRA"},
-        {"Atacar civiles", "civillian_objectives", "CIVILIANS"},
-        {"Atacar objetivos militares", "military_objectives", "MILITARY_OBJECTIVES"}
+        {"combat.attackType.civilInfrastructure", "civillian_inf_objectives", "CIVIL_INFRA"},
+        {"combat.attackType.militaryInfrastructure", "military_inf_objectives", "MILITARY_INFRA"},
+        {"combat.attackType.civilians", "civillian_objectives", "CIVILIANS"},
+        {"combat.attackType.militaryObjectives", "military_objectives", "MILITARY_OBJECTIVES"}
     };
 
     private String selectedQuery;
@@ -95,14 +96,14 @@ public class AttackController implements interaction, attack {
     public void setCombatOption(combatOption option) {
         this.option = option;
         if (descripcion != null) {
-            List<combatDescription> descriptions = loadCombatActions.getCombatDescriptionsList();
-            for (combatDescription desc : descriptions) {
-                if (desc.name().equals(option.name())) {
-                    descripcion.setText(desc.desc());
-                    return;
-                }
-            }
-            descripcion.setText(option.name());
+            String baseKey = "combat.option." + option.value();
+            String sourceDescription = loadCombatActions.getCombatDescriptionsList().stream()
+                    .filter(description -> description.name().equals(option.name()))
+                    .map(combatDescription::desc)
+                    .findFirst()
+                    .orElse(option.name());
+            descripcion.setText(I18n.textOrDefault(
+                    baseKey + ".description", sourceDescription));
         }
     }
 
@@ -194,12 +195,12 @@ public class AttackController implements interaction, attack {
         boolean hasInfra = first.objectiveName() != null;
         if (hasInfra) {
             for (ProvinceObjective infra : infras) {
-                Label objetivo = new Label("- " + infra.objectiveName() + " (x" + infra.objectiveQuantity() + ")");
+                Label objetivo = new Label("- " + I18n.catalog(infra.objectiveName()) + " (x" + infra.objectiveQuantity() + ")");
                 objetivo.getStyleClass().add("texto-objetivo");
                 listaObjetivos.getChildren().add(objetivo);
             }
         } else {
-            Label sinDatos = new Label("No hay infraestructuras en esta provincia");
+            Label sinDatos = new Label(I18n.text("province.noInfrastructure"));
             sinDatos.getStyleClass().add("texto-sublista");
             listaObjetivos.getChildren().add(sinDatos);
         }
@@ -245,7 +246,7 @@ public class AttackController implements interaction, attack {
         row.getChildren().add(provincia);
 
         for (ProvinceObjective infra : infras) {
-            Label objetivo = new Label("- " + infra.objectiveName() + " (x" + infra.objectiveQuantity() + ")");
+            Label objetivo = new Label("- " + I18n.catalog(infra.objectiveName()) + " (x" + infra.objectiveQuantity() + ")");
             objetivo.getStyleClass().add("texto-objetivo");
             row.getChildren().add(objetivo);
         }
@@ -290,7 +291,7 @@ public class AttackController implements interaction, attack {
                 icon.setImage(img);
             }
 
-            Label label = new Label(attack[0]);
+            Label label = new Label(I18n.text(attack[0]));
             label.getStyleClass().add("texto-dato");
 
             row.getChildren().addAll(icon, label);
@@ -347,7 +348,8 @@ public class AttackController implements interaction, attack {
                 icon.setImage(attackImage);
             }
 
-            Label label = new Label(opt.name());
+            Label label = new Label(I18n.textOrDefault(
+                    "combat.option." + opt.value() + ".name", opt.name()));
             label.getStyleClass().add("texto-dato");
 
             row.getChildren().addAll(icon, label);
@@ -358,7 +360,7 @@ public class AttackController implements interaction, attack {
 
     private void openAttackView(combatOption option) {
         try {
-            FXMLLoader loader = com.msservices.geopolitik.i18n.I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/combatViews/attackView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/combatViews/attackView.fxml"));
             Parent root = loader.load();
             AttackController controller = loader.getController();
             controller.setCombatOption(option);
@@ -367,7 +369,8 @@ public class AttackController implements interaction, attack {
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(botonAtras.getScene().getWindow());
-            stage.setTitle(option.name());
+            stage.setTitle(I18n.textOrDefault(
+                    "combat.option." + option.value() + ".name", option.name()));
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {

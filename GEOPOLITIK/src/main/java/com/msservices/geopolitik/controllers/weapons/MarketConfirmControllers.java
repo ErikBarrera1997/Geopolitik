@@ -1,5 +1,6 @@
 package com.msservices.geopolitik.controllers.weapons;
 
+import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.init.loadImages;
@@ -89,7 +90,7 @@ public class MarketConfirmControllers implements interaction {
             icon.setFitWidth(32);
             icon.setFitHeight(32);
 
-            Label lblName = new Label(name);
+            Label lblName = new Label(I18n.catalog(name));
             lblName.setStyle("-fx-text-fill: #1a3a1a; -fx-font-size: 13px; -fx-font-weight: bold;");
             lblName.setPrefWidth(140);
 
@@ -97,7 +98,7 @@ public class MarketConfirmControllers implements interaction {
             lblQty.setStyle("-fx-text-fill: #1a3a1a; -fx-font-size: 12px;");
             lblQty.setPrefWidth(40);
 
-            Label lblSubtotal = new Label("$" + com.msservices.geopolitik.i18n.I18n.formatNumber(subtotal, 0));
+            Label lblSubtotal = new Label("$" + I18n.formatNumber(subtotal, 0));
             lblSubtotal.setStyle("-fx-text-fill: #5a3a1a; -fx-font-size: 12px; -fx-font-weight: bold;");
 
             row.getChildren().addAll(icon, lblName, lblQty, lblSubtotal);
@@ -108,15 +109,15 @@ public class MarketConfirmControllers implements interaction {
         countryQueries q = new countryQueries(DatabaseConnection.getInstance().getConnection());
         double money = q.getCountryMoney(11);
 
-        lblCosto.setText("$" + com.msservices.geopolitik.i18n.I18n.formatNumber(total, 0));
-        lblIngresos.setText("$" + com.msservices.geopolitik.i18n.I18n.formatNumber(money, 0));
+        lblCosto.setText("$" + I18n.formatNumber(total, 0));
+        lblIngresos.setText("$" + I18n.formatNumber(money, 0));
 
         if (money < total) {
-            lblTotal.setText(com.msservices.geopolitik.i18n.I18n.text("market.unaffordable"));
+            lblTotal.setText(I18n.text("market.unaffordable"));
             lblTotal.setStyle("-fx-text-fill: #8b0000; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #d9c97a; -fx-padding: 6 12; -fx-border-radius: 4; -fx-background-radius: 4;");
             botonComprar.setDisable(true);
         } else {
-            lblTotal.setText(com.msservices.geopolitik.i18n.I18n.format("market.total", "$" + com.msservices.geopolitik.i18n.I18n.formatNumber(total, 0)));
+            lblTotal.setText(I18n.format("market.total", "$" + I18n.formatNumber(total, 0)));
             lblTotal.setStyle("-fx-text-fill: #c49a3a; -fx-font-size: 15px; -fx-font-weight: bold;");
             botonComprar.setDisable(false);
         }

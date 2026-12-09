@@ -31,16 +31,19 @@ La aplicación usa rutas relativas para SQLite, imágenes y archivos JSON. Ejecu
 
 El arranque pasa por `App`, que invoca `loadGlobalVariables.load()` para cargar la base, la partida, el mapa, imágenes, banderas, armas y acciones de combate. Las vistas se crean con FXML y sus controladores obtienen los datos de las consultas o de los cargadores estáticos.
 
-## Idioma
+## Idiomas
 
-La interfaz utiliza español (España) como idioma predeterminado. Las vistas cargadas por la aplicación reciben el `ResourceBundle` `com.msservices.geopolitik.i18n.messages_es`, gestionado por `i18n/I18n.java`. Los números mostrados al jugador deben formatearse con `I18n.formatNumber` para respetar los separadores españoles. Los nombres y descripciones que llegan desde SQLite o desde JSON se muestran como están almacenados; no existe todavía una traducción de esos datos ni un selector de idioma.
+La interfaz está disponible en español e inglés. Al iniciar, se respeta la selección guardada; en una instalación nueva se usa el idioma del sistema si es inglés y, en los demás casos, español. El menú **Idioma** permite cambiarlo durante la partida y la selección se guarda en las preferencias del usuario.
 
-Para añadir o corregir textos traducibles, añade una clave a `src/main/resources/com/msservices/geopolitik/i18n/messages_es.properties`, usa `%clave` en FXML y carga la vista con `I18n.loader(...)`; en Java, usa `I18n.text(...)`.
+Los recursos son `src/main/resources/com/msservices/geopolitik/i18n/messages_es.properties` y `messages_en.properties`; `i18n/I18n.java` carga los recursos para FXML y Java, y aplica formatos numéricos de cada idioma. Los nombres del catálogo que aparecen en las pantallas (recursos, armas, mejoras, gobiernos e infraestructuras) tienen traducción. Los nombres propios de países y provincias conservan el valor de los datos. El contenido nuevo de SQLite/JSON que no figure en el catálogo se muestra sin traducir hasta añadir sus equivalencias.
+
+Para añadir textos de interfaz, agrega la misma clave a ambos archivos `.properties`, utiliza `%clave` en FXML y carga vistas mediante `I18n.loader(...)`; desde Java usa `I18n.text(...)`, `I18n.format(...)` o `I18n.catalog(...)`. Mantén las claves equivalentes en los dos idiomas.
 
 ## Documentación adicional
 
 - [`docs/game-structure.yaml`](docs/game-structure.yaml): capas, consultas, esquema y relaciones del código.
-- [`docs/diplomacia.md`](docs/diplomacia.md): detalle de la implementación actual de diplomacia (el documento está en inglés).
+- [`docs/diplomacia-es.md`](docs/diplomacia-es.md): estado y pendientes de diplomacia, en español.
+- [`docs/diplomacia.md`](docs/diplomacia.md): documentación técnica ampliada de diplomacia, en inglés.
 - [`docs/pendientes.md`](docs/pendientes.md): resumen en español de lo que falta y de los límites conocidos.
 
 ## Estado y limitaciones

@@ -30,7 +30,7 @@
             </HBox>
 
             <!-- Objetivos fijados (tercera lista) -->
-            <Label text="Objetivos fijados" styleClass="subtitulo"/>
+            <Label text="%ui.objetivos.fijados" styleClass="subtitulo"/>
             <HBox spacing="10" alignment="CENTER">
                 <ListView fx:id="listaObjetivosFijados" prefHeight="40" prefWidth="530" styleClass="lista-seleccion"/>
                 <Rectangle fx:id="botonEliminar" width="36" height="36" pickOnBounds="true"
@@ -39,8 +39,8 @@
 
             <!-- Botones -->
             <HBox spacing="40" alignment="CENTER">
-                <Button fx:id="botonAtaque" text="Al ataque" styleClass="boton-accion"/>
-                <Button fx:id="botonCancelar" text="Mejor lo pienso" styleClass="boton-cancelar"/>
+                <Button fx:id="botonAtaque" text="%ui.al.ataque" styleClass="boton-accion"/>
+                <Button fx:id="botonCancelar" text="%ui.mejor.lo.pienso" styleClass="boton-cancelar"/>
             </HBox>
         </VBox>
     </center>
