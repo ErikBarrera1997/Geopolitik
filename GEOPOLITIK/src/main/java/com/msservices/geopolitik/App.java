@@ -1,5 +1,6 @@
 package com.msservices.geopolitik;
 
+import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.init.loadGlobalVariables;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -17,9 +18,9 @@ public class App extends Application {
         double screenWidth = screen.getVisualBounds().getWidth();
         double screenHeight = screen.getVisualBounds().getHeight();
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("views/mainView.fxml"));
+        FXMLLoader loader = I18n.loader(getClass().getResource("views/mainView.fxml"));
         Scene scene = new Scene(loader.load(), screenWidth, screenHeight);
-        stage.setTitle("Geopolitik");
+        stage.setTitle(I18n.text("app.title"));
         stage.setScene(scene);
 
         stage.setX(screen.getVisualBounds().getMinX());

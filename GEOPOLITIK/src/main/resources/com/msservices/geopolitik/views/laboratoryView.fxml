@@ -16,15 +16,15 @@
             <!-- Encabezado -->
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <Circle fx:id="iconSuperior" radius="30" styleClass="icono-azul"/>
-                <Label text="Investigación" styleClass="titulo"/>
+                <Label text="%ui.investigacion" styleClass="titulo"/>
                 <Rectangle fx:id="iconExtra" width="30" height="30" styleClass="icono-blanco"/>
             </HBox>
 
             <!-- Tabs -->
             <HBox spacing="5" alignment="CENTER_RIGHT">
-                <Button fx:id="filtroTodas" text="Todas" styleClass="boton-filtro"/>
-                <Button fx:id="filtroMilitares" text="Militares" styleClass="boton-filtro"/>
-                <Button fx:id="filtroCiviles" text="Civiles" styleClass="boton-filtro"/>
+                <Button fx:id="filtroTodas" text="%ui.todas" styleClass="boton-filtro"/>
+                <Button fx:id="filtroMilitares" text="%ui.militares" styleClass="boton-filtro"/>
+                <Button fx:id="filtroCiviles" text="%ui.civiles" styleClass="boton-filtro"/>
             </HBox>
 
             <!-- Lista con scroll -->
@@ -33,7 +33,7 @@
             </ScrollPane>
 
             <!-- Etiqueta sobre la lista de seleccionadas -->
-            <Label text="En investigación" styleClass="titulo-seccion"/>
+            <Label text="%ui.en.investigacion" styleClass="titulo-seccion"/>
 
             <!-- Detalle de la mejora seleccionada -->
             <ScrollPane prefHeight="200" prefWidth="600" fitToWidth="true">
@@ -43,7 +43,7 @@
             <!-- Pie -->
             <HBox spacing="10" alignment="CENTER_RIGHT">
                 <Label fx:id="precioTotal" text="\$000000000" styleClass="precio-total"/>
-                <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+                <Button fx:id="botonAtras" text="%common.back" styleClass="boton-atras"/>
             </HBox>
         </VBox>
     </center>

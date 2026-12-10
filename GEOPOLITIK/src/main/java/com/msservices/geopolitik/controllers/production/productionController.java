@@ -1,5 +1,6 @@
 package com.msservices.geopolitik.controllers.production;
 
+import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryResourceQueries;
 import com.msservices.geopolitik.connection.queries.weaponQueries;
@@ -125,7 +126,7 @@ public class productionController implements interaction {
         if (moneyIcon != null && image != null) {
             moneyIcon.setImage(image);
         }
-        moneyLabel.setText("$" + amount);
+        moneyLabel.setText("$" + I18n.formatNumber(amount, 0));
         moneyRow.setVisible(true);
         moneyRow.setManaged(true);
     }
@@ -160,7 +161,7 @@ public class productionController implements interaction {
             row.getChildren().add(weaponIcon);
         }
 
-        Label nameLabel = new Label(recipe.name());
+        Label nameLabel = new Label(I18n.catalog(recipe.name()));
         nameLabel.getStyleClass().add("texto-dato");
         nameLabel.setMinWidth(130);
         row.getChildren().add(nameLabel);
@@ -243,8 +244,8 @@ public class productionController implements interaction {
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("fila-accion");
 
-        Label nameLabel = new Label(weaponName);
-        Label typeLabel = new Label("Arma");
+        Label nameLabel = new Label(I18n.catalog(weaponName));
+        Label typeLabel = new Label(I18n.text("production.weapon"));
         Label quantityLabel = new Label("1");
         nameLabel.getStyleClass().add("texto-dato");
         typeLabel.getStyleClass().add("texto-dato");

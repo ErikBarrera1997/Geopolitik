@@ -1,5 +1,6 @@
 package com.msservices.geopolitik.controllers.weapons;
 
+import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.init.loadWeapons;
 import com.msservices.geopolitik.interfaces.interaction;
@@ -114,12 +115,12 @@ public class WeaponsMarketControllers implements interaction {
             imageView.setImage(img);
         }
 
-        Label nameLabel = new Label(loadWeapons.getWeaponName(index));
+        Label nameLabel = new Label(I18n.catalog(loadWeapons.getWeaponName(index)));
         nameLabel.setStyle("-fx-text-fill: #f0ead0; -fx-font-size: 10px; -fx-font-weight: bold;");
         nameLabel.setWrapText(true);
         nameLabel.setAlignment(Pos.CENTER);
 
-        Label costLabel = new Label("$" + String.format("%.0f", loadWeapons.getWeaponCost(index)));
+        Label costLabel = new Label("$" + I18n.formatNumber(loadWeapons.getWeaponCost(index), 0));
         costLabel.setStyle("-fx-text-fill: #d9c97a; -fx-font-size: 9px;");
         costLabel.setAlignment(Pos.CENTER);
 
@@ -130,7 +131,7 @@ public class WeaponsMarketControllers implements interaction {
 
         tile.setOnMouseClicked(e -> {
             selectedWeaponIndex = index;
-            etiquetaTexto.setText(loadWeapons.getWeaponName(index));
+            etiquetaTexto.setText(I18n.catalog(loadWeapons.getWeaponName(index)));
             agregarAlCarrito(index);
             actualizarBotonCantidad();
             for (javafx.scene.Node child : gridArmas.getChildren()) {
@@ -162,7 +163,7 @@ public class WeaponsMarketControllers implements interaction {
 
     private void actualizarBotonCantidad() {
         int cantidad = (int) sliderCantidad.getValue();
-        botonCantidad.setText("Cantidad: " + cantidad);
+        botonCantidad.setText(I18n.format("market.quantity", cantidad));
     }
 
     @FXML
@@ -172,13 +173,13 @@ public class WeaponsMarketControllers implements interaction {
             cantidadStage.initModality(Modality.APPLICATION_MODAL);
             cantidadStage.initOwner(botonCantidad.getScene().getWindow());
             cantidadStage.initStyle(StageStyle.UNDECORATED);
-            cantidadStage.setTitle("Cantidad");
+            cantidadStage.setTitle(I18n.text("ui.cantidad"));
 
             VBox root = new VBox(15);
             root.setPadding(new Insets(20));
             root.setStyle("-fx-background-color: #2e4e2e; -fx-border-color: #1a3a1a; -fx-border-width: 2; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 6, 0, 2, 2);");
 
-            Label label = new Label("Cantidad");
+            Label label = new Label(I18n.text("ui.cantidad"));
             label.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #f0ead0;");
 
             popupSlider = new Slider(0, 100, sliderCantidad.getValue());
@@ -206,7 +207,7 @@ public class WeaponsMarketControllers implements interaction {
             HBox row = new HBox(10, popupSlider, popupCampo);
             row.setAlignment(Pos.CENTER_LEFT);
 
-            Button botonAceptar = new Button("Aceptar");
+            Button botonAceptar = new Button(I18n.text("market.accept"));
             botonAceptar.setStyle("-fx-background-color: #3a5a3a; -fx-text-fill: #f0ead0; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 6 16; -fx-border-color: #1a3a1a; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand;");
             botonAceptar.setOnAction(e -> {
                 sliderCantidad.setValue(popupSlider.getValue());
@@ -218,7 +219,7 @@ public class WeaponsMarketControllers implements interaction {
                 cantidadStage.close();
             });
 
-            Button botonRegresarPopup = new Button("Regresar");
+            Button botonRegresarPopup = new Button(I18n.text("market.return"));
             botonRegresarPopup.setStyle("-fx-background-color: #c49a3a; -fx-text-fill: #1a3a1a; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 6 16; -fx-border-color: #1a3a1a; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand;");
             botonRegresarPopup.setOnAction(e -> cantidadStage.close());
 
@@ -241,7 +242,7 @@ public class WeaponsMarketControllers implements interaction {
         if (cartIndices.isEmpty()) return;
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/weaponsViews/marketConfirmView.fxml"));
+            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/weaponsViews/marketConfirmView.fxml"));
             Parent root = loader.load();
             MarketConfirmControllers controller = loader.getController();
 
@@ -256,7 +257,7 @@ public class WeaponsMarketControllers implements interaction {
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(botonComprar.getScene().getWindow());
             stage.initStyle(StageStyle.TRANSPARENT);
-            stage.setTitle("Confirmar compra");
+            stage.setTitle(I18n.text("ui.confirmar.la.compra"));
 
             Scene scene = new Scene(root);
             scene.setFill(null);
