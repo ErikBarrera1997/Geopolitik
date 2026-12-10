@@ -145,4 +145,19 @@
             </VBox>
         </HBox>
     </center>
+
+    <bottom>
+        <HBox fx:id="barraEstado" styleClass="barra-estado" spacing="12" alignment="CENTER_LEFT">
+            <ImageView fx:id="banderaEstado" fitWidth="30" fitHeight="20" styleClass="estado-bandera"/>
+            <Label fx:id="lblEstadoPais" styleClass="estado-pais"/>
+            <Label fx:id="lblEstadoGobierno" styleClass="estado-dato"/>
+            <Separator orientation="VERTICAL" styleClass="estado-separador"/>
+            <Label fx:id="lblEstadoTesoreria" styleClass="estado-dato"/>
+            <Label fx:id="lblEstadoIngresos" styleClass="estado-dato"/>
+            <Separator orientation="VERTICAL" styleClass="estado-separador"/>
+            <Label fx:id="lblEstadoPoblacion" styleClass="estado-dato"/>
+            <Label fx:id="lblEstadoEstabilidad" styleClass="estado-dato"/>
+            <Label fx:id="lblEstadoProvincias" styleClass="estado-dato"/>
+        </HBox>
+    </bottom>
 </BorderPane>

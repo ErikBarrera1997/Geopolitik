@@ -5,12 +5,15 @@ import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.connection.queries.countryQueries.Country;
 import com.msservices.geopolitik.connection.queries.countryQueries.CountryResources;
+import com.msservices.geopolitik.connection.queries.provinceQueries.Province;
 import com.msservices.geopolitik.controllers.country.CountryViewControllers;
 import com.msservices.geopolitik.controllers.population.PopulationController;
 import com.msservices.geopolitik.controllers.mainMenuBar.WarMinisterController;
 import com.msservices.geopolitik.functions.mapFunctions;
+import com.msservices.geopolitik.init.loadFlags;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.init.loadMap;
+import java.util.List;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -24,6 +27,8 @@ import javafx.scene.control.Menu;
 import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
@@ -164,6 +169,37 @@ public class MenuController {
     private RadioMenuItem languageEnglishItem;
 
     @FXML
+    private HBox barraEstado;
+
+    @FXML
+    private ImageView banderaEstado;
+
+    @FXML
+    private Label lblEstadoPais;
+
+    @FXML
+    private Label lblEstadoGobierno;
+
+    @FXML
+    private Label lblEstadoTesoreria;
+
+    @FXML
+    private Label lblEstadoIngresos;
+
+    @FXML
+    private Label lblEstadoPoblacion;
+
+    @FXML
+    private Label lblEstadoEstabilidad;
+
+    @FXML
+    private Label lblEstadoProvincias;
+
+    private static final int ESTABILIDAD_ALTA = 70;
+    private static final int ESTABILIDAD_MEDIA = 40;
+    private static final List<String> ESTABILIDAD_CLASES = List.of("estabilidad-alta", "estabilidad-media", "estabilidad-baja");
+
+    @FXML
     public void initialize() {
         ToggleGroup languageGroup = new ToggleGroup();
         languageSpanishItem.setToggleGroup(languageGroup);
@@ -183,6 +219,49 @@ public class MenuController {
                 ajustarMapaAlContenedor();
             }
         });
+
+        actualizarBarraEstado();
+    }
+
+    /**
+     * Refreshes the bottom status bar from the database. Public so that future
+     * flows (turns, purchases) can call it after changing the player's state.
+     */
+    public void actualizarBarraEstado() {
+        countryQueries countryQueries = new countryQueries(DatabaseConnection.getInstance().getConnection());
+
+        var bandera = loadFlags.getFlags(11);
+        banderaEstado.setImage(bandera != null ? new Image(bandera.path(), 30, 20, false, true) : null);
+
+        Country pais = countryQueries.getCountryById(11);
+        if (pais != null) {
+            lblEstadoPais.setText(pais.name());
+            lblEstadoGobierno.setText(I18n.format("statusbar.government", I18n.catalog(pais.government())));
+        }
+
+        double tesoreria = countryQueries.getCountryMoney(11);
+        lblEstadoTesoreria.setText(I18n.format("statusbar.treasury", I18n.formatNumber(tesoreria, 0)));
+        lblEstadoTesoreria.setTooltip(new Tooltip(I18n.text("statusbar.treasury.tooltip")));
+
+        CountryResources recursos = countryQueries.getCountryResources(11);
+        int ingresos = recursos != null ? recursos.ingresos() : 0;
+        lblEstadoIngresos.setText(I18n.format("statusbar.income", I18n.formatNumber(ingresos, 0)));
+        lblEstadoIngresos.setTooltip(new Tooltip(I18n.text("statusbar.income.tooltip")));
+
+        // Population is summed per province: getCountryResources joins ProvinceResources
+        // and repeats each province once per resource, which inflates its population total.
+        List<Province> provincias = countryQueries.getProvincesByCountry(11);
+        long poblacion = provincias.stream().mapToLong(Province::population).sum();
+        lblEstadoPoblacion.setText(I18n.format("statusbar.population", I18n.formatNumber(poblacion, 0)));
+
+        double estabilidad = provincias.stream().mapToInt(Province::morale).average().orElse(0);
+        lblEstadoEstabilidad.setText(I18n.format("statusbar.stability", I18n.formatNumber(estabilidad, 0)));
+        lblEstadoEstabilidad.setTooltip(new Tooltip(I18n.text("statusbar.stability.tooltip")));
+        lblEstadoEstabilidad.getStyleClass().removeAll(ESTABILIDAD_CLASES);
+        lblEstadoEstabilidad.getStyleClass().add(estabilidad >= ESTABILIDAD_ALTA ? "estabilidad-alta"
+                : estabilidad >= ESTABILIDAD_MEDIA ? "estabilidad-media" : "estabilidad-baja");
+
+        lblEstadoProvincias.setText(I18n.format("statusbar.provinces", provincias.size()));
     }
 
     private void cargarDatosPais() {
