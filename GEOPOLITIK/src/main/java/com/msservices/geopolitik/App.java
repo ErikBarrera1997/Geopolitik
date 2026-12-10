@@ -19,10 +19,14 @@ public class App extends Application {
         double screenHeight = screen.getVisualBounds().getHeight();
 
         FXMLLoader loader = I18n.loader(getClass().getResource("views/mainView.fxml"));
-        Scene scene = new Scene(loader.load(), screenWidth, screenHeight);
+        Scene scene = new Scene(loader.load());
         stage.setTitle(I18n.text("app.title"));
         stage.setScene(scene);
 
+        // Size the window (decorations included), not the scene, so the bottom
+        // status bar is not hidden behind the taskbar.
+        stage.setWidth(screenWidth);
+        stage.setHeight(screenHeight);
         stage.setX(screen.getVisualBounds().getMinX());
         stage.setY(screen.getVisualBounds().getMinY());
 
