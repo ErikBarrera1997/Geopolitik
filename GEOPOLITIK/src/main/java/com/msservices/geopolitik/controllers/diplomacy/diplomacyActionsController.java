@@ -1,4 +1,5 @@
 package com.msservices.geopolitik.controllers.diplomacy;
+import com.msservices.geopolitik.GameConstants;
 
 import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.init.loadImages;
@@ -53,7 +54,7 @@ public class diplomacyActionsController implements interaction {
             "diplomacy.action.withdrawEmbassy"
     );
 
-    private static final int PLAYER_COUNTRY_ID = 11;
+    private static final int PLAYER_COUNTRY_ID = GameConstants.PLAYER_COUNTRY_ID;
     private static final String WAR_ACTION = "diplomacy.action.declareWar";
     private static final String COMMERCIAL_CANCEL_ACTION = "diplomacy.action.breakCommercial";
     private static final String MILITARY_CANCEL_ACTION = "diplomacy.action.breakMilitary";
