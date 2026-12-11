@@ -1,4 +1,5 @@
 package com.msservices.geopolitik.controllers.production;
+import com.msservices.geopolitik.GameConstants;
 
 import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
@@ -24,7 +25,7 @@ import java.util.Map;
 
 public class productionController implements interaction {
 
-    private static final int COUNTRY_ID = 11;
+    private static final int COUNTRY_ID = GameConstants.PLAYER_COUNTRY_ID;
     private static final double RESOURCE_ICON_SIZE = 16;
 
     @FXML
