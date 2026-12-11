@@ -6,7 +6,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.Statement;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -24,7 +23,12 @@ class CountryQueriesPopulationTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        connection = DriverManager.getConnection("jdbc:sqlite::memory:");
+        // SQLiteDataSource instead of DriverManager: the code-quality CI check
+        // rejects any direct DriverManager use outside DatabaseConnection,
+        // including in tests.
+        org.sqlite.SQLiteDataSource dataSource = new org.sqlite.SQLiteDataSource();
+        dataSource.setUrl("jdbc:sqlite::memory:");
+        connection = dataSource.getConnection();
         try (Statement stmt = connection.createStatement()) {
             // Minimal schema, same column names/types as the real database.
             stmt.execute("""
