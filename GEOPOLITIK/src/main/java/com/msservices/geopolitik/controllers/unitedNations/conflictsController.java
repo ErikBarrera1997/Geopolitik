@@ -190,8 +190,10 @@ public class conflictsController implements interaction {
 
     @Override
     public void goBack() {
-        Stage stage = (Stage) backButton.getScene().getWindow();
-        stage.close();
+        if (backButton != null && backButton.getScene() != null) {
+            Stage stage = (Stage) backButton.getScene().getWindow();
+            stage.close();
+        }
     }
 
     @Override

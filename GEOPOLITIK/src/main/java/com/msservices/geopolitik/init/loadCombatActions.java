@@ -42,9 +42,9 @@ public class loadCombatActions {
     }
 
     private static List<combatDescription> loadCombatDescriptions() {
-        try {
+        try (FileReader reader = new FileReader(DESCRIPTIONS_PATH)) {
             Gson gson = new Gson();
-            JsonObject jsonObject = gson.fromJson(new FileReader(DESCRIPTIONS_PATH), JsonObject.class);
+            JsonObject jsonObject = gson.fromJson(reader, JsonObject.class);
             Type listType = new TypeToken<List<combatDescription>>(){}.getType();
             return gson.fromJson(jsonObject.get("combat_list"), listType);
         } catch (Exception e) {
@@ -54,9 +54,9 @@ public class loadCombatActions {
     }
 
     private static List<combatOption> loadList(String key) {
-        try {
+        try (FileReader reader = new FileReader(JSON_PATH)) {
             Gson gson = new Gson();
-            JsonObject jsonObject = gson.fromJson(new FileReader(JSON_PATH), JsonObject.class);
+            JsonObject jsonObject = gson.fromJson(reader, JsonObject.class);
             Type listType = new TypeToken<List<combatOption>>(){}.getType();
             return gson.fromJson(jsonObject.get(key), listType);
         } catch (Exception e) {

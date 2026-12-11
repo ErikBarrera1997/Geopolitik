@@ -1,6 +1,6 @@
 # GEOPOLITIK
 
-[![Java CI](https://github.com/ErikBarrera1997/Geopolitik/actions/workflows/java-ci.yml/badge.svg?branch=main)](https://github.com/ErikBarrera1997/Geopolitik/actions/workflows/java-ci.yml)
+[![Java CI](https://github.com/ErikBarrera1997/Geopolitik/actions/workflows/java-ci.yml/badge.svg?branch=alpha)](https://github.com/ErikBarrera1997/Geopolitik/actions/workflows/java-ci.yml)
 
 Juego de estrategia para un jugador construido con Java 21, JavaFX 21 y SQLite.
 

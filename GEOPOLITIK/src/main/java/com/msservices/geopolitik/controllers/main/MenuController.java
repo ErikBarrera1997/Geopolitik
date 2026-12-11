@@ -1,4 +1,5 @@
 package com.msservices.geopolitik.controllers.main;
+import com.msservices.geopolitik.GameConstants;
 
 import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
@@ -230,27 +231,27 @@ public class MenuController {
     public void actualizarBarraEstado() {
         countryQueries countryQueries = new countryQueries(DatabaseConnection.getInstance().getConnection());
 
-        var bandera = loadFlags.getFlags(11);
+        var bandera = loadFlags.getFlags(GameConstants.PLAYER_COUNTRY_ID);
         banderaEstado.setImage(bandera != null ? new Image(bandera.path(), 30, 20, false, true) : null);
 
-        Country pais = countryQueries.getCountryById(11);
+        Country pais = countryQueries.getCountryById(GameConstants.PLAYER_COUNTRY_ID);
         if (pais != null) {
             lblEstadoPais.setText(pais.name());
             lblEstadoGobierno.setText(I18n.format("statusbar.government", I18n.catalog(pais.government())));
         }
 
-        double tesoreria = countryQueries.getCountryMoney(11);
+        double tesoreria = countryQueries.getCountryMoney(GameConstants.PLAYER_COUNTRY_ID);
         lblEstadoTesoreria.setText(I18n.format("statusbar.treasury", I18n.formatNumber(tesoreria, 0)));
         lblEstadoTesoreria.setTooltip(new Tooltip(I18n.text("statusbar.treasury.tooltip")));
 
-        CountryResources recursos = countryQueries.getCountryResources(11);
+        CountryResources recursos = countryQueries.getCountryResources(GameConstants.PLAYER_COUNTRY_ID);
         int ingresos = recursos != null ? recursos.ingresos() : 0;
         lblEstadoIngresos.setText(I18n.format("statusbar.income", I18n.formatNumber(ingresos, 0)));
         lblEstadoIngresos.setTooltip(new Tooltip(I18n.text("statusbar.income.tooltip")));
 
         // Population is summed per province: getCountryResources joins ProvinceResources
         // and repeats each province once per resource, which inflates its population total.
-        List<Province> provincias = countryQueries.getProvincesByCountry(11);
+        List<Province> provincias = countryQueries.getProvincesByCountry(GameConstants.PLAYER_COUNTRY_ID);
         long poblacion = provincias.stream().mapToLong(Province::population).sum();
         lblEstadoPoblacion.setText(I18n.format("statusbar.population", I18n.formatNumber(poblacion, 0)));
 
@@ -266,7 +267,7 @@ public class MenuController {
 
     private void cargarDatosPais() {
         countryQueries countryQueries = new countryQueries(DatabaseConnection.getInstance().getConnection());
-        CountryResources recursos = countryQueries.getCountryResources(11);
+        CountryResources recursos = countryQueries.getCountryResources(GameConstants.PLAYER_COUNTRY_ID);
         if (recursos == null) return;
 
         lblPoblacion.setText(I18n.format("menu.population", I18n.formatNumber(recursos.population(), 0)));
@@ -366,14 +367,14 @@ public class MenuController {
     @FXML
     private void onPoblacionClick() {
         countryQueries countryQueries = new countryQueries(DatabaseConnection.getInstance().getConnection());
-        var countryPop = countryQueries.getTotalCountryPopulation(11);
+        var countryPop = countryQueries.getTotalCountryPopulation(GameConstants.PLAYER_COUNTRY_ID);
         if (countryPop == null) return;
 
         try {
             FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/populationView.fxml"));
             Parent root = loader.load();
             PopulationController controller = loader.getController();
-            controller.setPopulationData(countryPop.countryName(), countryPop.totalPopulation(), 11);
+            controller.setPopulationData(countryPop.countryName(), countryPop.totalPopulation(), GameConstants.PLAYER_COUNTRY_ID);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());
@@ -389,7 +390,7 @@ public class MenuController {
     @FXML
     private void onFinanzasClick() {
         countryQueries countryQueries = new countryQueries(DatabaseConnection.getInstance().getConnection());
-        CountryResources recursos = countryQueries.getCountryResources(11);
+        CountryResources recursos = countryQueries.getCountryResources(GameConstants.PLAYER_COUNTRY_ID);
         if (recursos == null) return;
 
         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
@@ -426,7 +427,7 @@ public class MenuController {
             FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/warMinisterView.fxml"));
             Parent root = loader.load();
             WarMinisterController controller = loader.getController();
-            controller.setCountryId(11);
+            controller.setCountryId(GameConstants.PLAYER_COUNTRY_ID);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(imagenPrincipal.getScene().getWindow());

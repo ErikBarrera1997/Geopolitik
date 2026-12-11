@@ -107,7 +107,7 @@ public class MarketConfirmControllers implements interaction {
         }
 
         countryQueries q = new countryQueries(DatabaseConnection.getInstance().getConnection());
-        double money = q.getCountryMoney(11);
+        double money = q.getCountryMoney(countryId);
 
         lblCosto.setText("$" + I18n.formatNumber(total, 0));
         lblIngresos.setText("$" + I18n.formatNumber(money, 0));

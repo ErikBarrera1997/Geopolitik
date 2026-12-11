@@ -102,8 +102,10 @@ public class WarMinisterController implements interaction {
 
     @Override
     public void goBack() {
-        Stage stage = (Stage) botonAtras.getScene().getWindow();
-        stage.close();
+        if (botonAtras != null && botonAtras.getScene() != null) {
+            Stage stage = (Stage) botonAtras.getScene().getWindow();
+            stage.close();
+        }
     }
 
     @Override
