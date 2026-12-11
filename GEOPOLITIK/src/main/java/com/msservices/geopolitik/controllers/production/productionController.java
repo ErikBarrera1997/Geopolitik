@@ -4,6 +4,7 @@ import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryResourceQueries;
 import com.msservices.geopolitik.connection.queries.weaponQueries;
 import com.msservices.geopolitik.functions.formatFunctions;
+import com.msservices.geopolitik.functions.iconHelper;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
 import javafx.fxml.FXML;
@@ -16,6 +17,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.util.HashMap;
@@ -244,17 +246,27 @@ public class productionController implements interaction {
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("fila-accion");
 
+        Image weaponImage = getWeaponIcon(weaponName);
+        if (weaponImage != null) {
+            ImageView weaponIcon = new ImageView(weaponImage);
+            weaponIcon.setFitWidth(20);
+            weaponIcon.setFitHeight(20);
+            weaponIcon.setPreserveRatio(true);
+            row.getChildren().add(weaponIcon);
+        }
+
         Label nameLabel = new Label(weaponName);
         Label typeLabel = new Label("Arma");
-        Label quantityLabel = new Label("1");
+        Label quantityLabel = new Label("x1");
         nameLabel.getStyleClass().add("texto-dato");
-        typeLabel.getStyleClass().add("texto-dato");
+        typeLabel.getStyleClass().add("texto-secundario");
         quantityLabel.getStyleClass().add("texto-dato");
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
         Button removeButton = new Button();
+        removeButton.setGraphic(iconHelper.createVectorIcon(iconHelper.SVG_CLOSE, 10, Color.web("#f4eed6")));
         removeButton.getStyleClass().add("boton-remover");
         removeButton.setOnAction(e -> productionList.getChildren().remove(row));
 

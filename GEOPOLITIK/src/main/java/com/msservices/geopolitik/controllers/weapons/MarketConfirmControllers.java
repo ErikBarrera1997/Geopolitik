@@ -3,6 +3,7 @@ package com.msservices.geopolitik.controllers.weapons;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.functions.formatFunctions;
+import com.msservices.geopolitik.functions.iconHelper;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.init.loadWeapons;
 import com.msservices.geopolitik.interfaces.interaction;
@@ -11,10 +12,12 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.util.List;
@@ -47,6 +50,10 @@ public class MarketConfirmControllers implements interaction {
 
     @FXML
     public void initialize() {
+        if (botonReset != null) {
+            botonReset.setGraphic(iconHelper.createVectorIcon(iconHelper.SVG_RESET, 14, Color.web("#f4eed6")));
+            botonReset.setTooltip(new Tooltip("Vaciar elementos seleccionados del carrito"));
+        }
     }
 
     public void setStage(Stage stage) {
@@ -91,15 +98,15 @@ public class MarketConfirmControllers implements interaction {
             icon.setFitHeight(32);
 
             Label lblName = new Label(name);
-            lblName.setStyle("-fx-text-fill: #1a3a1a; -fx-font-size: 13px; -fx-font-weight: bold;");
+            lblName.getStyleClass().add("confirm-item-name");
             lblName.setPrefWidth(140);
 
             Label lblQty = new Label("x" + qty);
-            lblQty.setStyle("-fx-text-fill: #1a3a1a; -fx-font-size: 12px;");
+            lblQty.getStyleClass().add("confirm-item-qty");
             lblQty.setPrefWidth(40);
 
             Label lblSubtotal = new Label("$" + formatFunctions.formatNumber(subtotal, 0));
-            lblSubtotal.setStyle("-fx-text-fill: #5a3a1a; -fx-font-size: 12px; -fx-font-weight: bold;");
+            lblSubtotal.getStyleClass().add("confirm-item-subtotal");
 
             row.getChildren().addAll(icon, lblName, lblQty, lblSubtotal);
             row.setMouseTransparent(true);
@@ -112,13 +119,14 @@ public class MarketConfirmControllers implements interaction {
         lblCosto.setText("$" + formatFunctions.formatNumber(total, 0));
         lblIngresos.setText("$" + formatFunctions.formatNumber(money, 0));
 
+        lblTotal.getStyleClass().removeAll("valor-total", "total-insuficiente");
         if (money < total) {
             lblTotal.setText("No te lo puedes permitir");
-            lblTotal.setStyle("-fx-text-fill: #8b0000; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #d9c97a; -fx-padding: 6 12; -fx-border-radius: 4; -fx-background-radius: 4;");
+            lblTotal.getStyleClass().add("total-insuficiente");
             botonComprar.setDisable(true);
         } else {
             lblTotal.setText("Total: $" + formatFunctions.formatNumber(total, 0));
-            lblTotal.setStyle("-fx-text-fill: #c49a3a; -fx-font-size: 15px; -fx-font-weight: bold;");
+            lblTotal.getStyleClass().add("valor-total");
             botonComprar.setDisable(false);
         }
     }

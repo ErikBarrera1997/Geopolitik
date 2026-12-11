@@ -1,64 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 <?import javafx.geometry.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.msservices.geopolitik.controllers.mainMenuBar.WarMinisterController"
-            minWidth="600" minHeight="450">
+            minWidth="700" minHeight="480">
     <stylesheets>
-        /com/msservices/geopolitik/styles/warMinisterStyles/warMinisterStyles.css
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/warMinisterStyles/warMinisterStyles.css"/>
     </stylesheets>
 
     <center>
-        <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel-fuerzas">
+        <VBox spacing="14" alignment="TOP_CENTER" styleClass="panel-fuerzas">
 
             <!-- Encabezado -->
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <Rectangle fx:id="iconSuperior" width="80" height="60" styleClass="icono-blanco"/>
-                <Rectangle fx:id="etiquetaSuperior" width="400" height="60" styleClass="etiqueta-blanca"/>
+            <HBox spacing="14" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="tarjeta-encabezado">
+                <StackPane styleClass="bandera-marco">
+                    <ImageView fx:id="iconSuperior" fitWidth="72" fitHeight="44" preserveRatio="true"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Fuerzas armadas" styleClass="titulo"/>
+                    <Label fx:id="lblSubtituloFuerzas" text="Estado mayor y despliegue de unidades" styleClass="texto-dato-claro"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <StackPane styleClass="icono-marco">
+                    <ImageView fx:id="iconArmasBanner" fitWidth="32" fitHeight="32" preserveRatio="true"/>
+                </StackPane>
             </HBox>
 
-            <!-- Título -->
-            <Label text="Fuerzas armadas" styleClass="titulo"/>
-
             <!-- Sección de listas -->
-            <HBox spacing="20" alignment="CENTER" VBox.vgrow="ALWAYS">
+            <HBox spacing="16" alignment="CENTER" VBox.vgrow="ALWAYS">
                 <!-- Ejército -->
-                <VBox spacing="5" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <VBox spacing="8" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                     <Label text="Ejército" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
-                        <VBox fx:id="listaEjercito" spacing="3" styleClass="lista-scroll" fillWidth="true"/>
+                        <VBox fx:id="listaEjercito" spacing="5" styleClass="lista-scroll" fillWidth="true"/>
                     </ScrollPane>
-                    <Rectangle fx:id="iconReclutamiento" width="30" height="30" styleClass="icono-blanco"/>
-                    <Label text="Centro de reclutamiento" styleClass="texto-dato"/>
+                    <HBox spacing="8" alignment="CENTER" maxWidth="Infinity" styleClass="pie-rama">
+                        <ImageView fx:id="iconReclutamiento" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                        <Label text="Centro de reclutamiento" styleClass="texto-rama"/>
+                    </HBox>
                 </VBox>
 
                 <!-- Fuerza aérea -->
-                <VBox spacing="5" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <VBox spacing="8" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                     <Label text="Fuerza aérea" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
-                        <VBox fx:id="listaAerea" spacing="3" styleClass="lista-scroll" fillWidth="true"/>
+                        <VBox fx:id="listaAerea" spacing="5" styleClass="lista-scroll" fillWidth="true"/>
                     </ScrollPane>
-                    <Rectangle fx:id="iconProduccion" width="30" height="30" styleClass="icono-blanco"/>
-                    <Label text="Producción de armas" styleClass="texto-dato"/>
+                    <HBox spacing="8" alignment="CENTER" maxWidth="Infinity" styleClass="pie-rama">
+                        <ImageView fx:id="iconProduccion" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                        <Label text="Producción de armas" styleClass="texto-rama"/>
+                    </HBox>
                 </VBox>
 
                 <!-- Marina de guerra -->
-                <VBox spacing="5" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <VBox spacing="8" alignment="CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                     <Label text="Marina de guerra" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
-                        <VBox fx:id="listaMarina" spacing="3" styleClass="lista-scroll" fillWidth="true"/>
+                        <VBox fx:id="listaMarina" spacing="5" styleClass="lista-scroll" fillWidth="true"/>
                     </ScrollPane>
-                    <Rectangle fx:id="iconProhibidas" width="30" height="30" styleClass="icono-blanco"/>
-                    <Label text="Armas prohibidas" styleClass="texto-dato"/>
+                    <HBox spacing="8" alignment="CENTER" maxWidth="Infinity" styleClass="pie-rama">
+                        <ImageView fx:id="iconProhibidas" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                        <Label text="Armas prohibidas" styleClass="texto-rama"/>
+                    </HBox>
                 </VBox>
             </HBox>
 
             <!-- Botón Atrás -->
-            <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            <HBox alignment="CENTER_RIGHT" maxWidth="Infinity">
+                <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            </HBox>
         </VBox>
     </center>
 </BorderPane>

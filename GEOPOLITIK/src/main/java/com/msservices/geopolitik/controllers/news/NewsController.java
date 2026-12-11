@@ -1,17 +1,25 @@
 package com.msservices.geopolitik.controllers.news;
 
+import com.msservices.geopolitik.functions.iconHelper;
+import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Circle;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 public class NewsController implements interaction {
 
     @FXML
-    private Circle iconSuperior;
+    private ImageView iconSuperior;
+
+    @FXML
+    private Button labelAnterior;
+
+    @FXML
+    private Button labelSiguiente;
 
     @FXML
     private VBox listaRegistros;
@@ -33,6 +41,15 @@ public class NewsController implements interaction {
 
     @FXML
     public void initialize() {
+        if (iconSuperior != null) {
+            iconSuperior.setImage(loadImages.getIcon("news"));
+        }
+        if (labelAnterior != null) {
+            labelAnterior.setGraphic(iconHelper.createVectorIcon(iconHelper.SVG_CHEVRON_LEFT, 14, Color.web("#f4eed6")));
+        }
+        if (labelSiguiente != null) {
+            labelSiguiente.setGraphic(iconHelper.createVectorIcon(iconHelper.SVG_CHEVRON_RIGHT, 14, Color.web("#f4eed6")));
+        }
         botonAtras.setOnAction(e -> goBack());
     }
 

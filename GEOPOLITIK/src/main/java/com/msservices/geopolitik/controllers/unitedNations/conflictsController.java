@@ -40,6 +40,16 @@ public class conflictsController implements interaction {
 
     @FXML
     public void initialize() {
+        if (conflictsIcon != null) {
+            Image img = loadImages.getIcon("military_actions");
+            if (img != null) {
+                ImageView iv = new ImageView(img);
+                iv.setFitWidth(28);
+                iv.setFitHeight(28);
+                iv.setPreserveRatio(true);
+                conflictsIcon.setGraphic(iv);
+            }
+        }
         backButton.setOnAction(e -> goBack());
         loadConflicts();
     }

@@ -7,6 +7,7 @@ import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.connection.queries.countryQueries.CountryDetails;
 import com.msservices.geopolitik.connection.queries.provinceQueries.ProvinceData;
 import com.msservices.geopolitik.connection.queries.provinceQueries;
+import com.msservices.geopolitik.functions.formatFunctions;
 import com.msservices.geopolitik.init.loadFlags;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
@@ -19,14 +20,15 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class CountryViewControllers implements interaction {
 
-    @FXML private Pane mapaProvincias;
+    @FXML private StackPane mapaProvincias;
+    @FXML private ImageView iconMapaPlaceholder;
     @FXML private ImageView bandera;
     @FXML private ImageView icon1;
     @FXML private ImageView icon2;
@@ -60,8 +62,8 @@ public class CountryViewControllers implements interaction {
         if (details != null) {
             lblCapital.setText(details.capitalName());
             lblGobierno.setText(details.government());
-            lblPoblacion.setText(String.valueOf(details.totalPopulation()));
-            lblIngresos.setText(String.valueOf(details.totalIngresos()));
+            lblPoblacion.setText(formatFunctions.formatNumber(details.totalPopulation(), 0));
+            lblIngresos.setText("$" + formatFunctions.formatNumber(details.totalIngresos(), 0));
 
             String gov = details.government().toLowerCase();
             if (gov.contains("república") || gov.contains("republic")) {
@@ -154,6 +156,9 @@ public class CountryViewControllers implements interaction {
         icon3.setImage(loadImages.getIcon("population"));
         icon4.setImage(loadImages.getIcon("money"));
         icon5.setImage(loadImages.getIcon("diplomacy"));
+        if (iconMapaPlaceholder != null) {
+            iconMapaPlaceholder.setImage(loadImages.getIcon("provinces"));
+        }
         botonAtras.setOnAction(e -> goBack());
     }
 

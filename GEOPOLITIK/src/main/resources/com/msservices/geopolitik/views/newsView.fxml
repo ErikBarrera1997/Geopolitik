@@ -1,38 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 <?import javafx.geometry.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.msservices.geopolitik.controllers.news.NewsController"
-            stylesheets="/com/msservices/geopolitik/styles/newsStyles.css">
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.news.NewsController">
+    <stylesheets>
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/newsStyles.css"/>
+    </stylesheets>
 
     <center>
-        <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel-registro">
+        <VBox spacing="12" alignment="TOP_CENTER" styleClass="panel-registro" minWidth="440">
 
-            <!-- Etiqueta superior -->
-            <Circle fx:id="iconSuperior" radius="45" styleClass="icono-azul"/>
+            <!-- Encabezado -->
+            <HBox spacing="12" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="tarjeta-encabezado">
+                <StackPane styleClass="icono-marco">
+                    <ImageView fx:id="iconSuperior" fitWidth="36" fitHeight="36" preserveRatio="true"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Noticias" styleClass="titulo"/>
+                    <Label text="Registro de acontecimientos internacionales" styleClass="texto-dato-claro"/>
+                </VBox>
+            </HBox>
 
-            <!-- Etiquetas de fecha -->
-            <HBox spacing="5" alignment="CENTER_RIGHT">
-                <Label fx:id="labelAnterior" text="&lt;" styleClass="etiqueta-fecha" onMouseClicked="#onFechaAnteriorClick"/>
+            <!-- Controles de fecha -->
+            <HBox spacing="6" alignment="CENTER_RIGHT" maxWidth="Infinity">
+                <Label text="Período:" styleClass="subtitulo"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="labelAnterior" styleClass="boton-fecha" onAction="#onFechaAnteriorClick"/>
                 <Label fx:id="labelFecha" text="Fecha" styleClass="etiqueta-fecha" onMouseClicked="#onFechaClick"/>
-                <Label fx:id="labelSiguiente" text="&gt;" styleClass="etiqueta-fecha" onMouseClicked="#onFechaSiguienteClick"/>
+                <Button fx:id="labelSiguiente" styleClass="boton-fecha" onAction="#onFechaSiguienteClick"/>
             </HBox>
 
             <!-- Lista con scroll -->
-            <ScrollPane prefHeight="200" prefWidth="400" fitToWidth="true">
-                <VBox fx:id="listaRegistros" spacing="5" styleClass="lista-scroll">
-                    <Label text="Registro 1"/>
-                    <Label text="Registro 2"/>
-                    <Label text="Registro 3"/>
+            <ScrollPane prefHeight="240" prefWidth="440" fitToWidth="true">
+                <VBox fx:id="listaRegistros" spacing="6" styleClass="lista-scroll">
+                    <Label text="Registro 1" styleClass="fila-dato" maxWidth="Infinity"/>
+                    <Label text="Registro 2" styleClass="fila-dato" maxWidth="Infinity"/>
+                    <Label text="Registro 3" styleClass="fila-dato" maxWidth="Infinity"/>
                 </VBox>
             </ScrollPane>
 
             <!-- Botón inferior -->
-            <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            <HBox alignment="CENTER_RIGHT" maxWidth="Infinity">
+                <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            </HBox>
         </VBox>
     </center>
 </BorderPane>

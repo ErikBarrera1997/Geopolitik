@@ -1,28 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 <?import javafx.geometry.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.msservices.geopolitik.controllers.diplomacy.diplomacyCountryController"
-            minWidth="600" minHeight="450">
+            minWidth="680" minHeight="500">
     <stylesheets>
-        /com/msservices/geopolitik/styles/diplomacyStyles/diplomacyStyles.css
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/diplomacyStyles/diplomacyStyles.css"/>
     </stylesheets>
 
     <center>
-        <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel-diplomacia">
+        <VBox spacing="14" alignment="TOP_CENTER" styleClass="panel-diplomacia">
 
             <!-- Encabezado -->
-            <ImageView fx:id="iconSuperior" fitWidth="120" fitHeight="60" preserveRatio="true"/>
+            <HBox spacing="14" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="tarjeta-encabezado">
+                <StackPane styleClass="bandera-marco">
+                    <ImageView fx:id="iconSuperior" fitWidth="72" fitHeight="44" preserveRatio="true"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Diplomacia" styleClass="titulo"/>
+                    <Label text="Relaciones internacionales y acuerdos exteriores" styleClass="texto-dato-claro"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <StackPane styleClass="icono-marco">
+                    <ImageView fx:id="iconDiplomaciaHeader" fitWidth="30" fitHeight="30" preserveRatio="true"/>
+                </StackPane>
+            </HBox>
 
             <!-- Sección izquierda + derecha -->
-            <HBox spacing="10" alignment="CENTER" VBox.vgrow="ALWAYS">
+            <HBox spacing="16" alignment="CENTER" VBox.vgrow="ALWAYS">
                 <!-- Izquierda -->
-                <VBox spacing="10" alignment="TOP_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <VBox spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                     <Label text="Últimos sucesos" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaSucesos" spacing="5" styleClass="lista-scroll" fillWidth="true"/>
@@ -31,14 +45,14 @@
                     <Label text="Aliados" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaAliados" spacing="5" styleClass="lista-scroll" fillWidth="true">
-                            <Label text="Nombre" styleClass="texto-dato"/>
+                            <Label text="Sin aliados registrados" styleClass="texto-dato"/>
                         </VBox>
                     </ScrollPane>
 
                     <Label text="Enemigos" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaEnemigos" spacing="5" styleClass="lista-scroll" fillWidth="true">
-                            <Label text="Nombre" styleClass="texto-dato"/>
+                            <Label text="Sin enemigos registrados" styleClass="texto-dato"/>
                         </VBox>
                     </ScrollPane>
 
@@ -46,40 +60,59 @@
                 </VBox>
 
                 <!-- Derecha -->
-                <VBox fx:id="listaDiplomacia" spacing="8" alignment="TOP_LEFT" styleClass="lista-diplomacia" HBox.hgrow="ALWAYS" maxWidth="Infinity" VBox.vgrow="ALWAYS">
-                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
-                        <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Firmar tratado de no agresión" styleClass="texto-dato"/>
-                    </HBox>
-                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
-                        <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Acuerdo comercial" styleClass="texto-dato"/>
-                    </HBox>
-                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
-                        <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Crear alianza militar" styleClass="texto-dato"/>
-                    </HBox>
-                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
-                        <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Solicitar acceso a espacio aéreo" styleClass="texto-dato"/>
-                    </HBox>
-                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
-                        <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Enviar apoyo económico" styleClass="texto-dato"/>
-                    </HBox>
-                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
-                        <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Enviar apoyo militar" styleClass="texto-dato"/>
-                    </HBox>
-                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="hbox-fila">
-                        <Rectangle width="24" height="24" styleClass="icono-blanco"/>
-                        <Label text="Enviar ultimátum" styleClass="texto-dato"/>
-                    </HBox>
+                <VBox spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity" VBox.vgrow="ALWAYS">
+                    <Label text="Acciones disponibles" styleClass="subtitulo"/>
+                    <VBox fx:id="listaDiplomacia" spacing="8" alignment="TOP_LEFT" styleClass="lista-diplomacia" VBox.vgrow="ALWAYS">
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="hbox-fila">
+                            <StackPane styleClass="nav-icon-frame">
+                                <ImageView fx:id="iconNoAgresion" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                            </StackPane>
+                            <Label text="Firmar tratado de no agresión" styleClass="texto-dato"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="hbox-fila">
+                            <StackPane styleClass="nav-icon-frame">
+                                <ImageView fx:id="iconComercio" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                            </StackPane>
+                            <Label text="Acuerdo comercial" styleClass="texto-dato"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="hbox-fila">
+                            <StackPane styleClass="nav-icon-frame">
+                                <ImageView fx:id="iconAlianza" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                            </StackPane>
+                            <Label text="Crear alianza militar" styleClass="texto-dato"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="hbox-fila">
+                            <StackPane styleClass="nav-icon-frame">
+                                <ImageView fx:id="iconEspacioAereo" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                            </StackPane>
+                            <Label text="Solicitar acceso a espacio aéreo" styleClass="texto-dato"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="hbox-fila">
+                            <StackPane styleClass="nav-icon-frame">
+                                <ImageView fx:id="iconApoyoEco" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                            </StackPane>
+                            <Label text="Enviar apoyo económico" styleClass="texto-dato"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="hbox-fila">
+                            <StackPane styleClass="nav-icon-frame">
+                                <ImageView fx:id="iconApoyoMil" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                            </StackPane>
+                            <Label text="Enviar apoyo militar" styleClass="texto-dato"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="hbox-fila">
+                            <StackPane styleClass="nav-icon-frame">
+                                <ImageView fx:id="iconUltimatum" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                            </StackPane>
+                            <Label text="Enviar ultimátum" styleClass="texto-dato"/>
+                        </HBox>
+                    </VBox>
                 </VBox>
             </HBox>
 
             <!-- Botón Atrás -->
-            <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            <HBox alignment="CENTER_RIGHT" maxWidth="Infinity">
+                <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            </HBox>
         </VBox>
     </center>
 </BorderPane>

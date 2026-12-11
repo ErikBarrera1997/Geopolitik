@@ -1,81 +1,95 @@
-.root {
-    -fx-font-family: "Georgia";
-    -fx-background-color: #2e4e2e;
-}
+/* Weapons market styles (extends theme.css) */
 
 .panel-mercado {
-    -fx-background-color: #2e4e2e;
-    -fx-padding: 20;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 2;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 6, 0, 2, 2);
+    -fx-background-color: linear-gradient(to bottom, #3b5b3b, #314e31);
+    -fx-padding: 18;
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 6, 0, 0, 2);
 }
 
-.panel-mercado .label {
-    -fx-text-fill: #f0ead0;
-}
-
-.titulo {
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-}
-
-.subtitulo {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-}
-
-.imagen-icono {
-    -fx-fill: #d9c97a;
-    -fx-stroke: #1a3a1a;
-    -fx-stroke-width: 2;
+.barra-seleccion {
+    -fx-background-color: #294329;
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 6 10;
 }
 
 .etiqueta-texto {
-    -fx-background-color: #d9c97a;
-    -fx-padding: 5 10;
+    -fx-background-color: #ded084;
+    -fx-padding: 6 10;
     -fx-border-color: #1a3a1a;
     -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
     -fx-text-fill: #1a3a1a;
     -fx-font-size: 13px;
+    -fx-font-weight: bold;
 }
 
-.lista-desplegable {
-    -fx-background-color: #d9c97a;
+.scroll-armas {
+    -fx-background-color: #253d25;
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.scroll-armas .viewport {
+    -fx-background-color: #253d25;
+}
+
+.grid-armas {
+    -fx-padding: 8;
+}
+
+.weapon-tile {
+    -fx-background-color: linear-gradient(to bottom, #3e603e, #335233);
     -fx-border-color: #1a3a1a;
     -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 1);
 }
 
-.lista-desplegable .list-cell {
-    -fx-background-color: #d9c97a;
-    -fx-text-fill: #1a3a1a;
-    -fx-font-family: "Georgia";
+.weapon-tile:hover {
+    -fx-background-color: linear-gradient(to bottom, #4b704b, #3d5f3d);
+    -fx-border-color: #c49a3a;
 }
 
-.lista-desplegable .list-cell:hover {
-    -fx-background-color: #c4b06a;
+.weapon-tile-selected {
+    -fx-background-color: linear-gradient(to bottom, #547a54, #436643);
+    -fx-border-color: #e0b44c;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(196,154,58,0.4), 6, 0, 0, 0);
 }
 
-.lista-desplegable .text-field {
-    -fx-text-fill: #1a3a1a;
+.weapon-tile-name {
+    -fx-text-fill: #f4eed6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
 }
 
-.campo-cantidad {
-    -fx-background-color: #f0ead0;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-text-fill: #1a3a1a;
+.weapon-tile-cost {
+    -fx-text-fill: #e3d388;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
 }
 
 .boton-cantidad {
-    -fx-background-color: #c49a3a;
-    -fx-text-fill: #1a3a1a;
+    -fx-background-color: linear-gradient(to bottom, #cfa342, #ae8527);
+    -fx-text-fill: #152b15;
     -fx-font-weight: bold;
-    -fx-font-size: 14px;
-    -fx-padding: 8 20;
-    -fx-border-color: #1a3a1a;
+    -fx-font-size: 13px;
+    -fx-padding: 9 16;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
@@ -83,20 +97,20 @@
 }
 
 .boton-cantidad:hover {
-    -fx-background-color: #d4aa4a;
+    -fx-background-color: linear-gradient(to bottom, #deb250, #bd9232);
 }
 
 .boton-cantidad:pressed {
-    -fx-background-color: #b48a2a;
+    -fx-background-color: #9f7922;
 }
 
 .boton-comprar {
-    -fx-background-color: #3a5a3a;
-    -fx-text-fill: #f0ead0;
+    -fx-background-color: linear-gradient(to bottom, #496e49, #365636);
+    -fx-text-fill: #f4eed6;
     -fx-font-weight: bold;
-    -fx-font-size: 14px;
-    -fx-padding: 10 20;
-    -fx-border-color: #1a3a1a;
+    -fx-font-size: 13px;
+    -fx-padding: 9 16;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
@@ -104,20 +118,20 @@
 }
 
 .boton-comprar:hover {
-    -fx-background-color: #4a6a4a;
+    -fx-background-color: linear-gradient(to bottom, #567d56, #436643);
 }
 
 .boton-comprar:pressed {
-    -fx-background-color: #2a4a2a;
+    -fx-background-color: #2b472b;
 }
 
 .boton-mercado-negro {
-    -fx-background-color: #1a3a1a;
-    -fx-text-fill: #f0ead0;
+    -fx-background-color: linear-gradient(to bottom, #263326, #182218);
+    -fx-text-fill: #e3d388;
     -fx-font-weight: bold;
-    -fx-font-size: 14px;
-    -fx-padding: 10 20;
-    -fx-border-color: #000000;
+    -fx-font-size: 13px;
+    -fx-padding: 8 16;
+    -fx-border-color: #0e160e;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
@@ -125,20 +139,16 @@
 }
 
 .boton-mercado-negro:hover {
-    -fx-background-color: #2a4a2a;
-}
-
-.boton-mercado-negro:pressed {
-    -fx-background-color: #0a1a0a;
+    -fx-background-color: #324332;
 }
 
 .boton-regresar {
-    -fx-background-color: #c49a3a;
-    -fx-text-fill: #1a3a1a;
+    -fx-background-color: linear-gradient(to bottom, #cfa342, #ae8527);
+    -fx-text-fill: #152b15;
     -fx-font-weight: bold;
-    -fx-font-size: 14px;
-    -fx-padding: 10 20;
-    -fx-border-color: #1a3a1a;
+    -fx-font-size: 13px;
+    -fx-padding: 8 20;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
@@ -146,47 +156,27 @@
 }
 
 .boton-regresar:hover {
-    -fx-background-color: #d4aa4a;
+    -fx-background-color: linear-gradient(to bottom, #deb250, #bd9232);
 }
 
-.boton-regresar:pressed {
-    -fx-background-color: #b48a2a;
+.cantidad-popup {
+    -fx-background-color: #2e4e2e;
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 10, 0, 0, 3);
 }
 
 .slider .track {
-    -fx-background-color: #d9c97a;
+    -fx-background-color: #ded084;
     -fx-border-color: #1a3a1a;
     -fx-border-width: 1;
+    -fx-background-radius: 3;
 }
 
 .slider .thumb {
-    -fx-background-color: #3a5a3a;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-}
-
-.scroll-armas {
-    -fx-background-color: #2e4e2e;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-}
-
-.scroll-armas .viewport {
-    -fx-background-color: #2e4e2e;
-}
-
-.scroll-armas .scroll-bar {
-    -fx-background-color: #2e4e2e;
-}
-
-.scroll-armas .scroll-bar .thumb {
     -fx-background-color: #c49a3a;
     -fx-border-color: #1a3a1a;
     -fx-border-width: 1;
-}
-
-.scroll-armas .scroll-bar .increment-button,
-.scroll-armas .scroll-bar .decrement-button {
-    -fx-background-color: #3a5a3a;
-    -fx-border-color: #1a3a1a;
 }

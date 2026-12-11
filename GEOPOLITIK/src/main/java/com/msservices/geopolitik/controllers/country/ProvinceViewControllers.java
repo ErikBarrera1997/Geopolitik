@@ -5,19 +5,24 @@ import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.provinceQueries.ProvinceData;
 import com.msservices.geopolitik.connection.queries.defenseQueries.ProvinceDefense;
 import com.msservices.geopolitik.connection.queries.defenseQueries;
-import com.msservices.geopolitik.interfaces.interaction;
 import com.msservices.geopolitik.functions.formatFunctions;
+import com.msservices.geopolitik.functions.iconHelper;
+import com.msservices.geopolitik.init.loadFlags;
+import com.msservices.geopolitik.init.loadImages;
+import com.msservices.geopolitik.interfaces.interaction;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
+import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -26,15 +31,16 @@ import java.util.Map;
 
 public class ProvinceViewControllers implements interaction {
 
-    @FXML private Rectangle iconPoblacion;
-    @FXML private Rectangle iconPIB;
-    @FXML private Rectangle iconSoberania;
+    @FXML private ImageView iconHeaderProvincia;
+    @FXML private ImageView iconPoblacion;
+    @FXML private ImageView iconPIB;
+    @FXML private ImageView iconSoberania;
     @FXML private Label lblNombreProvincia;
     @FXML private Label valorPoblacion;
     @FXML private Label valorPIB;
     @FXML private Label valorSoberania;
     @FXML private VBox listaRecursos;
-    @FXML private Circle lockDefensas;
+    @FXML private Button lockDefensas;
     @FXML private ScrollPane defenseScroll;
     @FXML private VBox defenseList;
     @FXML private Button botonAcciones;
@@ -49,30 +55,69 @@ public class ProvinceViewControllers implements interaction {
         currentCountryId = data.getIdCountry();
         currentCountryName = countryName;
         lblNombreProvincia.setText(data.getName());
-        valorPoblacion.setText(String.valueOf(data.getTotalCountryPopulation()));
-        valorPIB.setText(String.valueOf(data.getTotalCountryIngresos()));
+        valorPoblacion.setText(formatFunctions.formatNumber(data.getTotalCountryPopulation(), 0));
+        valorPIB.setText("$" + formatFunctions.formatNumber(data.getTotalCountryIngresos(), 0));
         valorSoberania.setText(countryName);
+
+        var flag = loadFlags.getFlags(currentCountryId);
+        if (flag != null && iconSoberania != null) {
+            iconSoberania.setImage(new Image(flag.path(), 24, 16, true, true));
+        }
+
         populateResources(data.getResources());
     }
 
     private void populateResources(Map<String, Integer> resources) {
         listaRecursos.getChildren().clear();
         for (Map.Entry<String, Integer> entry : resources.entrySet()) {
-            HBox row = new HBox(5);
-            row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+            HBox row = new HBox(8);
+            row.setAlignment(Pos.CENTER_LEFT);
             row.getStyleClass().add("fila-dato");
+
+            Image resourceIcon = resolveResourceIcon(entry.getKey());
+            if (resourceIcon != null) {
+                ImageView iv = new ImageView(resourceIcon);
+                iv.setFitWidth(18);
+                iv.setFitHeight(18);
+                iv.setPreserveRatio(true);
+                row.getChildren().add(iv);
+            }
+
             Label nameLabel = new Label(entry.getKey() + ": " + formatFunctions.formatNumber(entry.getValue(), 0));
             row.getChildren().add(nameLabel);
             listaRecursos.getChildren().add(row);
         }
     }
 
+    private Image resolveResourceIcon(String resourceName) {
+        if (resourceName == null) return null;
+        String key = switch (resourceName.toLowerCase()) {
+            case "petróleo" -> "oil";
+            case "gas natural" -> "gas";
+            case "madera" -> "wood";
+            case "pesca" -> "fishing";
+            case "uranio" -> "uranium";
+            case "oro" -> "gold";
+            case "agricultura", "agrícultura" -> "farming";
+            case "acero" -> "steel";
+            case "industria" -> "industry";
+            case "electricidad" -> "electricity";
+            case "dinero" -> "money";
+            default -> null;
+        };
+        return key != null ? loadImages.getIcon(key) : null;
+    }
+
     private void unlockDefenses() {
-        lockDefensas.setFill(javafx.scene.paint.Color.web("#4a8c4a"));
+        lockDefensas.setGraphic(iconHelper.createVectorIcon(iconHelper.SVG_UNLOCK, 14, Color.web("#9fd88a")));
+        lockDefensas.setText("Defensas visibles");
         lockDefensas.setDisable(true);
         defenseScroll.setVisible(true);
         defenseScroll.setManaged(true);
         loadDefenses();
+        if (defenseScroll.getScene() != null && defenseScroll.getScene().getWindow() != null) {
+            defenseScroll.getScene().getWindow().sizeToScene();
+        }
     }
 
     private void loadDefenses() {
@@ -86,9 +131,19 @@ public class ProvinceViewControllers implements interaction {
     }
 
     private void addDefenseRow(ProvinceDefense defense) {
-        HBox row = new HBox(5);
-        row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        HBox row = new HBox(8);
+        row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("fila-dato");
+
+        Image weaponImg = loadImages.getWeaponImage(defense.weaponName());
+        if (weaponImg != null) {
+            ImageView iv = new ImageView(weaponImg);
+            iv.setFitWidth(20);
+            iv.setFitHeight(20);
+            iv.setPreserveRatio(true);
+            row.getChildren().add(iv);
+        }
+
         Label label = new Label(defense.weaponName() + ": " + formatFunctions.formatNumber(defense.quantity(), 0));
         row.getChildren().add(label);
         defenseList.getChildren().add(row);
@@ -123,8 +178,23 @@ public class ProvinceViewControllers implements interaction {
 
     @FXML
     public void initialize() {
+        if (iconHeaderProvincia != null) {
+            iconHeaderProvincia.setImage(loadImages.getIcon("provinces"));
+        }
+        if (iconPoblacion != null) {
+            iconPoblacion.setImage(loadImages.getIcon("population"));
+        }
+        if (iconPIB != null) {
+            iconPIB.setImage(loadImages.getIcon("money"));
+        }
+        if (iconSoberania != null) {
+            iconSoberania.setImage(loadImages.getIcon("provinces"));
+        }
+        if (lockDefensas != null) {
+            lockDefensas.setGraphic(iconHelper.createVectorIcon(iconHelper.SVG_LOCK, 14, Color.web("#f0ead0")));
+            lockDefensas.setOnAction(e -> unlockDefenses());
+        }
         botonAtras.setOnAction(e -> goBack());
         botonAcciones.setOnAction(e -> openCombatView());
-        lockDefensas.setOnMouseClicked(e -> unlockDefenses());
     }
 }

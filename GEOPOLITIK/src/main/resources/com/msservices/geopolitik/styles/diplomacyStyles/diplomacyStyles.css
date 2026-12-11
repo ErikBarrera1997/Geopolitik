@@ -1,168 +1,87 @@
-/* Colores y estilo general */
-.root {
-    -fx-font-family: "Georgia";
-    -fx-background-color: #2e4e2e;
-}
+/* Diplomacy view styles (extends theme.css) */
 
-/* Panel principal */
 .panel-diplomacia {
-    -fx-background-color: #3a5a3a;
-    -fx-padding: 10;
-    -fx-border-color: #1a3a1a;
+    -fx-background-color: linear-gradient(to bottom, #3b5b3b, #314e31);
+    -fx-padding: 18;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 1, 1);
 }
 
-/* Títulos */
-.titulo {
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 3, 0, 1, 1);
-}
-.subtitulo {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-}
-.texto-dato {
-    -fx-font-size: 13px;
-    -fx-text-fill: #d9c97a;
-}
-
-/* Iconos y etiquetas superiores */
-.icono-blanco {
-    -fx-fill: #4a6a4a;
-    -fx-stroke: #1a3a1a;
-    -fx-stroke-width: 1;
-    -fx-arc-width: 6;
-    -fx-arc-height: 6;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
-}
-.etiqueta-blanca {
-    -fx-fill: #c4b06a;
-    -fx-stroke: #1a3a1a;
-    -fx-stroke-width: 1;
-    -fx-arc-width: 4;
-    -fx-arc-height: 4;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
-}
-
-/* Listas con scroll */
-.lista-scroll {
-    -fx-background-color: #d9c97a;
-    -fx-border-color: #1a3a1a;
+.bandera-marco {
+    -fx-background-color: #162816;
+    -fx-border-color: #c49a3a;
     -fx-border-width: 1;
     -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 5;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
-}
-.lista-scroll .label {
-    -fx-text-fill: #1a3a1a;
-    -fx-font-size: 13px;
+    -fx-padding: 2;
 }
 
-/* Lista de diplomacia */
 .lista-diplomacia {
-    -fx-background-color: #c4b06a;
+    -fx-background-color: #ded084;
     -fx-border-color: #1a3a1a;
     -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
     -fx-padding: 8;
-    -fx-spacing: 8;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.16), 3, 0, 0, 1);
 }
+
 .lista-diplomacia .label {
-    -fx-text-fill: #1a3a1a;
-    -fx-font-size: 14px;
+    -fx-text-fill: #152b15;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
 }
+
 .lista-diplomacia .hbox-fila {
-    -fx-background-color: rgba(26, 58, 26, 0.15);
-    -fx-border-color: #1a3a1a;
+    -fx-background-color: linear-gradient(to bottom, #ccb872, #beaa64);
+    -fx-border-color: #294524;
     -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 5 8;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6 10;
+    -fx-cursor: hand;
 }
+
 .lista-diplomacia .hbox-fila:hover {
-    -fx-background-color: rgba(26, 58, 26, 0.3);
-}
-.lista-diplomacia .hbox-fila-selected {
-    -fx-background-color: rgba(26, 58, 26, 0.45);
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 5 8;
+    -fx-background-color: linear-gradient(to bottom, #d8c47e, #cab670);
+    -fx-border-color: #162e16;
 }
 
-/* Filas de países en listas */
+.nav-icon-frame {
+    -fx-background-color: #243c24;
+    -fx-border-color: #162a16;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 3;
+}
+
 .fila-pais {
-    -fx-background-color: #c4b06a;
-    -fx-border-color: #1a3a1a;
+    -fx-background-color: linear-gradient(to bottom, #ccb872, #beaa64);
+    -fx-border-color: #294524;
     -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 4 6;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5 8;
     -fx-cursor: hand;
 }
+
 .fila-pais:hover {
-    -fx-background-color: #b8a45e;
+    -fx-background-color: linear-gradient(to bottom, #d8c47e, #cab670);
 }
 
-/* ScrollPane general */
-.scroll-pane {
-    -fx-background: transparent;
-    -fx-background-color: transparent;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-}
-
-/* Botón Status quo */
 .boton-status {
-    -fx-background-color: linear-gradient(to bottom, #c49a3a, #a8842a);
-    -fx-text-fill: #1a3a1a;
+    -fx-background-color: linear-gradient(to bottom, #496e49, #365636);
+    -fx-text-fill: #f4eed6;
     -fx-font-weight: bold;
     -fx-font-size: 13px;
-    -fx-padding: 8 24;
-    -fx-border-color: #1a3a1a;
+    -fx-padding: 8 20;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
 }
+
 .boton-status:hover {
-    -fx-background-color: linear-gradient(to bottom, #d4aa4a, #b8943a);
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 1, 1);
+    -fx-background-color: linear-gradient(to bottom, #567d56, #436643);
 }
-.boton-status:pressed {
-    -fx-background-color: linear-gradient(to bottom, #a8842a, #987420);
-}
-
-/* Botón Atrás */
-.boton-atras {
-    -fx-background-color: linear-gradient(to bottom, #c49a3a, #a8842a);
-    -fx-text-fill: #1a3a1a;
-    -fx-font-weight: bold;
-    -fx-font-size: 13px;
-    -fx-padding: 8 24;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
-}
-.boton-atras:hover {
-    -fx-background-color: linear-gradient(to bottom, #d4aa4a, #b8943a);
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 1, 1);
-}
-.boton-atras:pressed {
-    -fx-background-color: linear-gradient(to bottom, #a8842a, #987420);
-}
-
-

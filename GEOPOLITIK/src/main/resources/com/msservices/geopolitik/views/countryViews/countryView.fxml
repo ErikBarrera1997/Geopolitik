@@ -1,66 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.msservices.geopolitik.controllers.country.CountryViewControllers"
-            stylesheets="/com/msservices/geopolitik/styles/countryStyles/countryStyles.css">
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.country.CountryViewControllers">
+    <stylesheets>
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/countryStyles/countryStyles.css"/>
+    </stylesheets>
 
     <!-- Panel principal -->
     <center>
-        <HBox spacing="10" alignment="CENTER">
+        <HBox spacing="16" alignment="CENTER" styleClass="panel-ventana">
             <!-- Mapa de provincias -->
-            <Pane fx:id="mapaProvincias" prefWidth="500" prefHeight="400" styleClass="panel-mapa">
-                <ImageView fitWidth="500" fitHeight="400" preserveRatio="true"/>
-            </Pane>
+            <StackPane fx:id="mapaProvincias" prefWidth="460" prefHeight="430" styleClass="panel-mapa">
+                <ImageView fitWidth="460" fitHeight="430" preserveRatio="true"/>
+                <VBox spacing="8" alignment="CENTER" mouseTransparent="true" styleClass="mapa-overlay-info">
+                    <StackPane styleClass="icono-marco-circular">
+                        <ImageView fx:id="iconMapaPlaceholder" fitWidth="36" fitHeight="36" preserveRatio="true"/>
+                    </StackPane>
+                    <Label text="Mapa provincial" styleClass="subtitulo"/>
+                    <Label text="Selecciona una provincia de la lista para inspeccionar sus recursos y defensas"
+                           wrapText="true" maxWidth="260" alignment="CENTER" styleClass="mapa-overlay-sub"/>
+                </VBox>
+            </StackPane>
 
             <!-- Panel derecho -->
-            <VBox spacing="10" alignment="TOP_CENTER">
-                <!-- Bandera -->
-                <ImageView fx:id="bandera" fitWidth="120" fitHeight="60" preserveRatio="true" styleClass="bandera"/>
-                <Label fx:id="lblNombrePais" text="Nombre" styleClass="titulo"/>
+            <VBox spacing="10" alignment="TOP_CENTER" minWidth="260" prefWidth="280">
+                <!-- Bandera y nombre -->
+                <VBox spacing="8" alignment="CENTER" maxWidth="Infinity" styleClass="tarjeta-encabezado">
+                    <StackPane styleClass="bandera-marco">
+                        <ImageView fx:id="bandera" fitWidth="120" fitHeight="64" preserveRatio="true" styleClass="bandera"/>
+                    </StackPane>
+                    <Label fx:id="lblNombrePais" text="Nombre" styleClass="titulo"/>
+                </VBox>
 
-                <VBox spacing="8" alignment="CENTER_LEFT">
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <ImageView fx:id="icon1" fitWidth="24" fitHeight="24" preserveRatio="true"/>
-                        <Label text="Capital:"/>
+                <!-- Ficha de datos -->
+                <VBox spacing="6" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="tarjeta-datos">
+                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="dato-fila">
+                        <ImageView fx:id="icon1" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                        <Label text="Capital:" styleClass="dato-etiqueta"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblCapital" text="Valor" styleClass="valor"/>
                     </HBox>
-                    <Label fx:id="lblCapital" text="Valor" styleClass="valor"/>
 
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <ImageView fx:id="icon2" fitWidth="24" fitHeight="24" preserveRatio="true"/>
-                        <Label text="Tipo de gobierno:"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="dato-fila">
+                        <ImageView fx:id="icon2" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                        <Label text="Gobierno:" styleClass="dato-etiqueta"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblGobierno" text="Valor" styleClass="valor"/>
                     </HBox>
-                    <Label fx:id="lblGobierno" text="Valor" styleClass="valor"/>
 
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <ImageView fx:id="icon3" fitWidth="24" fitHeight="24" preserveRatio="true"/>
-                        <Label text="Población:"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="dato-fila">
+                        <ImageView fx:id="icon3" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                        <Label text="Población:" styleClass="dato-etiqueta"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblPoblacion" text="Valor" styleClass="valor"/>
                     </HBox>
-                    <Label fx:id="lblPoblacion" text="Valor" styleClass="valor"/>
 
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <ImageView fx:id="icon4" fitWidth="24" fitHeight="24" preserveRatio="true"/>
-                        <Label text="Ingresos"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="dato-fila">
+                        <ImageView fx:id="icon4" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                        <Label text="Ingresos:" styleClass="dato-etiqueta"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblIngresos" text="Valor" styleClass="valor"/>
                     </HBox>
-                    <Label fx:id="lblIngresos" text="Valor" styleClass="valor"/>
                 </VBox>
 
                 <!-- Lista de provincias -->
-                <Label text="Provincias" styleClass="subtitulo"/>
-                <ScrollPane prefHeight="150" prefWidth="220" fitToWidth="true">
+                <Label text="Provincias" maxWidth="Infinity" styleClass="subtitulo"/>
+                <ScrollPane prefHeight="160" maxWidth="Infinity" fitToWidth="true" VBox.vgrow="ALWAYS">
                     <VBox fx:id="provincias" spacing="5" styleClass="lista-provincias"/>
                 </ScrollPane>
 
-                <!-- Diplomacia -->
-                <ImageView fx:id="icon5" fitWidth="24" fitHeight="24" preserveRatio="true" onMouseClicked="#openCountryDiplomacia"/>
-                <Label text="Diplomacia" onMouseClicked="#openCountryDiplomacia"/>
-
-                <!-- Botón atrás -->
-                <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+                <!-- Botones inferiores -->
+                <HBox spacing="10" alignment="CENTER" maxWidth="Infinity">
+                    <HBox spacing="8" alignment="CENTER" styleClass="boton-diplomacia" HBox.hgrow="ALWAYS" onMouseClicked="#openCountryDiplomacia">
+                        <ImageView fx:id="icon5" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                        <Label text="Diplomacia" styleClass="boton-diplomacia-texto"/>
+                    </HBox>
+                    <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+                </HBox>
             </VBox>
         </HBox>
     </center>

@@ -1,103 +1,74 @@
-.root {
-    -fx-font-family: "Georgia";
-    -fx-background-color: #2e4e2e;
-}
+/* Population view styles (extends theme.css) */
 
 .panel-poblacion {
-    -fx-background-color: #3a5a3a;
-    -fx-padding: 20;
-    -fx-border-color: #1a3a1a;
+    -fx-background-color: linear-gradient(to bottom, #3b5b3b, #314e31);
+    -fx-padding: 18;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 1, 1);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 5, 0, 0, 2);
 }
 
-.panel-poblacion .label {
-    -fx-text-fill: #f0ead0;
-}
-
-.titulo {
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 3, 0, 1, 1);
-}
-
-.subtitulo {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-}
-
-.texto-dato {
-    -fx-font-size: 13px;
-    -fx-text-fill: #d9c97a;
-}
-
-.valor {
-    -fx-text-fill: #d9c97a;
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-}
-
-.icono {
-    -fx-fill: #4a6a4a;
-    -fx-stroke: #1a3a1a;
-    -fx-stroke-width: 1;
-    -fx-arc-width: 6;
-    -fx-arc-height: 6;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
+.bandera-marco {
+    -fx-background-color: #162816;
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-padding: 2;
 }
 
 .grafica {
-    -fx-background-color: #d9c97a;
+    -fx-background-color: #ded084;
     -fx-border-color: #1a3a1a;
     -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 4, 0, 0, 1);
 }
 
 .grafica .chart-title {
     -fx-font-family: "Georgia";
-    -fx-text-fill: #1a3a1a;
+    -fx-text-fill: #152b15;
     -fx-font-weight: bold;
+    -fx-font-size: 14px;
 }
 
-.grafica .axis-label {
-    -fx-font-family: "Georgia";
-    -fx-text-fill: #1a3a1a;
+.grafica .chart-plot-background {
+    -fx-background-color: #ede2a8;
 }
 
-.grafica .axis {
-    -fx-font-family: "Georgia";
-    -fx-tick-label-fill: #1a3a1a;
+.grafica .chart-vertical-grid-lines,
+.grafica .chart-horizontal-grid-lines {
+    -fx-stroke: #b9a760;
 }
 
-.panel-scroll {
-    -fx-background: transparent;
-    -fx-background-color: transparent;
+.grafica .chart-series-line {
+    -fx-stroke: #2e5a2e;
+    -fx-stroke-width: 2.5px;
+}
+
+.grafica .chart-line-symbol {
+    -fx-background-color: #c49a3a, #1a3a1a;
+}
+
+.grafica .chart-legend {
+    -fx-background-color: #cbb874;
     -fx-border-color: #1a3a1a;
     -fx-border-width: 1;
     -fx-border-radius: 3;
 }
 
-.boton-atras {
-    -fx-background-color: linear-gradient(to bottom, #c49a3a, #a8842a);
-    -fx-text-fill: #1a3a1a;
+.grafica .chart-legend-item {
+    -fx-text-fill: #152b15;
+}
+
+.grafica .axis-label {
+    -fx-font-family: "Georgia";
+    -fx-text-fill: #152b15;
     -fx-font-weight: bold;
-    -fx-font-size: 13px;
-    -fx-padding: 8 24;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
 }
-.boton-atras:hover {
-    -fx-background-color: linear-gradient(to bottom, #d4aa4a, #b8943a);
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 1, 1);
-}
-.boton-atras:pressed {
-    -fx-background-color: linear-gradient(to bottom, #a8842a, #987420);
+
+.grafica .axis {
+    -fx-font-family: "Georgia";
+    -fx-tick-label-fill: #152b15;
 }

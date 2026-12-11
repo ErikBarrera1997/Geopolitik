@@ -1,120 +1,60 @@
-/* Colores y estilo general */
-.root {
-    -fx-font-family: "Georgia";
-    -fx-background-color: #2e4e2e;
-}
+/* War Minister view styles (extends theme.css) */
 
-/* Panel principal */
 .panel-fuerzas {
-    -fx-background-color: #3a5a3a;
-    -fx-padding: 20;
-    -fx-border-color: #1a3a1a;
+    -fx-background-color: linear-gradient(to bottom, #3b5b3b, #314e31);
+    -fx-padding: 18;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 1, 1);
 }
 
-/* Títulos */
-.titulo {
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 3, 0, 1, 1);
-}
-.subtitulo {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-}
-.texto-dato {
-    -fx-font-size: 13px;
-    -fx-text-fill: #d9c97a;
-}
-
-/* Iconos y etiquetas superiores */
-.icono-blanco {
-    -fx-fill: #4a6a4a;
-    -fx-stroke: #1a3a1a;
-    -fx-stroke-width: 1;
-    -fx-arc-width: 6;
-    -fx-arc-height: 6;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
-}
-.etiqueta-blanca {
-    -fx-fill: #c4b06a;
-    -fx-stroke: #1a3a1a;
-    -fx-stroke-width: 1;
-    -fx-arc-width: 4;
-    -fx-arc-height: 4;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
-}
-
-/* Listas con scroll */
-.lista-scroll {
-    -fx-background-color: #d9c97a;
-    -fx-border-color: #1a3a1a;
+.bandera-marco {
+    -fx-background-color: #162816;
+    -fx-border-color: #c49a3a;
     -fx-border-width: 1;
     -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 5;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
-}
-.lista-scroll .label {
-    -fx-text-fill: #1a3a1a;
-    -fx-font-size: 13px;
+    -fx-padding: 2;
 }
 
-/* ScrollPane general */
-.scroll-pane {
-    -fx-background: transparent;
-    -fx-background-color: transparent;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-}
-
-/* Botón Atrás */
-.boton-atras {
-    -fx-background-color: linear-gradient(to bottom, #c49a3a, #a8842a);
-    -fx-text-fill: #1a3a1a;
-    -fx-font-weight: bold;
-    -fx-font-size: 13px;
-    -fx-padding: 8 24;
-    -fx-border-color: #1a3a1a;
+.pie-rama {
+    -fx-background-color: #294329;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
-    -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
-}
-.boton-atras:hover {
-    -fx-background-color: linear-gradient(to bottom, #d4aa4a, #b8943a);
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 1, 1);
-}
-.boton-atras:pressed {
-    -fx-background-color: linear-gradient(to bottom, #a8842a, #987420);
+    -fx-padding: 6 10;
 }
 
-/* Filas de armas */
+.texto-rama {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e3d388;
+}
+
 .arma-fila {
-    -fx-background-color: #c4b06a;
-    -fx-border-color: #1a3a1a;
+    -fx-background-color: linear-gradient(to bottom, #ccb872, #beaa64);
+    -fx-border-color: #294524;
     -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 4 6;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5 8;
     -fx-cursor: hand;
 }
+
 .arma-fila:hover {
-    -fx-background-color: #b8a45e;
+    -fx-background-color: linear-gradient(to bottom, #d8c47e, #cab670);
 }
-.arma-fila:pressed {
-    -fx-background-color: #a8944e;
-}
+
 .arma-fila-selected {
-    -fx-background-color: #a09050;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 4 6;
+    -fx-background-color: linear-gradient(to bottom, #b79c4c, #9e8438);
+    -fx-border-color: #162e16;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5 8;
+}
+
+.arma-fila-texto {
+    -fx-text-fill: #152b15;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
 }

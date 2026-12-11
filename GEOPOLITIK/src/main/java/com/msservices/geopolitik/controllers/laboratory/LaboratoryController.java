@@ -5,19 +5,23 @@ import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.connection.queries.improvementQueries.Improvement;
 import com.msservices.geopolitik.connection.queries.improvementQueries;
 import com.msservices.geopolitik.functions.formatFunctions;
+import com.msservices.geopolitik.functions.iconHelper;
 import com.msservices.geopolitik.functions.improvementsFunctions.countryInvestigations;
 import com.msservices.geopolitik.functions.improvementsFunctions.investigations;
+import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -28,10 +32,13 @@ public class LaboratoryController implements interaction {
     private static final int ID_PAIS = 11;
 
     @FXML
-    private Circle iconSuperior;
+    private ImageView iconSuperior;
 
     @FXML
-    private Rectangle iconExtra;
+    private ImageView iconExtra;
+
+    @FXML
+    private ImageView iconSaldo;
 
     @FXML
     private VBox listaInvestigacion;
@@ -62,6 +69,15 @@ public class LaboratoryController implements interaction {
 
     @FXML
     public void initialize() {
+        if (iconSuperior != null) {
+            iconSuperior.setImage(loadImages.getIcon("research"));
+        }
+        if (iconExtra != null) {
+            iconExtra.setImage(loadImages.getIcon("laboratory"));
+        }
+        if (iconSaldo != null) {
+            iconSaldo.setImage(loadImages.getIcon("money"));
+        }
         botonAtras.setOnAction(e -> goBack());
         filtroTodas.setOnAction(e -> filtrar("Todas"));
         filtroMilitares.setOnAction(e -> filtrar("Militar"));
@@ -112,16 +128,22 @@ public class LaboratoryController implements interaction {
         }
     }
 
+    private Node buildImprovementIcon(Improvement improvement) {
+        String key = "Militar".equals(improvement.type()) ? "military_actions" : "factory";
+        Image img = loadImages.getIcon(key);
+        return iconHelper.createFramedIcon(img, 24);
+    }
+
     private HBox crearFila(Improvement improvement) {
         HBox row = new HBox(10);
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("fila-investigacion");
 
-        Rectangle icon = new Rectangle(30, 30);
-        icon.getStyleClass().add("icono-blanco");
+        Node icon = buildImprovementIcon(improvement);
 
         VBox datos = new VBox(2);
         datos.getStyleClass().add("columna-detalle");
+        HBox.setHgrow(datos, Priority.ALWAYS);
 
         Label nameLabel = new Label(improvement.name());
         nameLabel.getStyleClass().add("texto-dato");
@@ -132,7 +154,13 @@ public class LaboratoryController implements interaction {
 
         datos.getChildren().addAll(nameLabel, descriptionLabel);
 
-        row.getChildren().addAll(icon, datos);
+        double precio = improvement.price() == null ? 0 : improvement.price();
+        Label priceLabel = new Label("$" + formatFunctions.formatNumber(precio, 0));
+        priceLabel.getStyleClass().add("precio");
+        priceLabel.setMinWidth(90);
+        priceLabel.setAlignment(Pos.CENTER_RIGHT);
+
+        row.getChildren().addAll(icon, datos, priceLabel);
         row.setOnMouseClicked(e -> seleccionarMejora(improvement, row));
         return row;
     }
@@ -175,8 +203,7 @@ public class LaboratoryController implements interaction {
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("fila-investigacion");
 
-        Rectangle icon = new Rectangle(30, 30);
-        icon.getStyleClass().add("icono-blanco");
+        Node icon = buildImprovementIcon(improvement);
 
         VBox datos = new VBox(2);
         datos.getStyleClass().add("columna-detalle");

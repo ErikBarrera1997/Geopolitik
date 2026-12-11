@@ -4,6 +4,7 @@ import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.defenseQueries.ArmyUnit;
 import com.msservices.geopolitik.connection.queries.weaponQueries;
 import com.msservices.geopolitik.functions.formatFunctions;
+import com.msservices.geopolitik.init.loadFlags;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
 import javafx.fxml.FXML;
@@ -13,15 +14,19 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 import java.util.List;
 
 public class WarMinisterController implements interaction {
 
+    @FXML private ImageView iconSuperior;
+    @FXML private ImageView iconArmasBanner;
+    @FXML private ImageView iconReclutamiento;
+    @FXML private ImageView iconProduccion;
+    @FXML private ImageView iconProhibidas;
     @FXML private VBox listaEjercito;
     @FXML private VBox listaAerea;
     @FXML private VBox listaMarina;
@@ -31,10 +36,27 @@ public class WarMinisterController implements interaction {
 
     @FXML
     public void initialize() {
+        if (iconArmasBanner != null) {
+            iconArmasBanner.setImage(loadImages.getIcon("weapons"));
+        }
+        if (iconReclutamiento != null) {
+            iconReclutamiento.setImage(loadImages.getIcon("barracks"));
+        }
+        if (iconProduccion != null) {
+            iconProduccion.setImage(loadImages.getIcon("weapons_factory"));
+        }
+        if (iconProhibidas != null) {
+            iconProhibidas.setImage(loadImages.getIcon("missiles_site"));
+        }
         botonAtras.setOnAction(e -> goBack());
     }
 
     public void setCountryId(int countryId) {
+        var flag = loadFlags.getFlags(countryId);
+        if (flag != null && iconSuperior != null) {
+            iconSuperior.setImage(new Image(flag.path(), 72, 44, true, true));
+        }
+
         weaponQueries queries = new weaponQueries(DatabaseConnection.getInstance().getConnection());
         List<ArmyUnit> army = queries.getArmy(countryId);
 
@@ -54,29 +76,25 @@ public class WarMinisterController implements interaction {
     }
 
     private HBox buildArmyRow(ArmyUnit unit) {
-        Rectangle icon = new Rectangle(24, 24);
-        icon.setFill(Color.web("#4a6a4a"));
-        icon.setStroke(Color.web("#1a3a1a"));
-        icon.setStrokeWidth(1);
-        icon.setArcWidth(4);
-        icon.setArcHeight(4);
-
         Image img = loadImages.getWeaponImage(unit.name());
+        if (img == null) {
+            img = loadImages.getIcon("weapons");
+        }
+
+        HBox row = new HBox(8);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.getStyleClass().add("arma-fila");
+
         if (img != null) {
             ImageView iv = new ImageView(img);
             iv.setFitWidth(24);
             iv.setFitHeight(24);
-            HBox.setHgrow(iv, javafx.scene.layout.Priority.NEVER);
-            HBox row = new HBox(8, iv, buildArmyLabel(unit));
-            row.setAlignment(Pos.CENTER_LEFT);
-            row.getStyleClass().add("arma-fila");
-            row.setOnMouseClicked(e -> selectRow(row));
-            return row;
+            iv.setPreserveRatio(true);
+            HBox.setHgrow(iv, Priority.NEVER);
+            row.getChildren().add(iv);
         }
 
-        HBox row = new HBox(8, icon, buildArmyLabel(unit));
-        row.setAlignment(Pos.CENTER_LEFT);
-        row.getStyleClass().add("arma-fila");
+        row.getChildren().add(buildArmyLabel(unit));
         row.setOnMouseClicked(e -> selectRow(row));
         return row;
     }
@@ -86,12 +104,12 @@ public class WarMinisterController implements interaction {
                 + "  |  Elementos: " + formatFunctions.formatNumber(unit.totalQuantity(), 0)
                 + "  |  Moral: " + formatFunctions.formatNumber(unit.avgMorale(), 0);
         Label label = new Label(text);
-        label.setStyle("-fx-text-fill: #1a3a1a; -fx-font-size: 12px;");
+        label.getStyleClass().add("arma-fila-texto");
+        label.setWrapText(true);
         return label;
     }
 
     private void selectRow(HBox row) {
-        VBox parent = (VBox) row.getParent();
         if (lastSelected != null) {
             lastSelected.getStyleClass().remove("arma-fila-selected");
         }

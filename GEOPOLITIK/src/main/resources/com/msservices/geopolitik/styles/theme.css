@@ -1,0 +1,404 @@
+/* Shared tactical visual system for GEOPOLITIK (olive green + parchment/gold) */
+
+.root {
+    -fx-font-family: "Georgia";
+    -fx-background-color: #284228;
+}
+
+/* Typography hierarchy */
+.titulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f4eed6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 3, 0, 0, 1);
+}
+
+.subtitulo {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f0ead0;
+}
+
+.seccion-titulo {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d9c97a;
+    -fx-padding: 2 4 0 4;
+}
+
+.texto-dato {
+    -fx-font-size: 13px;
+    -fx-text-fill: #1a3a1a;
+}
+
+.texto-dato-claro {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f0ead0;
+}
+
+.texto-secundario {
+    -fx-font-size: 12px;
+    -fx-text-fill: #354728;
+}
+
+.valor {
+    -fx-text-fill: #e3d388;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Window surfaces & header cards */
+.panel-ventana {
+    -fx-background-color: linear-gradient(to bottom, #3b5b3b, #314e31);
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 6, 0, 0, 2);
+}
+
+.tarjeta-encabezado {
+    -fx-background-color: linear-gradient(to bottom, #2f4b2f, #263f26);
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 10 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, 1);
+}
+
+.icono-marco {
+    -fx-background-color: #d9c97a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 3, 0, 0, 1);
+}
+
+.icono-marco-circular {
+    -fx-background-color: #d9c97a;
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 2;
+    -fx-border-radius: 50;
+    -fx-background-radius: 50;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 1);
+}
+
+/* Menu bar */
+.menu-bar {
+    -fx-background-color: linear-gradient(to bottom, #3d5d3d, #2b472b);
+    -fx-padding: 2 6;
+    -fx-border-color: #162e16;
+    -fx-border-width: 0 0 1 0;
+}
+
+.menu-bar .menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4;
+    -fx-background-insets: 0;
+    -fx-padding: 5 11;
+    -fx-cursor: hand;
+}
+
+.menu-bar .menu .label {
+    -fx-text-fill: #f0ead0;
+    -fx-font-size: 13px;
+}
+
+.menu-bar .menu:hover,
+.menu-bar .menu:showing {
+    -fx-background-color: linear-gradient(to bottom, #547548, #426137);
+    -fx-background-radius: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 4, 0, 0, 1);
+}
+
+.menu-bar .menu:hover .label,
+.menu-bar .menu:showing .label {
+    -fx-text-fill: #fffde4;
+}
+
+.menu-bar .context-menu {
+    -fx-background-color: linear-gradient(to bottom, #375537, #284228);
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 0 0 5 5;
+    -fx-background-radius: 0 0 5 5;
+    -fx-padding: 4 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 8, 0, 0, 3);
+}
+
+.menu-bar .context-menu .menu-item {
+    -fx-background-color: transparent;
+    -fx-padding: 5 18;
+    -fx-cursor: hand;
+}
+
+.menu-bar .context-menu .menu-item .label {
+    -fx-text-fill: #f0ead0;
+    -fx-font-size: 13px;
+}
+
+.menu-bar .context-menu .menu-item:hover,
+.menu-bar .context-menu .menu-item:focused {
+    -fx-background-color: linear-gradient(to bottom, #547548, #426137);
+}
+
+.menu-bar .context-menu .menu-item:hover .label,
+.menu-bar .context-menu .menu-item:focused .label {
+    -fx-text-fill: #fffde4;
+}
+
+/* ScrollPane & ScrollBars */
+.scroll-pane,
+.panel-scroll {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 0;
+}
+
+.scroll-pane > .viewport,
+.panel-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .corner,
+.panel-scroll > .corner {
+    -fx-background-color: #284228;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: #253d25;
+    -fx-padding: 2;
+}
+
+.scroll-bar:vertical .track,
+.scroll-bar:horizontal .track {
+    -fx-background-color: #1f351f;
+    -fx-border-color: transparent;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: linear-gradient(to bottom, #b89844, #9b7d31);
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.scroll-bar:vertical .thumb:hover,
+.scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: linear-gradient(to bottom, #cca950, #b08f3d);
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* Parchment lists and rows */
+.lista,
+.lista-scroll {
+    -fx-background-color: #ded084;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.16), 3, 0, 0, 1);
+}
+
+.lista .label,
+.lista-scroll .label {
+    -fx-text-fill: #1a3a1a;
+    -fx-font-size: 13px;
+}
+
+.fila-dato {
+    -fx-background-color: #cbb874;
+    -fx-border-color: #5e6638;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5 8;
+}
+
+.fila-accion {
+    -fx-background-color: linear-gradient(to bottom, #ccb872, #beaa64);
+    -fx-border-color: #294524;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5 8;
+    -fx-cursor: hand;
+}
+
+.fila-accion:hover {
+    -fx-background-color: linear-gradient(to bottom, #d8c47e, #cab670);
+    -fx-border-color: #162e16;
+}
+
+.fila-accion:pressed {
+    -fx-background-color: #ad9a54;
+}
+
+.list-item-selected,
+.fila-accion.list-item-selected {
+    -fx-background-color: linear-gradient(to bottom, #b79c4c, #9e8438);
+    -fx-border-color: #162e16;
+    -fx-border-width: 1.5;
+}
+
+/* Buttons */
+.boton-atras,
+.boton-primario {
+    -fx-background-color: linear-gradient(to bottom, #cfa342, #ae8527);
+    -fx-text-fill: #152b15;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8 22;
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 3, 0, 0, 1);
+}
+
+.boton-atras:hover,
+.boton-primario:hover {
+    -fx-background-color: linear-gradient(to bottom, #deb250, #bd9232);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.32), 5, 0, 0, 2);
+}
+
+.boton-atras:pressed,
+.boton-primario:pressed {
+    -fx-background-color: linear-gradient(to bottom, #9f7922, #8c691b);
+}
+
+.boton-secundario {
+    -fx-background-color: linear-gradient(to bottom, #496e49, #365636);
+    -fx-text-fill: #f2ecd4;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8 18;
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 1);
+}
+
+.boton-secundario:hover {
+    -fx-background-color: linear-gradient(to bottom, #567d56, #436643);
+}
+
+.boton-secundario:pressed {
+    -fx-background-color: #2b472b;
+}
+
+.boton-peligro {
+    -fx-background-color: linear-gradient(to bottom, #a93c3c, #832929);
+    -fx-text-fill: #f4eed6;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 6 14;
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 3, 0, 0, 1);
+}
+
+.boton-peligro:hover {
+    -fx-background-color: linear-gradient(to bottom, #be4747, #963232);
+}
+
+.boton-peligro:pressed {
+    -fx-background-color: #6f2222;
+}
+
+/* Form inputs & ComboBox */
+.text-field {
+    -fx-background-color: #f3edd4;
+    -fx-text-fill: #1a3a1a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5 8;
+}
+
+.text-field:focused {
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 1.5;
+}
+
+.combo-box {
+    -fx-background-color: #ded084;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.combo-box .label {
+    -fx-text-fill: #1a3a1a;
+    -fx-font-size: 13px;
+}
+
+.combo-box:hover {
+    -fx-background-color: #e6d892;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #ded084;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1a3a1a;
+    -fx-padding: 5 10;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #c4b06a;
+    -fx-text-fill: #1a3a1a;
+}
+
+/* Tooltips */
+.tooltip {
+    -fx-background-color: #1b301b;
+    -fx-text-fill: #f4eed6;
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 12px;
+    -fx-padding: 6 10;
+}

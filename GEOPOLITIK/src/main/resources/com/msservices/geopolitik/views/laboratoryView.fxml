@@ -1,48 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 <?import javafx.geometry.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.msservices.geopolitik.controllers.laboratory.LaboratoryController"
-            stylesheets="/com/msservices/geopolitik/styles/laboratoryStyles/laboratoryStyles.css">
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.laboratory.LaboratoryController">
+    <stylesheets>
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/laboratoryStyles/laboratoryStyles.css"/>
+    </stylesheets>
 
     <center>
-        <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel-investigacion">
+        <VBox spacing="12" alignment="TOP_CENTER" styleClass="panel-investigacion" minWidth="640">
 
             <!-- Encabezado -->
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <Circle fx:id="iconSuperior" radius="30" styleClass="icono-azul"/>
-                <Label text="Investigación" styleClass="titulo"/>
-                <Rectangle fx:id="iconExtra" width="30" height="30" styleClass="icono-blanco"/>
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="tarjeta-encabezado">
+                <StackPane styleClass="icono-marco">
+                    <ImageView fx:id="iconSuperior" fitWidth="36" fitHeight="36" preserveRatio="true"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Investigación" styleClass="titulo"/>
+                    <Label text="Desarrolla tecnologías civiles y militares para tu nación" styleClass="texto-dato-claro"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <StackPane styleClass="icono-marco">
+                    <ImageView fx:id="iconExtra" fitWidth="26" fitHeight="26" preserveRatio="true"/>
+                </StackPane>
             </HBox>
 
             <!-- Tabs -->
-            <HBox spacing="5" alignment="CENTER_RIGHT">
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <Label text="Filtrar:" styleClass="subtitulo"/>
+                <Region HBox.hgrow="ALWAYS"/>
                 <Button fx:id="filtroTodas" text="Todas" styleClass="boton-filtro"/>
                 <Button fx:id="filtroMilitares" text="Militares" styleClass="boton-filtro"/>
                 <Button fx:id="filtroCiviles" text="Civiles" styleClass="boton-filtro"/>
             </HBox>
 
             <!-- Lista con scroll -->
-            <ScrollPane prefHeight="200" prefWidth="600" fitToWidth="true">
-                <VBox fx:id="listaInvestigacion" spacing="10" styleClass="lista-scroll"/>
+            <ScrollPane prefHeight="210" prefWidth="620" fitToWidth="true">
+                <VBox fx:id="listaInvestigacion" spacing="8" styleClass="lista-scroll"/>
             </ScrollPane>
 
             <!-- Etiqueta sobre la lista de seleccionadas -->
-            <Label text="En investigación" styleClass="titulo-seccion"/>
+            <Label text="En investigación" maxWidth="Infinity" styleClass="titulo-seccion"/>
 
             <!-- Detalle de la mejora seleccionada -->
-            <ScrollPane prefHeight="200" prefWidth="600" fitToWidth="true">
-                <VBox fx:id="listaSeleccionadas" spacing="10" styleClass="lista-scroll"/>
+            <ScrollPane prefHeight="180" prefWidth="620" fitToWidth="true">
+                <VBox fx:id="listaSeleccionadas" spacing="8" styleClass="lista-scroll"/>
             </ScrollPane>
 
             <!-- Pie -->
-            <HBox spacing="10" alignment="CENTER_RIGHT">
-                <Label fx:id="precioTotal" text="\$000000000" styleClass="precio-total"/>
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <HBox spacing="6" alignment="CENTER_LEFT" styleClass="saldo-badge">
+                    <ImageView fx:id="iconSaldo" fitWidth="18" fitHeight="18" preserveRatio="true"/>
+                    <Label fx:id="precioTotal" text="\$0" styleClass="precio-total"/>
+                </HBox>
+                <Region HBox.hgrow="ALWAYS"/>
                 <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
             </HBox>
         </VBox>

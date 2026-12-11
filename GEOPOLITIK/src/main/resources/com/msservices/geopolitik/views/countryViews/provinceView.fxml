@@ -1,61 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 <?import javafx.geometry.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.msservices.geopolitik.controllers.country.ProvinceViewControllers"
-            stylesheets="/com/msservices/geopolitik/styles/countryStyles/provinceStyles.css">
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.country.ProvinceViewControllers">
+    <stylesheets>
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/countryStyles/provinceStyles.css"/>
+    </stylesheets>
 
     <center>
-        <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel-provincia">
+        <VBox spacing="12" alignment="TOP_CENTER" styleClass="panel-provincia" minWidth="360">
 
             <!-- Encabezado -->
-            <HBox spacing="20" alignment="CENTER_LEFT">
-                <Label text="Provincia" styleClass="titulo"/>
-                <Label fx:id="lblNombreProvincia" text="Nombre" styleClass="titulo"/>
+            <HBox spacing="10" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="tarjeta-encabezado">
+                <StackPane styleClass="icono-marco">
+                    <ImageView fx:id="iconHeaderProvincia" fitWidth="24" fitHeight="24" preserveRatio="true"/>
+                </StackPane>
+                <VBox spacing="1">
+                    <Label text="Provincia" styleClass="seccion-titulo"/>
+                    <Label fx:id="lblNombreProvincia" text="Nombre" styleClass="titulo"/>
+                </VBox>
             </HBox>
 
-            <!-- Etiquetas amarillas con texto -->
-            <VBox spacing="8" alignment="CENTER_LEFT">
+            <!-- Datos principales -->
+            <VBox spacing="6" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="tarjeta-datos">
                 <HBox spacing="10" alignment="CENTER_LEFT">
-                    <Rectangle fx:id="iconPoblacion" width="20" height="20" styleClass="icono"/>
-                    <Label text="Población:" styleClass="subtitulo"/>
-                    <Label fx:id="valorPoblacion" text="000000" styleClass="texto-dato"/>
+                    <ImageView fx:id="iconPoblacion" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                    <Label text="Población:" styleClass="dato-etiqueta"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="valorPoblacion" text="0" styleClass="valor"/>
                 </HBox>
 
                 <HBox spacing="10" alignment="CENTER_LEFT">
-                    <Rectangle fx:id="iconPIB" width="20" height="20" styleClass="icono"/>
-                    <Label text="PIB:" styleClass="subtitulo"/>
-                    <Label fx:id="valorPIB" text="0" styleClass="texto-dato"/>
+                    <ImageView fx:id="iconPIB" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                    <Label text="PIB:" styleClass="dato-etiqueta"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="valorPIB" text="0" styleClass="valor"/>
                 </HBox>
 
                 <HBox spacing="10" alignment="CENTER_LEFT">
-                    <Rectangle fx:id="iconSoberania" width="20" height="20" styleClass="icono"/>
-                    <Label text="Soberanía:" styleClass="subtitulo"/>
-                    <Label fx:id="valorSoberania" text="país" styleClass="texto-dato"/>
+                    <ImageView fx:id="iconSoberania" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                    <Label text="Soberanía:" styleClass="dato-etiqueta"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="valorSoberania" text="país" styleClass="valor"/>
                 </HBox>
             </VBox>
 
             <!-- Lista de recursos -->
-            <Label text="Recursos" styleClass="subtitulo"/>
-            <ScrollPane prefHeight="100" prefWidth="280" fitToWidth="true">
+            <Label text="Recursos" maxWidth="Infinity" styleClass="subtitulo"/>
+            <ScrollPane prefHeight="120" prefWidth="320" fitToWidth="true">
                 <VBox fx:id="listaRecursos" spacing="5" styleClass="lista-scroll"/>
             </ScrollPane>
 
             <!-- Defensas -->
-            <HBox spacing="10" alignment="CENTER_LEFT">
+            <HBox spacing="10" alignment="CENTER_LEFT" maxWidth="Infinity">
                 <Label text="Defensas" styleClass="subtitulo"/>
-                <Circle fx:id="lockDefensas" radius="10" fill="#7b2d8e" styleClass="lock-icon"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="lockDefensas" text="Desbloquear" styleClass="boton-secundario, lock-button"/>
             </HBox>
-            <ScrollPane fx:id="defenseScroll" prefHeight="500" prefWidth="280" fitToWidth="true" visible="false" managed="false">
+            <ScrollPane fx:id="defenseScroll" prefHeight="180" prefWidth="320" fitToWidth="true" visible="false" managed="false">
                 <VBox fx:id="defenseList" spacing="5" styleClass="lista-scroll"/>
             </ScrollPane>
 
             <!-- Botones -->
-            <HBox spacing="40" alignment="CENTER">
+            <HBox spacing="16" alignment="CENTER" maxWidth="Infinity">
                 <Button fx:id="botonAcciones" text="Acciones militares" styleClass="boton-accion"/>
                 <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
             </HBox>

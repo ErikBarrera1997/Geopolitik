@@ -1,24 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 <?import javafx.geometry.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.msservices.geopolitik.controllers.diplomacy.RelacionesController"
-            minWidth="600" minHeight="450">
+            minWidth="620" minHeight="460">
     <stylesheets>
-        /com/msservices/geopolitik/styles/diplomacyStyles/countryDiplomacyStyles.css
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/diplomacyStyles/countryDiplomacyStyles.css"/>
     </stylesheets>
 
     <center>
         <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel-relaciones">
 
             <!-- Encabezado -->
-            <HBox spacing="10" alignment="CENTER">
-                <ImageView fx:id="iconSuperior" fitWidth="120" fitHeight="60" preserveRatio="true"/>
+            <HBox spacing="12" alignment="CENTER" maxWidth="Infinity" styleClass="tarjeta-encabezado">
+                <ImageView fx:id="iconSuperior" fitWidth="90" fitHeight="52" preserveRatio="true"/>
+                <Label text="Relaciones diplomáticas" styleClass="titulo"/>
             </HBox>
 
             <!-- Sección principal -->

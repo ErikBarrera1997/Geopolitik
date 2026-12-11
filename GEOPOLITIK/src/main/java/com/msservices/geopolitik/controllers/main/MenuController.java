@@ -24,6 +24,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Menu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
@@ -31,8 +32,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -45,10 +44,31 @@ public class MenuController {
     private ScrollPane scrollMapa;
 
     @FXML
-    private Circle etiquetaRoja;
+    private ImageView banderaPanel;
 
     @FXML
-    private Rectangle etiquetaAzul;
+    private Label lblPaisPanel;
+
+    @FXML
+    private ImageView iconGobiernoPanel;
+
+    @FXML
+    private Label lblGobiernoPanel;
+
+    @FXML
+    private ImageView iconArea;
+
+    @FXML
+    private MenuItem miFuerzasArmadas;
+
+    @FXML
+    private MenuItem miCuartelGeneral;
+
+    @FXML
+    private MenuItem miReportes;
+
+    @FXML
+    private MenuItem miNacionesUnidas;
 
     @FXML
     private VBox listaSuperior;
@@ -219,12 +239,24 @@ public class MenuController {
 
         var bandera = loadFlags.getFlags(11);
         banderaEstado.setImage(bandera != null ? new Image(bandera.path(), 30, 20, false, true) : null);
+        if (banderaPanel != null) {
+            banderaPanel.setImage(bandera != null ? new Image(bandera.path(), 54, 36, true, true) : null);
+        }
 
         Country pais = countryQueries.getCountryById(11);
         if (pais != null) {
             lblEstadoPais.setText(pais.name());
             lblEstadoGobierno.setText("Gobierno: " + pais.government());
             lblEstadoGobierno.setGraphic(iconoEstado(iconoGobierno(pais.government())));
+            if (lblPaisPanel != null) {
+                lblPaisPanel.setText(pais.name());
+            }
+            if (lblGobiernoPanel != null) {
+                lblGobiernoPanel.setText(pais.government());
+            }
+            if (iconGobiernoPanel != null) {
+                iconGobiernoPanel.setImage(loadImages.getIcon(iconoGobierno(pais.government())));
+            }
         }
         lblEstadoTesoreria.setGraphic(iconoEstado("gold"));
         lblEstadoIngresos.setGraphic(iconoEstado("money"));
@@ -284,7 +316,7 @@ public class MenuController {
 
         lblPoblacion.setText("Población: " + formatFunctions.formatNumber(recursos.population(), 0));
         lblFinanzas.setText("Finanzas: " + formatFunctions.formatNumber(recursos.ingresos(), 0));
-        lblArea.setText("Area: " + formatFunctions.formatNumber(recursos.area(), 1));
+        lblArea.setText("Área: " + formatFunctions.formatNumber(recursos.area(), 1));
         lblGasNatural.setText("Gas natural: " + formatFunctions.formatNumber(recursos.gasNatural(), 0));
         lblPetroleo.setText("Petróleo: " + formatFunctions.formatNumber(recursos.petroleo(), 0));
         lblMadera.setText("Madera: " + formatFunctions.formatNumber(recursos.madera(), 0));
@@ -308,6 +340,9 @@ public class MenuController {
 
         iconPoblacion.setImage(loadImages.getIcon("population"));
         iconFinanzas.setImage(loadImages.getIcon("money"));
+        if (iconArea != null) {
+            iconArea.setImage(loadImages.getIcon("provinces"));
+        }
         iconGasNatural.setImage(loadImages.getIcon("gas"));
         iconPetroleo.setImage(loadImages.getIcon("oil"));
         iconMadera.setImage(loadImages.getIcon("wood"));
@@ -318,6 +353,22 @@ public class MenuController {
         iconAcero.setImage(loadImages.getIcon("steel"));
         iconIndustria.setImage(loadImages.getIcon("industry"));
         iconElectricidad.setImage(loadImages.getIcon("electricity"));
+
+        setMenuItemIcon(miFuerzasArmadas, "weapons");
+        setMenuItemIcon(miCuartelGeneral, "barracks");
+        setMenuItemIcon(miReportes, "news");
+        setMenuItemIcon(miNacionesUnidas, "world");
+    }
+
+    private void setMenuItemIcon(MenuItem item, String iconName) {
+        if (item == null) return;
+        Image img = loadImages.getIcon(iconName);
+        if (img == null) return;
+        ImageView view = new ImageView(img);
+        view.setFitWidth(16);
+        view.setFitHeight(16);
+        view.setPreserveRatio(true);
+        item.setGraphic(view);
     }
 
     @FXML

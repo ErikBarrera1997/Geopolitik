@@ -4,6 +4,7 @@ import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.diplomacyQueries.CountryDiplomacyStatus;
 import com.msservices.geopolitik.connection.queries.diplomacyQueries;
 import com.msservices.geopolitik.init.loadFlags;
+import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -22,6 +23,14 @@ import javafx.stage.Modality;
 public class diplomacyCountryController implements interaction {
 
     @FXML private ImageView iconSuperior;
+    @FXML private ImageView iconDiplomaciaHeader;
+    @FXML private ImageView iconNoAgresion;
+    @FXML private ImageView iconComercio;
+    @FXML private ImageView iconAlianza;
+    @FXML private ImageView iconEspacioAereo;
+    @FXML private ImageView iconApoyoEco;
+    @FXML private ImageView iconApoyoMil;
+    @FXML private ImageView iconUltimatum;
     @FXML private VBox listaSucesos;
     @FXML private VBox listaAliados;
     @FXML private VBox listaEnemigos;
@@ -33,6 +42,7 @@ public class diplomacyCountryController implements interaction {
 
     @FXML
     public void initialize() {
+        cargarIconosAcciones();
         botonAtras.setOnAction(e -> goBack());
         botonStatus.setOnAction(e -> onStatusClick());
         loadData();
@@ -45,6 +55,17 @@ public class diplomacyCountryController implements interaction {
                 }
             });
         }
+    }
+
+    private void cargarIconosAcciones() {
+        if (iconDiplomaciaHeader != null) iconDiplomaciaHeader.setImage(loadImages.getIcon("diplomacy"));
+        if (iconNoAgresion != null) iconNoAgresion.setImage(loadImages.getIcon("diplomacy"));
+        if (iconComercio != null) iconComercio.setImage(loadImages.getIcon("gold"));
+        if (iconAlianza != null) iconAlianza.setImage(loadImages.getIcon("military_actions"));
+        if (iconEspacioAereo != null) iconEspacioAereo.setImage(loadImages.getIcon("airdome"));
+        if (iconApoyoEco != null) iconApoyoEco.setImage(loadImages.getIcon("money"));
+        if (iconApoyoMil != null) iconApoyoMil.setImage(loadImages.getIcon("weapons"));
+        if (iconUltimatum != null) iconUltimatum.setImage(loadImages.getIcon("missiles_site"));
     }
 
     private String getRowText(HBox row) {

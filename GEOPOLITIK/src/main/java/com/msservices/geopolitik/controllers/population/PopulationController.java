@@ -1,6 +1,8 @@
 package com.msservices.geopolitik.controllers.population;
 
+import com.msservices.geopolitik.functions.formatFunctions;
 import com.msservices.geopolitik.init.loadFlags;
+import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
 import javafx.fxml.FXML;
 import javafx.scene.chart.LineChart;
@@ -10,14 +12,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class PopulationController implements interaction {
 
     @FXML private ImageView flagImage;
     @FXML private Label valorTotal;
-    @FXML private Rectangle iconHabitantes;
+    @FXML private ImageView iconHabitantes;
     @FXML private LineChart<Number, Number> graficaPoblacion;
     @FXML private NumberAxis xAxis;
     @FXML private NumberAxis yAxis;
@@ -26,11 +27,11 @@ public class PopulationController implements interaction {
     private XYChart.Series<Number, Number> series;
 
     public void setPopulationData(String countryName, long totalPopulation, int countryId) {
-        valorTotal.setText(String.valueOf(totalPopulation));
+        valorTotal.setText(formatFunctions.formatNumber(totalPopulation, 0));
 
         var f = loadFlags.getFlags(countryId);
         if (f != null) {
-            flagImage.setImage(new Image(f.path(), 80, 40, true, true));
+            flagImage.setImage(new Image(f.path(), 72, 40, true, true));
         }
 
         series = new XYChart.Series<>();
@@ -45,7 +46,7 @@ public class PopulationController implements interaction {
             graficaPoblacion.getData().add(series);
         }
         series.getData().add(new XYChart.Data<>(turn, population));
-        valorTotal.setText(String.valueOf(population));
+        valorTotal.setText(formatFunctions.formatNumber(population, 0));
     }
 
     @Override
@@ -60,6 +61,9 @@ public class PopulationController implements interaction {
 
     @FXML
     public void initialize() {
+        if (iconHabitantes != null) {
+            iconHabitantes.setImage(loadImages.getIcon("population"));
+        }
         botonAtras.setOnAction(e -> goBack());
     }
 }

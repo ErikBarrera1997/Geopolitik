@@ -1,30 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.msservices.geopolitik.controllers.production.productionController"
-            stylesheets="@../../styles/productionStyles/productionViewStyles.css">
+            fx:controller="com.msservices.geopolitik.controllers.production.productionController">
+    <stylesheets>
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/productionStyles/productionViewStyles.css"/>
+    </stylesheets>
 
     <center>
-        <VBox spacing="12" alignment="TOP_CENTER" styleClass="main-container">
+        <VBox spacing="12" alignment="TOP_CENTER" styleClass="main-container" minWidth="560">
 
-            <ImageView fx:id="productionIcon"
-                       fitWidth="55"
-                       fitHeight="55"
-                       preserveRatio="true"
-                       styleClass="production-icon"/>
+            <HBox spacing="12" alignment="CENTER_LEFT" prefWidth="540" styleClass="tarjeta-encabezado">
+                <StackPane styleClass="icono-marco">
+                    <ImageView fx:id="productionIcon"
+                               fitWidth="38"
+                               fitHeight="38"
+                               preserveRatio="true"
+                               styleClass="production-icon"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Producción" styleClass="titulo"/>
+                    <Label text="Selecciona armamento para añadirlo a la línea de producción" styleClass="texto-dato-claro"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox fx:id="moneyRow" alignment="CENTER" spacing="6" visible="false" managed="false" styleClass="money-badge">
+                    <ImageView fx:id="moneyIcon" fitWidth="18" fitHeight="18" preserveRatio="true"/>
+                    <Label fx:id="moneyLabel" styleClass="texto-dato-claro"/>
+                </HBox>
+            </HBox>
 
-            <Label text="Producción" styleClass="titulo"/>
-
-            <ScrollPane fitToWidth="true" prefWidth="500" prefHeight="150" styleClass="panel-scroll">
+            <Label text="Catálogo de producción" prefWidth="540" styleClass="subtitulo"/>
+            <ScrollPane fitToWidth="true" prefWidth="540" prefHeight="170" styleClass="panel-scroll">
                 <VBox fx:id="productionStatusList" spacing="6" styleClass="lista lista-naranja"/>
             </ScrollPane>
 
@@ -34,25 +53,20 @@
                    managed="false"
                    styleClass="warning-label"/>
 
-            <ScrollPane fitToWidth="true" prefWidth="500" prefHeight="120" styleClass="panel-scroll">
-                <HBox fx:id="queueList" spacing="10" alignment="CENTER_LEFT" styleClass="lista"/>
+            <Label text="Recursos disponibles" prefWidth="540" styleClass="subtitulo"/>
+            <ScrollPane fitToWidth="true" prefWidth="540" prefHeight="76" styleClass="panel-scroll">
+                <HBox fx:id="queueList" spacing="12" alignment="CENTER_LEFT" styleClass="lista"/>
             </ScrollPane>
 
-            <HBox fx:id="moneyRow" alignment="CENTER_RIGHT" spacing="6" prefWidth="500" visible="false" managed="false">
-                <ImageView fx:id="moneyIcon" fitWidth="16" fitHeight="16" preserveRatio="true"/>
-                <Label fx:id="moneyLabel" styleClass="texto-dato-claro"/>
-            </HBox>
-
-            <Label text="Producción en curso" styleClass="subtitulo"/>
-
-            <ScrollPane fitToWidth="true" prefWidth="500" prefHeight="180" styleClass="panel-scroll">
+            <Label text="Producción en curso" prefWidth="540" styleClass="subtitulo"/>
+            <ScrollPane fitToWidth="true" prefWidth="540" prefHeight="170" styleClass="panel-scroll">
                 <VBox fx:id="productionList" spacing="6" styleClass="lista"/>
             </ScrollPane>
 
-            <HBox alignment="CENTER_RIGHT" spacing="15" prefWidth="500">
+            <HBox alignment="CENTER_RIGHT" spacing="12" prefWidth="540">
                 <Button fx:id="clearProductionButton"
                         text="Limpiar"
-                        styleClass="boton-atras"/>
+                        styleClass="boton-peligro"/>
                 <Button fx:id="backButton"
                         text="Atrás"
                         styleClass="boton-atras"/>

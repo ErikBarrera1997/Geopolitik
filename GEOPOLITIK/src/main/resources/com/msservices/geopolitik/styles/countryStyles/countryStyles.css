@@ -1,116 +1,88 @@
-.root {
-    -fx-font-family: "Georgia";
-    -fx-background-color: #2e4e2e;
-}
+/* Country view styles (extends theme.css) */
 
-/* Panel del mapa */
 .panel-mapa {
-    -fx-background-color: #3a5a3a;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 1, 1);
+    -fx-background-color: linear-gradient(to bottom, #263f26, #1d321d);
+    -fx-border-color: #162e16;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 6, 0, 0, 2);
 }
 
-/* Bandera */
-.bandera {
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 2;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
+.mapa-overlay-sub {
+    -fx-text-fill: #c9be82;
+    -fx-font-size: 12px;
+    -fx-text-alignment: center;
 }
 
-/* Iconos */
-.icono {
-    -fx-fill: #4a6a4a;
-    -fx-stroke: #1a3a1a;
-    -fx-stroke-width: 1;
-    -fx-arc-width: 6;
-    -fx-arc-height: 6;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
-}
-
-/* Lista de provincias */
-.lista-provincias {
-    -fx-background-color: #d9c97a;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
+.bandera-marco {
+    -fx-background-color: #162816;
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 1.5;
     -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 5;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
+    -fx-padding: 2;
 }
+
+.bandera {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 3, 0, 1, 1);
+}
+
+.tarjeta-datos {
+    -fx-background-color: #294329;
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 8 10;
+}
+
+.dato-fila {
+    -fx-padding: 2 0;
+}
+
+.dato-etiqueta {
+    -fx-text-fill: #f0ead0;
+    -fx-font-size: 12.5px;
+}
+
+.valor {
+    -fx-text-fill: #e3d388;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.lista-provincias {
+    -fx-background-color: #ded084;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.16), 3, 0, 0, 1);
+}
+
 .lista-provincias .label {
     -fx-text-fill: #1a3a1a;
     -fx-font-size: 13px;
 }
 
-/* ScrollPane */
-.scroll-pane {
-    -fx-background: transparent;
-    -fx-background-color: transparent;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-}
-
-/* Boton atras */
-.boton-atras {
-    -fx-background-color: linear-gradient(to bottom, #c49a3a, #a8842a);
-    -fx-text-fill: #1a3a1a;
-    -fx-font-weight: bold;
-    -fx-font-size: 13px;
-    -fx-padding: 8 24;
-    -fx-border-color: #1a3a1a;
+.boton-diplomacia {
+    -fx-background-color: linear-gradient(to bottom, #496e49, #365636);
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
+    -fx-padding: 7 14;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
-}
-.boton-atras:hover {
-    -fx-background-color: linear-gradient(to bottom, #d4aa4a, #b8943a);
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 1, 1);
-}
-.boton-atras:pressed {
-    -fx-background-color: linear-gradient(to bottom, #a8842a, #987420);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 1);
 }
 
-/* Valores de datos */
-.valor {
-    -fx-text-fill: #d9c97a;
+.boton-diplomacia:hover {
+    -fx-background-color: linear-gradient(to bottom, #567d56, #436643);
+}
+
+.boton-diplomacia-texto {
+    -fx-text-fill: #f4eed6;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-padding: 0 0 4 28;
-}
-
-/* Titulos */
-.titulo {
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 3, 0, 1, 1);
-}
-.subtitulo {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-}
-.label {
-    -fx-text-fill: #f0ead0;
-}
-
-/* Filas */
-.fila-accion {
-    -fx-background-color: #c4b06a;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 4 6;
-    -fx-cursor: hand;
-}
-.fila-accion:hover {
-    -fx-background-color: #b8a45e;
-}
-.fila-accion:pressed {
-    -fx-background-color: #a8944e;
 }

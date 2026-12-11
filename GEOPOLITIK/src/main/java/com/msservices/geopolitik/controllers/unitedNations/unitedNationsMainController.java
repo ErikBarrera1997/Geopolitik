@@ -1,5 +1,6 @@
 package com.msservices.geopolitik.controllers.unitedNations;
 
+import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -8,6 +9,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
@@ -17,6 +21,15 @@ public class unitedNationsMainController implements interaction {
 
     @FXML
     private MenuBar topMenuBar;
+
+    @FXML
+    private MenuItem miComercio;
+
+    @FXML
+    private MenuItem miSanciones;
+
+    @FXML
+    private MenuItem miConflictos;
 
     @FXML
     private Label unIcon;
@@ -50,7 +63,38 @@ public class unitedNationsMainController implements interaction {
 
     @FXML
     public void initialize() {
+        applyGraphic(unIcon, "world", 30);
+        applyGraphic(carouselItem1, "world", 20);
+        applyGraphic(carouselItem2, "gold", 20);
+        applyGraphic(carouselItem3, "loses", 20);
+        applyGraphic(carouselItem4, "military_actions", 20);
+        applyGraphic(carouselItem5, "diplomacy", 20);
+        applyMenuIcon(miComercio, "gold");
+        applyMenuIcon(miSanciones, "loses");
+        applyMenuIcon(miConflictos, "military_actions");
         backButton.setOnAction(e -> goBack());
+    }
+
+    private void applyGraphic(Label target, String iconKey, double size) {
+        if (target == null) return;
+        Image img = loadImages.getIcon(iconKey);
+        if (img == null) return;
+        ImageView view = new ImageView(img);
+        view.setFitWidth(size);
+        view.setFitHeight(size);
+        view.setPreserveRatio(true);
+        target.setGraphic(view);
+    }
+
+    private void applyMenuIcon(MenuItem item, String iconKey) {
+        if (item == null) return;
+        Image img = loadImages.getIcon(iconKey);
+        if (img == null) return;
+        ImageView view = new ImageView(img);
+        view.setFitWidth(16);
+        view.setFitHeight(16);
+        view.setPreserveRatio(true);
+        item.setGraphic(view);
     }
 
     @FXML

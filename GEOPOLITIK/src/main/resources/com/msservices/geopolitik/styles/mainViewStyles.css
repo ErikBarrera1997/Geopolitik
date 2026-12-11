@@ -1,214 +1,203 @@
-.root {
-    -fx-font-family: "Georgia";
-    -fx-background-color: #2e4e2e;
+/* Main window specific styles (extends theme.css) */
+
+.zona-central {
+    -fx-background-color: #263f26;
 }
 
-/* Barra de menu */
-.menu-bar {
-    -fx-background-color: linear-gradient(to bottom, #3e5e3e, #2e4e2e);
-    -fx-padding: 2 5;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 0 0 1 0;
-}
-.menu-bar .menu .label {
-    -fx-text-fill: #f0ead0;
-    -fx-font-size: 13px;
-    -fx-font-weight: normal;
-}
-.menu-bar .menu {
-    -fx-background-color: transparent;
-    -fx-background-radius: 3;
-    -fx-background-insets: 0;
-    -fx-padding: 4 10;
-}
-.menu-bar .menu:hover {
-    -fx-background-color: linear-gradient(to bottom, #5a7a4a, #4a6a3a);
-    -fx-background-radius: 3;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, 1);
-}
-.menu-bar .menu:hover .label {
-    -fx-text-fill: #fffde0;
-}
-.menu-bar .menu:showing {
-    -fx-background-color: linear-gradient(to bottom, #5a7a4a, #4a6a3a);
-    -fx-background-radius: 3 3 0 0;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 2);
-}
-.menu-bar .menu:showing .label {
-    -fx-text-fill: #fffde0;
-}
-
-/* Menus desplegables */
-.menu-bar .context-menu {
-    -fx-background-color: linear-gradient(to bottom, #3e5e3e, #2e4e2e);
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 0 0 4 4;
-    -fx-background-radius: 0 0 4 4;
-    -fx-padding: 4 0;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 6, 0, 0, 2);
-}
-.menu-bar .context-menu .menu-item {
-    -fx-background-color: transparent;
-    -fx-padding: 3 20;
-}
-.menu-bar .context-menu .menu-item .label {
-    -fx-text-fill: #f0ead0;
-    -fx-font-size: 13px;
-}
-.menu-bar .context-menu .menu-item:hover {
-    -fx-background-color: linear-gradient(to bottom, #5a7a4a, #4a6a3a);
-    -fx-background-radius: 2;
-}
-.menu-bar .context-menu .menu-item:hover .label {
-    -fx-text-fill: #fffde0;
-}
-.menu-bar .context-menu .separator {
-    -fx-padding: 2 0;
-}
-.menu-bar .context-menu .separator .line {
-    -fx-border-color: #5a7a4a;
-    -fx-border-width: 0 0 1 0;
-}
-
-/* Panel del mapa con sombreado y borde */
+/* Map frame */
 .panel-principal {
-    -fx-background-color: #3a5a3a;
-    -fx-border-color: #1a3a1a;
+    -fx-background-color: #203720;
+    -fx-border-color: #132613;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 8, 0, 0, 2);
+}
+
+/* Sidebar */
+.barra-lateral {
+    -fx-background-color: linear-gradient(to bottom, #355335, #2b462b);
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 6, 0, 0, 2);
+}
+
+/* Active country header card */
+.tarjeta-nacion {
+    -fx-background-color: linear-gradient(to bottom, #263f26, #1d321d);
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 8 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 4, 0, 0, 1);
+}
+
+.bandera-marco {
+    -fx-background-color: #162816;
+    -fx-border-color: #c49a3a;
     -fx-border-width: 1;
     -fx-border-radius: 3;
     -fx-background-radius: 3;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 1, 1);
+    -fx-padding: 2;
 }
 
-/* Etiquetas */
-.etiqueta-roja {
-    -fx-fill: #c49a3a;
-    -fx-stroke: #1a3a1a;
-    -fx-stroke-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
-}
-.etiqueta-azul {
-    -fx-fill: #4a6a4a;
-    -fx-stroke: #1a3a1a;
-    -fx-stroke-width: 1;
-    -fx-arc-width: 6;
-    -fx-arc-height: 6;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
-}
-
-/* Paneles de scroll */
-.panel-scroll {
-    -fx-background: transparent;
-    -fx-background-color: transparent;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-padding: 0;
-}
-
-/* Listas */
-.lista {
-    -fx-background-color: #d9c97a;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 5;
-    -fx-spacing: 3;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
-}
-.lista .label {
-    -fx-text-fill: #1a3a1a;
-    -fx-font-size: 13px;
-}
-
-/* Filas de accion */
-.fila-accion {
-    -fx-background-color: #c4b06a;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 4 6;
-    -fx-cursor: hand;
-}
-.fila-accion:hover {
-    -fx-background-color: #b8a45e;
-}
-.fila-accion:pressed {
-    -fx-background-color: #a8944e;
-}
-
-/* Elementos seleccionables */
-.list-item {
-    -fx-padding: 6 8;
-    -fx-background-radius: 3;
-}
-.list-item:hover {
-    -fx-background-color: #c4b06a;
-    -fx-cursor: hand;
-}
-.list-item-selected,
-.fila-accion.list-item-selected {
-    -fx-background-color: #a09050;
-}
-
-/* Boton ejecutar */
-.boton-ejecutar {
-    -fx-background-color: linear-gradient(to bottom, #c49a3a, #a8842a);
-    -fx-text-fill: #1a3a1a;
+.nacion-nombre {
+    -fx-text-fill: #fffbe6;
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-font-size: 13px;
-    -fx-padding: 8 24;
+}
+
+.nacion-gobierno {
+    -fx-text-fill: #d9c97a;
+    -fx-font-size: 11px;
+}
+
+/* Interactive KPI rows (Population / Finances) */
+.kpi-card {
+    -fx-background-color: linear-gradient(to bottom, #d6c373, #c4b064);
     -fx-border-color: #1a3a1a;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
+    -fx-padding: 5 8;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
-}
-.boton-ejecutar:hover {
-    -fx-background-color: linear-gradient(to bottom, #d4aa4a, #b8943a);
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 1, 1);
-}
-.boton-ejecutar:pressed {
-    -fx-background-color: linear-gradient(to bottom, #a8842a, #987420);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 3, 0, 0, 1);
 }
 
-/* Barra de estado */
-.barra-estado {
-    -fx-background-color: linear-gradient(to bottom, #3e5e3e, #2e4e2e);
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1 0 0 0;
-    -fx-padding: 5 12;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, -1);
+.kpi-card:hover {
+    -fx-background-color: linear-gradient(to bottom, #e2d080, #d0bc70);
+    -fx-border-color: #c49a3a;
 }
+
+.kpi-card:pressed {
+    -fx-background-color: #b5a154;
+}
+
+.kpi-card .label {
+    -fx-text-fill: #152b15;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Non-clickable resource rows */
+.fila-recurso {
+    -fx-background-color: #cebc76;
+    -fx-border-color: #6b7444;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 4 7;
+}
+
+.fila-recurso .label {
+    -fx-text-fill: #1a3a1a;
+    -fx-font-size: 12.5px;
+}
+
+/* Navigation items */
+.nav-item {
+    -fx-padding: 4 7;
+}
+
+.nav-item .label {
+    -fx-text-fill: #152b15;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.nav-icon-frame {
+    -fx-background-color: #243c24;
+    -fx-border-color: #162a16;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 2;
+}
+
+/* End-turn execute button */
+.boton-ejecutar {
+    -fx-background-color: linear-gradient(to bottom, #d6a944, #b28725);
+    -fx-text-fill: #152b15;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 9 20;
+    -fx-border-color: #162e16;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 4, 0, 0, 2);
+}
+
+.boton-ejecutar:hover {
+    -fx-background-color: linear-gradient(to bottom, #e4b854, #c39733);
+}
+
+.boton-ejecutar:pressed {
+    -fx-background-color: linear-gradient(to bottom, #a47b20, #8e6918);
+}
+
+/* Bottom status bar */
+.barra-estado {
+    -fx-background-color: linear-gradient(to bottom, #375537, #263f26);
+    -fx-border-color: #162e16;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 6 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, -1);
+}
+
 .barra-estado .label {
     -fx-text-fill: #f0ead0;
-    -fx-font-size: 13px;
-    -fx-graphic-text-gap: 5;
+    -fx-font-size: 12.5px;
+    -fx-graphic-text-gap: 6;
 }
+
 .barra-estado .estado-pais {
     -fx-text-fill: #fffde0;
     -fx-font-weight: bold;
     -fx-font-size: 14px;
+    -fx-padding: 0 4 0 0;
 }
+
+.estado-chip {
+    -fx-background-color: rgba(20, 38, 20, 0.45);
+    -fx-border-color: #466646;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 3 8;
+}
+
+.estado-bandera-marco {
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 1;
+    -fx-border-radius: 2;
+    -fx-padding: 1;
+}
+
 .estado-bandera {
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 3, 0, 1, 1);
 }
+
 .estado-separador .line {
-    -fx-border-color: #5a7a4a;
+    -fx-border-color: #547448;
     -fx-border-width: 0 1 0 0;
 }
+
 .barra-estado .estabilidad-alta {
     -fx-text-fill: #9fd88a;
     -fx-font-weight: bold;
 }
+
 .barra-estado .estabilidad-media {
     -fx-text-fill: #e8c84a;
     -fx-font-weight: bold;
 }
+
 .barra-estado .estabilidad-baja {
     -fx-text-fill: #e8735a;
     -fx-font-weight: bold;

@@ -1,76 +1,65 @@
-.root {
-    -fx-font-family: "Georgia";
-    -fx-background-color: #2e4e2e;
-}
+/* Market confirmation dialog styles (extends theme.css) */
 
 .panel-confirmar {
-    -fx-background-color: #2e4e2e;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 2;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 3, 3);
+    -fx-background-color: linear-gradient(to bottom, #3b5b3b, #2c472c);
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 12, 0, 0, 4);
 }
 
-.panel-confirmar .label {
-    -fx-text-fill: #f0ead0;
-}
-
-.titulo {
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-}
-
-.subtitulo {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f0ead0;
-}
-
-.panel-scroll {
-    -fx-background: transparent;
-    -fx-background-color: transparent;
-    -fx-border-color: #1a3a1a;
+.tarjeta-resumen {
+    -fx-background-color: #253d25;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 10 14;
 }
 
-.lista-scroll {
-    -fx-background-color: #d9c97a;
-    -fx-padding: 5;
-}
-
-.lista-scroll .label {
+.confirm-item-name {
     -fx-text-fill: #1a3a1a;
     -fx-font-size: 13px;
+    -fx-font-weight: bold;
 }
 
-.fila-accion {
-    -fx-background-color: #c4b06a;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 4 6;
+.confirm-item-qty {
+    -fx-text-fill: #2f4b2f;
+    -fx-font-size: 12px;
 }
 
-.valor {
-    -fx-text-fill: #c49a3a;
-    -fx-font-size: 13px;
+.confirm-item-subtotal {
+    -fx-text-fill: #5a3a1a;
+    -fx-font-size: 12.5px;
     -fx-font-weight: bold;
 }
 
 .valor-total {
-    -fx-text-fill: #c49a3a;
+    -fx-text-fill: #e3d388;
     -fx-font-size: 15px;
     -fx-font-weight: bold;
 }
 
-.boton-comprar {
-    -fx-background-color: #3a5a3a;
-    -fx-text-fill: #f0ead0;
-    -fx-font-weight: bold;
+.total-insuficiente {
+    -fx-text-fill: #f4eed6;
     -fx-font-size: 14px;
-    -fx-padding: 10 20;
-    -fx-border-color: #1a3a1a;
+    -fx-font-weight: bold;
+    -fx-background-color: #8b2b2b;
+    -fx-border-color: #162e16;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6 12;
+}
+
+.boton-comprar {
+    -fx-background-color: linear-gradient(to bottom, #496e49, #365636);
+    -fx-text-fill: #f4eed6;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 9 20;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
@@ -78,20 +67,16 @@
 }
 
 .boton-comprar:hover {
-    -fx-background-color: #4a6a4a;
-}
-
-.boton-comprar:pressed {
-    -fx-background-color: #2a4a2a;
+    -fx-background-color: linear-gradient(to bottom, #567d56, #436643);
 }
 
 .boton-cancelar {
-    -fx-background-color: #c49a3a;
-    -fx-text-fill: #1a3a1a;
+    -fx-background-color: linear-gradient(to bottom, #cfa342, #ae8527);
+    -fx-text-fill: #152b15;
     -fx-font-weight: bold;
-    -fx-font-size: 14px;
-    -fx-padding: 10 20;
-    -fx-border-color: #1a3a1a;
+    -fx-font-size: 13px;
+    -fx-padding: 9 20;
+    -fx-border-color: #162e16;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
@@ -99,31 +84,9 @@
 }
 
 .boton-cancelar:hover {
-    -fx-background-color: #d4aa4a;
+    -fx-background-color: linear-gradient(to bottom, #deb250, #bd9232);
 }
 
-.boton-cancelar:pressed {
-    -fx-background-color: #b48a2a;
-}
-
-.boton-reset {
-    -fx-background-color: #0066cc;
-    -fx-background-radius: 12;
-    -fx-border-radius: 12;
-    -fx-min-width: 24;
-    -fx-min-height: 24;
-    -fx-max-width: 24;
-    -fx-max-height: 24;
-    -fx-cursor: hand;
-    -fx-padding: 0;
-    -fx-border-color: #004499;
-    -fx-border-width: 1;
-}
-
-.boton-reset:hover {
-    -fx-background-color: #0077ee;
-}
-
-.boton-reset:pressed {
-    -fx-background-color: #0055bb;
+.boton-reset-carrito {
+    -fx-graphic-text-gap: 6;
 }

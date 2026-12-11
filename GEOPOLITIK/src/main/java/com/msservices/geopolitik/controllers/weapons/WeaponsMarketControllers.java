@@ -16,7 +16,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -27,10 +26,10 @@ import java.util.List;
 public class WeaponsMarketControllers implements interaction {
 
     @FXML
-    private Rectangle imagenIcono;
+    private ImageView imagenIcono;
 
     @FXML
-    private Rectangle imagenArma;
+    private ImageView imagenArma;
 
     @FXML
     private Label etiquetaTexto;
@@ -73,6 +72,22 @@ public class WeaponsMarketControllers implements interaction {
 
     @FXML
     public void initialize() {
+        if (imagenIcono != null) {
+            imagenIcono.setImage(loadImages.getIcon("weapons"));
+        }
+        if (imagenArma != null) {
+            imagenArma.setImage(loadImages.getIcon("ammo"));
+        }
+        if (botonNegro != null) {
+            Image blackMarketImg = loadImages.getIcon("black_market");
+            if (blackMarketImg != null) {
+                ImageView iv = new ImageView(blackMarketImg);
+                iv.setFitWidth(18);
+                iv.setFitHeight(18);
+                iv.setPreserveRatio(true);
+                botonNegro.setGraphic(iv);
+            }
+        }
         gridArmas.getChildren().clear();
 
         int count = loadWeapons.getWeaponCount();
@@ -92,7 +107,7 @@ public class WeaponsMarketControllers implements interaction {
     }
 
     private void recalcularAnchoTiles() {
-        double availableWidth = gridArmas.getWidth();
+        double availableWidth = gridArmas.getWidth() - 16;
         if (availableWidth <= 0) return;
         int cols = 3;
         double hgap = 8;
@@ -116,40 +131,35 @@ public class WeaponsMarketControllers implements interaction {
         }
 
         Label nameLabel = new Label(loadWeapons.getWeaponName(index));
-        nameLabel.setStyle("-fx-text-fill: #f0ead0; -fx-font-size: 10px; -fx-font-weight: bold;");
+        nameLabel.getStyleClass().add("weapon-tile-name");
         nameLabel.setWrapText(true);
         nameLabel.setAlignment(Pos.CENTER);
 
         Label costLabel = new Label("$" + formatFunctions.formatNumber(loadWeapons.getWeaponCost(index), 0));
-        costLabel.setStyle("-fx-text-fill: #d9c97a; -fx-font-size: 9px;");
+        costLabel.getStyleClass().add("weapon-tile-cost");
         costLabel.setAlignment(Pos.CENTER);
 
-        VBox tile = new VBox(4, imageView, nameLabel, costLabel);
+        VBox tile = new VBox(5, imageView, nameLabel, costLabel);
         tile.setAlignment(Pos.CENTER);
-        tile.setPadding(new Insets(6));
-        tile.setStyle("-fx-background-color: #3a5a3a; -fx-border-color: #1a3a1a; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand;");
+        tile.setPadding(new Insets(8));
+        tile.getStyleClass().add("weapon-tile");
 
         tile.setOnMouseClicked(e -> {
             selectedWeaponIndex = index;
-            etiquetaTexto.setText(loadWeapons.getWeaponName(index));
+            String weaponName = loadWeapons.getWeaponName(index);
+            etiquetaTexto.setText(weaponName);
+            if (imagenArma != null && img != null) {
+                imagenArma.setImage(img);
+            }
             agregarAlCarrito(index);
             actualizarBotonCantidad();
             for (javafx.scene.Node child : gridArmas.getChildren()) {
-                child.setStyle("-fx-background-color: #3a5a3a; -fx-border-color: #1a3a1a; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand;");
+                child.getStyleClass().remove("weapon-tile-selected");
+                if (!child.getStyleClass().contains("weapon-tile")) {
+                    child.getStyleClass().add("weapon-tile");
+                }
             }
-            tile.setStyle("-fx-background-color: #4a6a4a; -fx-border-color: #c49a3a; -fx-border-width: 2; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand;");
-        });
-
-        tile.setOnMouseEntered(e -> {
-            if (selectedWeaponIndex != index) {
-                tile.setStyle("-fx-background-color: #4a6a4a; -fx-border-color: #1a3a1a; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand;");
-            }
-        });
-
-        tile.setOnMouseExited(e -> {
-            if (selectedWeaponIndex != index) {
-                tile.setStyle("-fx-background-color: #3a5a3a; -fx-border-color: #1a3a1a; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand;");
-            }
+            tile.getStyleClass().add("weapon-tile-selected");
         });
 
         return tile;
@@ -177,18 +187,17 @@ public class WeaponsMarketControllers implements interaction {
 
             VBox root = new VBox(15);
             root.setPadding(new Insets(20));
-            root.setStyle("-fx-background-color: #2e4e2e; -fx-border-color: #1a3a1a; -fx-border-width: 2; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 6, 0, 2, 2);");
+            root.getStyleClass().add("cantidad-popup");
 
             Label label = new Label("Cantidad");
-            label.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #f0ead0;");
+            label.getStyleClass().add("subtitulo");
 
             popupSlider = new Slider(0, 100, sliderCantidad.getValue());
             popupSlider.setPrefWidth(200);
-            popupSlider.setStyle("-fx-background-color: #d9c97a;");
 
             popupCampo = new TextField(String.valueOf((int) sliderCantidad.getValue()));
-            popupCampo.setPrefWidth(60);
-            popupCampo.setStyle("-fx-background-color: #f0ead0; -fx-border-color: #1a3a1a; -fx-border-width: 1; -fx-text-fill: #1a3a1a;");
+            popupCampo.setPrefWidth(64);
+            popupCampo.getStyleClass().add("text-field");
 
             popupSlider.valueProperty().addListener((obs, old, val) -> {
                 popupCampo.setText(String.valueOf(val.intValue()));
@@ -208,7 +217,7 @@ public class WeaponsMarketControllers implements interaction {
             row.setAlignment(Pos.CENTER_LEFT);
 
             Button botonAceptar = new Button("Aceptar");
-            botonAceptar.setStyle("-fx-background-color: #3a5a3a; -fx-text-fill: #f0ead0; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 6 16; -fx-border-color: #1a3a1a; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand;");
+            botonAceptar.getStyleClass().add("boton-comprar");
             botonAceptar.setOnAction(e -> {
                 sliderCantidad.setValue(popupSlider.getValue());
                 campoCantidad.setText(popupCampo.getText());
@@ -220,7 +229,7 @@ public class WeaponsMarketControllers implements interaction {
             });
 
             Button botonRegresarPopup = new Button("Regresar");
-            botonRegresarPopup.setStyle("-fx-background-color: #c49a3a; -fx-text-fill: #1a3a1a; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 6 16; -fx-border-color: #1a3a1a; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand;");
+            botonRegresarPopup.getStyleClass().add("boton-regresar");
             botonRegresarPopup.setOnAction(e -> cantidadStage.close());
 
             HBox botonera = new HBox(10, botonAceptar, botonRegresarPopup);
@@ -228,6 +237,10 @@ public class WeaponsMarketControllers implements interaction {
 
             root.getChildren().addAll(label, row, botonera);
             Scene scene = new Scene(root);
+            scene.getStylesheets().addAll(
+                    getClass().getResource("/com/msservices/geopolitik/styles/theme.css").toExternalForm(),
+                    getClass().getResource("/com/msservices/geopolitik/styles/weaponsStyles/weaponsMarketStyles.css").toExternalForm()
+            );
             scene.setFill(null);
             cantidadStage.setScene(scene);
         } else {

@@ -1,143 +1,129 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.msservices.geopolitik.controllers.warMinister.headquartersController"
-            minWidth="640" minHeight="520"
-            stylesheets="/com/msservices/geopolitik/styles/warMinisterStyles/headquartersStyles.css">
+            minWidth="660" minHeight="540">
+    <stylesheets>
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/warMinisterStyles/headquartersStyles.css"/>
+    </stylesheets>
 
     <center>
         <VBox alignment="TOP_CENTER"
-              spacing="20"
+              spacing="16"
               styleClass="panel-cuartel">
 
             <!-- Header -->
-
-            <Label fx:id="headquartersIcon"
-                   prefWidth="70"
-                   prefHeight="70"
-                   styleClass="headquarters-icon"/>
-
-            <Label text="Cuartel General"
-                   fx:id="titleLabel"
-                   styleClass="titulo"/>
+            <HBox spacing="14" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="tarjeta-encabezado">
+                <Label fx:id="headquartersIcon"
+                       prefWidth="56"
+                       prefHeight="56"
+                       styleClass="headquarters-icon"/>
+                <VBox spacing="2">
+                    <Label text="Cuartel General"
+                           fx:id="titleLabel"
+                           styleClass="titulo"/>
+                    <Label text="Estado operativo de frentes y bajas de campaña"
+                           styleClass="texto-dato-claro"/>
+                </VBox>
+            </HBox>
 
             <!-- ComboBoxes -->
-
-            <HBox spacing="50"
-                  alignment="CENTER">
-
-                <VBox spacing="5">
-
-                    <Label text="Frentes"
-                           styleClass="subtitulo"/>
-
-                    <ComboBox fx:id="frontsComboBox"
-                              prefWidth="180"/>
+            <HBox spacing="32"
+                  alignment="CENTER"
+                  maxWidth="Infinity">
+                <VBox spacing="5" HBox.hgrow="ALWAYS" maxWidth="240">
+                    <Label text="Frentes" styleClass="subtitulo"/>
+                    <ComboBox fx:id="frontsComboBox" maxWidth="Infinity"/>
                 </VBox>
 
-                <VBox spacing="5">
-
-                    <Label text="Consejo de guerra"
-                           styleClass="subtitulo"/>
-
-                    <ComboBox fx:id="warCouncilComboBox"
-                              prefWidth="220"/>
+                <VBox spacing="5" HBox.hgrow="ALWAYS" maxWidth="260">
+                    <Label text="Consejo de guerra" styleClass="subtitulo"/>
+                    <ComboBox fx:id="warCouncilComboBox" maxWidth="Infinity"/>
                 </VBox>
-
             </HBox>
 
             <!-- Content -->
-
-            <HBox spacing="40"
-                  alignment="TOP_CENTER">
+            <HBox spacing="24"
+                  alignment="TOP_CENTER"
+                  VBox.vgrow="ALWAYS">
 
                 <!-- Situation -->
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Situación" styleClass="subtitulo"/>
 
-                <VBox spacing="5">
-
-                    <Label text="Situación"
-                           styleClass="subtitulo"/>
-
-                    <ScrollPane prefWidth="240"
-                                prefHeight="280"
+                    <ScrollPane prefWidth="280"
+                                prefHeight="260"
+                                VBox.vgrow="ALWAYS"
                                 fitToWidth="true">
-
                         <VBox fx:id="situationList"
-                              spacing="4"
+                              spacing="5"
                               styleClass="situation-list">
 
                             <!-- Sample row -->
-
                             <HBox spacing="8"
                                   alignment="CENTER_LEFT"
                                   styleClass="fila-cuartel">
-
                                 <Label fx:id="eventIcon"
-                                       prefWidth="25"
-                                       prefHeight="25"
+                                       prefWidth="26"
+                                       prefHeight="26"
+                                       alignment="CENTER"
                                        styleClass="event-icon"/>
-
                                 <Label text="Bombardeo ocurrido en el turno 12"
                                        wrapText="true"/>
-
                             </HBox>
-
                         </VBox>
-
                     </ScrollPane>
-
                 </VBox>
 
-                <!-- Right side -->
+                <!-- Right side KPI cards -->
+                <VBox spacing="12" prefWidth="250">
+                    <VBox spacing="4" styleClass="kpi-cuartel">
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <ImageView fx:id="iconBajas" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                            <Label text="Bajas" styleClass="subtitulo"/>
+                        </HBox>
+                        <Label fx:id="casualtiesValueLabel" text="0000" styleClass="valor-bajas"/>
+                    </VBox>
 
-                <VBox spacing="15">
-
-                    <Label text="Bajas"
-                           styleClass="subtitulo"/>
-
-                    <Label fx:id="casualtiesValueLabel"
-                           text="0000"
-                           styleClass="texto-dato"/>
-
-                    <Label text="Bajas enemigas"
-                           styleClass="subtitulo"/>
-
-                    <Label fx:id="enemyCasualtiesValueLabel"
-                           text="0000"
-                           styleClass="texto-dato"/>
+                    <VBox spacing="4" styleClass="kpi-cuartel">
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <ImageView fx:id="iconBajasEnemigas" fitWidth="20" fitHeight="20" preserveRatio="true"/>
+                            <Label text="Bajas enemigas" styleClass="subtitulo"/>
+                        </HBox>
+                        <Label fx:id="enemyCasualtiesValueLabel" text="0000" styleClass="valor-bajas"/>
+                    </VBox>
 
                     <Label fx:id="detailsLabel"
-                           prefWidth="230"
-                           prefHeight="90"
+                           maxWidth="Infinity"
+                           prefHeight="100"
                            wrapText="true"
+                           text="Sin detalles adicionales seleccionados."
                            styleClass="details-label"/>
-
                 </VBox>
-
             </HBox>
 
             <!-- Bottom -->
-
-            <HBox alignment="CENTER_RIGHT"
-                  prefWidth="560">
-
-                <Button fx:id="backButton"
-                        text="Atrás"
-                        styleClass="boton-atras"/>
-
+            <HBox alignment="CENTER_RIGHT" maxWidth="Infinity">
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="backButton" text="Atrás" styleClass="boton-atras"/>
             </HBox>
 
         </VBox>
-
     </center>
 
 </BorderPane>
