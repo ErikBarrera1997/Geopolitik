@@ -9,7 +9,7 @@
             fx:controller="com.msservices.geopolitik.controllers.mainMenuBar.WarMinisterController"
             minWidth="600" minHeight="450">
     <stylesheets>
-        /com/msservices/geopolitik/styles/warMinisterStyles.css
+        /com/msservices/geopolitik/styles/warMinisterStyles/warMinisterStyles.css
     </stylesheets>
 
     <center>

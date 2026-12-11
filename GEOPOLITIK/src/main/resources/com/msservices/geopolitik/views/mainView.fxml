@@ -18,6 +18,8 @@
             <Menu text="Partida"/>
             <Menu fx:id="menuMinistroGuerra" text="Ministro de guerra">
                 <MenuItem text="Fuerzas armadas" onAction="#openWarMinister"/>
+                <MenuItem text="Cuartel General" onAction="#openHeadquarters"/>
+                <MenuItem text="Reportes" onAction="#openMilitaryReports"/>
             </Menu>
             <Menu text="Ministro de economía"/>
             <Menu text="Mundo">
