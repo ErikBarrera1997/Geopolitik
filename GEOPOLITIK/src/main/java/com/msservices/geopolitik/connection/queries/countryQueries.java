@@ -57,8 +57,8 @@ public class countryQueries {
     public CountryResources getCountryResources(int idCountry) {
         String sql = """
             SELECT
-                SUM(p.population) AS population,
-                SUM(p.area) AS area,
+                (SELECT SUM(population) FROM Provinces WHERE id_country = ?) AS population,
+                (SELECT SUM(area) FROM Provinces WHERE id_country = ?) AS area,
                 COALESCE(SUM(CASE WHEN r.name = 'Dinero' THEN pr.production ELSE 0 END), 0) AS ingresos,
                 COALESCE(SUM(CASE WHEN r.name = 'Gas natural' THEN pr.production ELSE 0 END), 0) AS gasNatural,
                 COALESCE(SUM(CASE WHEN r.name = 'Petróleo' THEN pr.production ELSE 0 END), 0) AS petroleo,
@@ -78,6 +78,8 @@ public class countryQueries {
 
         try (var stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, idCountry);
+            stmt.setInt(2, idCountry);
+            stmt.setInt(3, idCountry);
             var rs = stmt.executeQuery();
             if (rs.next()) {
                 return new CountryResources(
@@ -148,7 +150,7 @@ public class countryQueries {
         String sql = """
             SELECT
                 c.government,
-                SUM(p.population) AS totalPopulation,
+                (SELECT SUM(population) FROM Provinces WHERE id_country = ?) AS totalPopulation,
                 (SELECT pr2.name FROM Provinces pr2 WHERE pr2.id_country = c.id_country AND pr2.is_capital = 1 LIMIT 1) AS capitalName,
                 COALESCE(SUM(CASE WHEN r.name = 'Dinero' THEN pr.production ELSE 0 END), 0) AS totalIngresos
             FROM Countries c
@@ -160,6 +162,7 @@ public class countryQueries {
 
         try (var stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, countryId);
+            stmt.setInt(2, countryId);
             var rs = stmt.executeQuery();
             if (rs.next()) {
                 return new CountryDetails(
