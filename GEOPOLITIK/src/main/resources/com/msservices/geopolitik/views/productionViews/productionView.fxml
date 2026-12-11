@@ -22,14 +22,14 @@
                        preserveRatio="true"
                        styleClass="production-icon"/>
 
-            <Label text="%ui.produccion" styleClass="titulo"/>
+            <Label text="Producción" styleClass="titulo"/>
 
             <ScrollPane fitToWidth="true" prefWidth="500" prefHeight="150" styleClass="panel-scroll">
                 <VBox fx:id="productionStatusList" spacing="6" styleClass="lista lista-naranja"/>
             </ScrollPane>
 
             <Label fx:id="insufficientResourcesLabel"
-                   text="%ui.recursos.insuficientes"
+                   text="Recursos insuficientes"
                    visible="false"
                    managed="false"
                    styleClass="warning-label"/>
@@ -43,7 +43,7 @@
                 <Label fx:id="moneyLabel" styleClass="texto-dato-claro"/>
             </HBox>
 
-            <Label text="%ui.produccion.en.curso" styleClass="subtitulo"/>
+            <Label text="Producción en curso" styleClass="subtitulo"/>
 
             <ScrollPane fitToWidth="true" prefWidth="500" prefHeight="180" styleClass="panel-scroll">
                 <VBox fx:id="productionList" spacing="6" styleClass="lista"/>
@@ -51,10 +51,10 @@
 
             <HBox alignment="CENTER_RIGHT" spacing="15" prefWidth="500">
                 <Button fx:id="clearProductionButton"
-                        text="%ui.limpiar"
+                        text="Limpiar"
                         styleClass="boton-atras"/>
                 <Button fx:id="backButton"
-                        text="%common.back"
+                        text="Atrás"
                         styleClass="boton-atras"/>
             </HBox>
 

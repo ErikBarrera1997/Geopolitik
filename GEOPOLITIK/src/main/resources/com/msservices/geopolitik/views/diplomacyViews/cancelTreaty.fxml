@@ -22,7 +22,7 @@
 
             <!-- Title -->
             <Label fx:id="titleLabel"
-                   text="%ui.romper.alianza"
+                   text="Romper alianza"
                    styleClass="titulo"/>
 
             <!-- Flags + icon -->
@@ -55,7 +55,7 @@
                    styleClass="info-label"/>
 
             <!-- Affected treaties -->
-            <Label text="%ui.tratados.afectados"
+            <Label text="Tratados afectados"
                    styleClass="section-title"/>
 
             <ScrollPane fitToWidth="true"
@@ -69,11 +69,11 @@
                   alignment="CENTER">
 
                 <Button fx:id="acceptButton"
-                        text="%ui.romper.alianza"
+                        text="Romper alianza"
                         styleClass="primary-button"/>
 
                 <Button fx:id="rejectButton"
-                        text="%ui.cancelar"
+                        text="Cancelar"
                         styleClass="secondary-button"/>
 
             </HBox>

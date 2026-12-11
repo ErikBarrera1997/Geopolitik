@@ -15,20 +15,16 @@
 
     <top>
         <MenuBar styleClass="menu-bar">
-            <Menu text="%ui.partida"/>
-            <Menu fx:id="menuMinistroGuerra" text="%ui.ministro.de.guerra">
-                <MenuItem text="%ui.fuerzas.armadas" onAction="#openWarMinister"/>
+            <Menu text="Partida"/>
+            <Menu fx:id="menuMinistroGuerra" text="Ministro de guerra">
+                <MenuItem text="Fuerzas armadas" onAction="#openWarMinister"/>
             </Menu>
-            <Menu text="%ui.ministro.de.economia"/>
-            <Menu text="%ui.mundo">
-                <MenuItem text="%ui.naciones.unidas" onAction="#openUnitedNations"/>
+            <Menu text="Ministro de economía"/>
+            <Menu text="Mundo">
+                <MenuItem text="Naciones Unidas" onAction="#openUnitedNations"/>
             </Menu>
-            <Menu text="%ui.trucos"/>
-            <Menu text="%ui.ayuda"/>
-            <Menu text="%language.menu">
-                <RadioMenuItem fx:id="languageSpanishItem" text="%language.spanish" onAction="#selectSpanish"/>
-                <RadioMenuItem fx:id="languageEnglishItem" text="%language.english" onAction="#selectEnglish"/>
-            </Menu>
+            <Menu text="Trucos"/>
+            <Menu text="Ayuda"/>
         </MenuBar>
     </top>
 
@@ -52,58 +48,58 @@
                 <!-- Poblacion y Finanzas fuera de la lista -->
                 <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion" onMouseClicked="#onPoblacionClick">
                     <ImageView fx:id="iconPoblacion" fitWidth="28" fitHeight="28"/>
-                    <Label fx:id="lblPoblacion" text="%ui.poblacion.0"/>
+                    <Label fx:id="lblPoblacion" text="Población: 0"/>
                 </HBox>
                 <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion" onMouseClicked="#onFinanzasClick">
                     <ImageView fx:id="iconFinanzas" fitWidth="28" fitHeight="28"/>
-                    <Label fx:id="lblFinanzas" text="%ui.finanzas.0"/>
+                    <Label fx:id="lblFinanzas" text="Finanzas: 0"/>
                 </HBox>
 
                 <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true" styleClass="panel-scroll">
                     <VBox fx:id="listaSuperior" spacing="8" styleClass="lista" fillWidth="true">
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblArea" text="%ui.area.0"/>
+                            <Label fx:id="lblArea" text="Área: 0"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fx:id="iconGasNatural" fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblGasNatural" text="%ui.gas.natural.0"/>
+                            <Label fx:id="lblGasNatural" text="Gas natural: 0"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fx:id="iconPetroleo" fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblPetroleo" text="%ui.petroleo.0"/>
+                            <Label fx:id="lblPetroleo" text="Petróleo: 0"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fx:id="iconMadera" fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblMadera" text="%ui.madera.0"/>
+                            <Label fx:id="lblMadera" text="Madera: 0"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fx:id="iconPesca" fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblPesca" text="%ui.pesca.0"/>
+                            <Label fx:id="lblPesca" text="Pesca: 0"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fx:id="iconUranio" fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblUranio" text="%ui.uranio.0"/>
+                            <Label fx:id="lblUranio" text="Uranio: 0"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fx:id="iconOro" fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblOro" text="%ui.oro.0"/>
+                            <Label fx:id="lblOro" text="Oro: 0"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fx:id="iconAgricultura" fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblAgricultura" text="%ui.agricultura.0"/>
+                            <Label fx:id="lblAgricultura" text="Agricultura: 0"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fx:id="iconAcero" fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblAcero" text="%ui.acero.0"/>
+                            <Label fx:id="lblAcero" text="Acero: 0"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fx:id="iconIndustria" fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblIndustria" text="%ui.industria.0"/>
+                            <Label fx:id="lblIndustria" text="Industria: 0"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion">
                             <ImageView fx:id="iconElectricidad" fitWidth="28" fitHeight="28"/>
-                            <Label fx:id="lblElectricidad" text="%ui.electricidad.0"/>
+                            <Label fx:id="lblElectricidad" text="Electricidad: 0"/>
                         </HBox>
                     </VBox>
                 </ScrollPane>
@@ -112,36 +108,36 @@
                     <VBox fx:id="listaInferior" spacing="8" styleClass="lista" fillWidth="true">
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion" onMouseClicked="#onInferiorItemClick">
                             <ImageView fx:id="iconArmamento" fitWidth="28" fitHeight="28"/>
-                            <Label text="%ui.armamento"/>
+                            <Label text="Armamento"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion" onMouseClicked="#onInferiorItemClick">
                             <ImageView fx:id="iconAccionesMilitares" fitWidth="28" fitHeight="28"/>
-                            <Label text="%ui.produccion"/>
+                            <Label text="Producción"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion" onMouseClicked="#onInferiorItemClick">
                             <ImageView fx:id="iconNoticias" fitWidth="28" fitHeight="28"/>
-                            <Label text="%ui.noticias"/>
+                            <Label text="Noticias"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion" onMouseClicked="#onInferiorItemClick">
                             <ImageView fx:id="iconProvincias" fitWidth="28" fitHeight="28"/>
-                            <Label text="%ui.provincias"/>
+                            <Label text="Provincias"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion" onMouseClicked="#onInferiorItemClick">
                             <ImageView fx:id="iconInvestigacion" fitWidth="28" fitHeight="28"/>
-                            <Label text="%ui.investigacion"/>
+                            <Label text="Investigación"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion" onMouseClicked="#onInferiorItemClick">
                             <ImageView fx:id="iconDiplomacia" fitWidth="28" fitHeight="28"/>
-                            <Label text="%ui.diplomacia"/>
+                            <Label text="Diplomacia"/>
                         </HBox>
                         <HBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="fila-accion" onMouseClicked="#onInferiorItemClick">
                             <ImageView fx:id="iconMundo" fitWidth="28" fitHeight="28"/>
-                            <Label text="%ui.mundo"/>
+                            <Label text="Mundo"/>
                         </HBox>
                     </VBox>
                 </ScrollPane>
 
-                <Button fx:id="botonEjecutar" text="%ui.ejecutar" maxWidth="Infinity" styleClass="boton-ejecutar"/>
+                <Button fx:id="botonEjecutar" text="Ejecutar" maxWidth="Infinity" styleClass="boton-ejecutar"/>
             </VBox>
         </HBox>
     </center>

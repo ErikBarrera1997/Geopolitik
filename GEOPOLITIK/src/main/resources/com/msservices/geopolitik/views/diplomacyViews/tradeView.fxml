@@ -31,7 +31,7 @@
 
             <!-- Treaty name -->
             <Label fx:id="treatyNameLabel"
-                   text="%ui.tratado"
+                   text="Tratado"
                    styleClass="titulo"/>
 
             <!-- Countries -->
@@ -85,7 +85,7 @@
 
             <!-- Commercial agreement: agreement text -->
             <TextField fx:id="agreement"
-                       promptText="%ui.acuerdo"
+                       promptText="Acuerdo"
                        prefWidth="180" maxWidth="180"
                        visible="false"
                        managed="false"
@@ -97,7 +97,7 @@
                   spacing="10"
                   visible="false"
                   managed="false">
-                <Label text="%ui.dinero.disponible" styleClass="texto-dato"/>
+                <Label text="Dinero disponible:" styleClass="texto-dato"/>
                 <Label fx:id="moneyLabel" text="\$0" styleClass="texto-dato"/>
                 <TextField fx:id="moneyField"
                            promptText="0"
@@ -136,7 +136,7 @@
                   visible="false"
                   managed="false">
 
-                <Label text="%ui.probabilidad.de.exito" styleClass="subtitulo"/>
+                <Label text="Probabilidad de Éxito" styleClass="subtitulo"/>
 
                 <Pane fx:id="probabilityGauge"
                       maxWidth="320"
@@ -170,11 +170,11 @@
                 <!-- Labels -->
                 <HBox prefWidth="320">
 
-                    <Label text="%ui.baja" styleClass="subtitulo"/>
+                    <Label text="Baja" styleClass="subtitulo"/>
 
                     <Region HBox.hgrow="ALWAYS"/>
 
-                    <Label text="%ui.alta" styleClass="subtitulo"/>
+                    <Label text="Alta" styleClass="subtitulo"/>
 
                 </HBox>
 
@@ -185,11 +185,11 @@
                   spacing="20">
 
                 <Button fx:id="signTreatyButton"
-                        text="%ui.firmar.tratado"
+                        text="Firmar Tratado"
                         styleClass="boton-accion"/>
 
                 <Button fx:id="backButton"
-                        text="%common.back"
+                        text="Atrás"
                         styleClass="boton-atras"/>
 
             </HBox>

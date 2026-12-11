@@ -1,10 +1,10 @@
 package com.msservices.geopolitik.controllers.laboratory;
 
-import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.connection.queries.improvementQueries.Improvement;
 import com.msservices.geopolitik.connection.queries.improvementQueries;
+import com.msservices.geopolitik.functions.formatFunctions;
 import com.msservices.geopolitik.functions.improvementsFunctions.countryInvestigations;
 import com.msservices.geopolitik.functions.improvementsFunctions.investigations;
 import com.msservices.geopolitik.interfaces.interaction;
@@ -79,7 +79,7 @@ public class LaboratoryController implements interaction {
     }
 
     private void actualizarPrecioTotal() {
-        precioTotal.setText("$" + I18n.formatNumber(dineroRestante, 0));
+        precioTotal.setText("$" + formatFunctions.formatNumber(dineroRestante, 0));
     }
 
     private void cargarMejoras() {
@@ -123,10 +123,10 @@ public class LaboratoryController implements interaction {
         VBox datos = new VBox(2);
         datos.getStyleClass().add("columna-detalle");
 
-        Label nameLabel = new Label(I18n.catalog(improvement.name()));
+        Label nameLabel = new Label(improvement.name());
         nameLabel.getStyleClass().add("texto-dato");
 
-        Label descriptionLabel = new Label(I18n.catalogDescription(improvement.name(), improvement.description()));
+        Label descriptionLabel = new Label(improvement.description());
         descriptionLabel.getStyleClass().add("texto-descripcion");
         descriptionLabel.setWrapText(true);
 
@@ -148,7 +148,7 @@ public class LaboratoryController implements interaction {
 
         if (dineroRestante < precio) {
             mejorasPais.removeRow(improvement.idImprovement());
-            mostrarNotificacion(row, I18n.text("laboratory.noMoney"));
+            mostrarNotificacion(row, "Dinero insuficiente");
             return;
         }
 
@@ -181,16 +181,16 @@ public class LaboratoryController implements interaction {
         VBox datos = new VBox(2);
         datos.getStyleClass().add("columna-detalle");
 
-        Label nameLabel = new Label(I18n.catalog(improvement.name()));
+        Label nameLabel = new Label(improvement.name());
         nameLabel.getStyleClass().add("texto-dato");
 
         String produccion = improvement.productionValue() == null
                 ? "—"
-                : I18n.formatNumber(improvement.productionValue(), 2);
-        Label productionLabel = new Label(I18n.format("laboratory.production", produccion));
+                : formatFunctions.formatNumber(improvement.productionValue(), 2);
+        Label productionLabel = new Label("Producción: " + produccion);
         productionLabel.getStyleClass().add("texto-secundario");
 
-        Label typeLabel = new Label(I18n.catalog(improvement.type()));
+        Label typeLabel = new Label(improvement.type());
         typeLabel.getStyleClass().add("precio");
 
         datos.getChildren().addAll(nameLabel, productionLabel, typeLabel);
@@ -199,12 +199,12 @@ public class LaboratoryController implements interaction {
         spacer.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
 
-        Label durationLabel = new Label(I18n.format("laboratory.turns", improvement.duration()));
+        Label durationLabel = new Label(improvement.duration() + " turnos");
         durationLabel.getStyleClass().add("texto-dato");
         durationLabel.setMinWidth(80);
         durationLabel.setAlignment(Pos.CENTER_RIGHT);
 
-        Button deleteButton = new Button(I18n.text("laboratory.delete"));
+        Button deleteButton = new Button("Borrar");
         deleteButton.getStyleClass().add("boton-borrar");
         deleteButton.setOnAction(e -> borrarMejora(improvement, row));
 
