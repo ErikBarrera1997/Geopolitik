@@ -64,6 +64,7 @@ public class loadImages {
         new menuIcons("sawmill", "img/icons/sawmill.jpg"),
         new menuIcons("siderurgic", "img/icons/siderurgic.jpg"),
         new menuIcons("capital", "img/icons/capital.jpg"),
+        new menuIcons("star", "img/icons/star.png"),
         new menuIcons("teocracy", "img/icons/teocracy.jpg"),
         new menuIcons("trenches", "img/icons/trenches.jpg"),
         new menuIcons("weapons_factory", "img/icons/weapons factory.jpg")
