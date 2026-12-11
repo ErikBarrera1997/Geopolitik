@@ -1,4 +1,5 @@
 package com.msservices.geopolitik.controllers.diplomacy;
+import com.msservices.geopolitik.GameConstants;
 
 import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
@@ -30,7 +31,7 @@ public class diplomacyCountryController implements interaction {
     @FXML private VBox listaDiplomacia;
     @FXML private Button botonAtras;
 
-    private static final int COUNTRY_ID = 11;
+    private static final int COUNTRY_ID = GameConstants.PLAYER_COUNTRY_ID;
 
     @FXML
     public void initialize() {
@@ -123,8 +124,10 @@ public class diplomacyCountryController implements interaction {
 
     @Override
     public void goBack() {
-        Stage stage = (Stage) botonAtras.getScene().getWindow();
-        stage.close();
+        if (botonAtras != null && botonAtras.getScene() != null) {
+            Stage stage = (Stage) botonAtras.getScene().getWindow();
+            stage.close();
+        }
     }
 
     @Override
