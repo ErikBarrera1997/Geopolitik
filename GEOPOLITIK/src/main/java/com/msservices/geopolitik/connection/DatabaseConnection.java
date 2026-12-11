@@ -14,7 +14,7 @@ public class DatabaseConnection {
         try {
             connection = DriverManager.getConnection(URL);
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new IllegalStateException("No se pudo abrir db/middleeastdb.db", e);
         }
     }
 
@@ -32,6 +32,9 @@ public class DatabaseConnection {
     }
 
     public Connection getConnection() {
+        if (connection == null) {
+            throw new IllegalStateException("No se pudo abrir db/middleeastdb.db");
+        }
         return connection;
     }
 
