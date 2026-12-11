@@ -1,7 +1,6 @@
 package com.msservices.geopolitik.controllers.diplomacy;
 import com.msservices.geopolitik.GameConstants;
 
-import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
 import javafx.fxml.FXML;
@@ -38,26 +37,26 @@ public class diplomacyActionsController implements interaction {
     private Button backButton;
 
     private static final List<String> ALLY_ACTIONS = List.of(
-            "diplomacy.action.breakCommercial",
-            "diplomacy.action.breakMilitary",
-            "diplomacy.action.reviewTreaties",
-            "diplomacy.action.requestEconomicAid",
-            "diplomacy.action.withdrawEmbassy",
-            "diplomacy.action.requestMilitaryAid"
+            "Romper alianza comercial",
+            "Romper alianza militar",
+            "Revisar tratados",
+            "Pedir ayuda económica",
+            "Retirar embajada",
+            "Pedir ayuda militar"
     );
 
     private static final List<String> ENEMY_ACTIONS = List.of(
-            "diplomacy.action.declareWar",
-            "diplomacy.action.demandResources",
-            "diplomacy.action.requestTruce",
-            "diplomacy.action.signPeace",
-            "diplomacy.action.withdrawEmbassy"
+            "Declarar la guerra",
+            "Exigir recursos",
+            "Pedir tregua",
+            "Firmar tratado de paz",
+            "Retirar embajada"
     );
 
     private static final int PLAYER_COUNTRY_ID = GameConstants.PLAYER_COUNTRY_ID;
-    private static final String WAR_ACTION = "diplomacy.action.declareWar";
-    private static final String COMMERCIAL_CANCEL_ACTION = "diplomacy.action.breakCommercial";
-    private static final String MILITARY_CANCEL_ACTION = "diplomacy.action.breakMilitary";
+    private static final String WAR_ACTION = "Declarar la guerra";
+    private static final String COMMERCIAL_CANCEL_ACTION = "Romper alianza comercial";
+    private static final String MILITARY_CANCEL_ACTION = "Romper alianza militar";
 
     private boolean alliedContext = true;
     private int countryId;
@@ -106,7 +105,7 @@ public class diplomacyActionsController implements interaction {
         icon.setPreserveRatio(true);
         row.getChildren().add(icon);
 
-        row.getChildren().add(new Label(I18n.text(action)));
+        row.getChildren().add(new Label(action));
         if (WAR_ACTION.equals(action)) {
             row.setOnMouseClicked(e -> openWarDeclaration());
         } else if (COMMERCIAL_CANCEL_ACTION.equals(action) || MILITARY_CANCEL_ACTION.equals(action)) {
@@ -117,7 +116,7 @@ public class diplomacyActionsController implements interaction {
 
     private void openWarDeclaration() {
         try {
-            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/warDeclarationView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/warDeclarationView.fxml"));
             Parent root = loader.load();
             warDeclarationController controller = loader.getController();
             controller.setCountryData(PLAYER_COUNTRY_ID, countryId);
@@ -130,7 +129,7 @@ public class diplomacyActionsController implements interaction {
 
     private void openCancelTreaty(String action) {
         try {
-            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/cancelTreaty.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/cancelTreaty.fxml"));
             Parent root = loader.load();
             cancelTreatyController controller = loader.getController();
             controller.setContext(PLAYER_COUNTRY_ID, countryId, countryName, action);
@@ -147,8 +146,7 @@ public class diplomacyActionsController implements interaction {
         if (backButton != null && backButton.getScene() != null) {
             stage.initOwner(backButton.getScene().getWindow());
         }
-        String localizedTitle = I18n.text(title);
-        stage.setTitle(countryName == null ? localizedTitle : localizedTitle + " - " + countryName);
+        stage.setTitle(countryName == null ? title : title + " - " + countryName);
         stage.setScene(new Scene(root));
         stage.setResizable(false);
         return stage;
