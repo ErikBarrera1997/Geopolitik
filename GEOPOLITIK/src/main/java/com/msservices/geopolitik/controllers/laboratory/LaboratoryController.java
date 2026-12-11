@@ -1,4 +1,5 @@
 package com.msservices.geopolitik.controllers.laboratory;
+import com.msservices.geopolitik.GameConstants;
 
 import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
@@ -25,7 +26,7 @@ import java.util.List;
 
 public class LaboratoryController implements interaction {
 
-    private static final int ID_PAIS = 11;
+    private static final int ID_PAIS = GameConstants.PLAYER_COUNTRY_ID;
 
     @FXML
     private Circle iconSuperior;
@@ -243,8 +244,10 @@ public class LaboratoryController implements interaction {
 
     @Override
     public void goBack() {
-        Stage stage = (Stage) botonAtras.getScene().getWindow();
-        stage.close();
+        if (botonAtras != null && botonAtras.getScene() != null) {
+            Stage stage = (Stage) botonAtras.getScene().getWindow();
+            stage.close();
+        }
     }
 
     @Override
