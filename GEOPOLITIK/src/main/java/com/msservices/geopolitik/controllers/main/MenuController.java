@@ -197,6 +197,7 @@ public class MenuController {
 
     private static final int ESTABILIDAD_ALTA = 70;
     private static final int ESTABILIDAD_MEDIA = 40;
+    private static final int ICONO_ESTADO = 18;
     private static final List<String> ESTABILIDAD_CLASES = List.of("estabilidad-alta", "estabilidad-media", "estabilidad-baja");
 
     @FXML
@@ -237,7 +238,13 @@ public class MenuController {
         if (pais != null) {
             lblEstadoPais.setText(pais.name());
             lblEstadoGobierno.setText(I18n.format("statusbar.government", I18n.catalog(pais.government())));
+            lblEstadoGobierno.setGraphic(iconoEstado(iconoGobierno(pais.government())));
         }
+        lblEstadoTesoreria.setGraphic(iconoEstado("gold"));
+        lblEstadoIngresos.setGraphic(iconoEstado("money"));
+        lblEstadoPoblacion.setGraphic(iconoEstado("population"));
+        lblEstadoEstabilidad.setGraphic(iconoEstado("star"));
+        lblEstadoProvincias.setGraphic(iconoEstado("provinces"));
 
         double tesoreria = countryQueries.getCountryMoney(11);
         lblEstadoTesoreria.setText(I18n.format("statusbar.treasury", I18n.formatNumber(tesoreria, 0)));
@@ -262,6 +269,23 @@ public class MenuController {
                 : estabilidad >= ESTABILIDAD_MEDIA ? "estabilidad-media" : "estabilidad-baja");
 
         lblEstadoProvincias.setText(I18n.format("statusbar.provinces", provincias.size()));
+    }
+
+    private ImageView iconoEstado(String nombre) {
+        ImageView icono = new ImageView(loadImages.getIcon(nombre));
+        icono.setFitWidth(ICONO_ESTADO);
+        icono.setFitHeight(ICONO_ESTADO);
+        icono.setPreserveRatio(true);
+        return icono;
+    }
+
+    // Compares the raw Spanish value from the database, as CountryViewControllers does.
+    private String iconoGobierno(String gobierno) {
+        String valor = gobierno == null ? "" : gobierno.toLowerCase();
+        if (valor.contains("república")) return "republic";
+        if (valor.contains("monarquía")) return "monarchy";
+        if (valor.contains("teocr")) return "teocracy";
+        return "dictatorship";
     }
 
     private void cargarDatosPais() {
