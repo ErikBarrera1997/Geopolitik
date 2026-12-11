@@ -4,12 +4,15 @@ import java.util.List;
 
 public class Match {
     private String map;
+    private String country;
     private List<String> rules;
     private String flag;
     private String leader;
     private String database;
 
     public String getMap() { return map; }
+    public String getCountry() { return country; }
+    public void setCountry(String country) { this.country = country; }
     public void setMap(String map) { this.map = map; }
     public String getMapStringPath() { return map; }
     public List<String> getRules() { return rules; }
