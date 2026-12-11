@@ -1,4 +1,5 @@
 package com.msservices.geopolitik.controllers.weapons;
+import com.msservices.geopolitik.GameConstants;
 
 import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.init.loadImages;
@@ -249,7 +250,7 @@ public class WeaponsMarketControllers implements interaction {
             controller.setCartData(
                 new ArrayList<>(cartIndices),
                 new ArrayList<>(cartQtys),
-                1
+                GameConstants.PLAYER_COUNTRY_ID
             );
 
             Stage stage = new Stage();
@@ -275,8 +276,10 @@ public class WeaponsMarketControllers implements interaction {
 
     @Override
     public void goBack() {
-        Stage stage = (Stage) botonRegresar.getScene().getWindow();
-        stage.close();
+        if (botonRegresar != null && botonRegresar.getScene() != null) {
+            Stage stage = (Stage) botonRegresar.getScene().getWindow();
+            stage.close();
+        }
     }
 
     @Override
