@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.warMinister.headquartersController"
+            minWidth="660" minHeight="480"
+            stylesheets="/com/msservices/geopolitik/styles/warMinisterStyles/headquartersStyles.css">
+
+    <center>
+        <VBox spacing="12" alignment="TOP_CENTER" styleClass="panel-cuartel">
+
+            <!-- Header -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label fx:id="headquartersIcon"
+                       prefWidth="50"
+                       prefHeight="50"
+                       alignment="CENTER"
+                       styleClass="headquarters-icon"/>
+                <VBox spacing="2" alignment="CENTER_LEFT">
+                    <Label text="Cuartel General" styleClass="titulo"/>
+                    <Label text="Estado mayor de las fuerzas armadas" styleClass="texto-dato"/>
+                </VBox>
+            </HBox>
+
+            <!-- Fronts and force summary -->
+            <HBox spacing="20" alignment="TOP_CENTER" VBox.vgrow="ALWAYS">
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="Frentes de operaciones" styleClass="subtitulo"/>
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" prefHeight="320">
+                        <VBox fx:id="frontsList" spacing="3" styleClass="lista-cuartel" fillWidth="true"/>
+                    </ScrollPane>
+                </VBox>
+
+                <VBox spacing="12" prefWidth="250" minWidth="230">
+                    <VBox spacing="6">
+                        <Label text="Estado de las fuerzas" styleClass="subtitulo"/>
+                        <VBox spacing="3" styleClass="panel-datos">
+                            <HBox styleClass="fila-estado">
+                                <Label text="Frentes"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="frontsValue" styleClass="fila-valor"/>
+                            </HBox>
+                            <HBox styleClass="fila-estado">
+                                <Label text="Unidades"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="unitsValue" styleClass="fila-valor"/>
+                            </HBox>
+                            <HBox styleClass="fila-estado">
+                                <Label text="Elementos"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="elementsValue" styleClass="fila-valor"/>
+                            </HBox>
+                            <HBox styleClass="fila-estado">
+                                <Label text="Moral media"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="moraleValue" styleClass="fila-valor"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                    <Label fx:id="detailsLabel"
+                           prefWidth="250"
+                           prefHeight="130"
+                           wrapText="true"
+                           styleClass="details-label"
+                           text="Selecciona un frente para ver su detalle."/>
+                </VBox>
+
+            </HBox>
+
+            <!-- Back button -->
+            <HBox alignment="CENTER_RIGHT" maxWidth="Infinity">
+                <Button fx:id="backButton" text="Atrás" styleClass="boton-atras"/>
+            </HBox>
+
+        </VBox>
+    </center>
+</BorderPane>
