@@ -18,21 +18,21 @@
             <!-- Etiquetas de fecha -->
             <HBox spacing="5" alignment="CENTER_RIGHT">
                 <Label fx:id="labelAnterior" text="&lt;" styleClass="etiqueta-fecha" onMouseClicked="#onFechaAnteriorClick"/>
-                <Label fx:id="labelFecha" text="Fecha" styleClass="etiqueta-fecha" onMouseClicked="#onFechaClick"/>
+                <Label fx:id="labelFecha" text="%ui.fecha" styleClass="etiqueta-fecha" onMouseClicked="#onFechaClick"/>
                 <Label fx:id="labelSiguiente" text="&gt;" styleClass="etiqueta-fecha" onMouseClicked="#onFechaSiguienteClick"/>
             </HBox>
 
             <!-- Lista con scroll -->
             <ScrollPane prefHeight="200" prefWidth="400" fitToWidth="true">
                 <VBox fx:id="listaRegistros" spacing="5" styleClass="lista-scroll">
-                    <Label text="Registro 1"/>
-                    <Label text="Registro 2"/>
-                    <Label text="Registro 3"/>
+                    <Label text="%ui.registro.1"/>
+                    <Label text="%ui.registro.2"/>
+                    <Label text="%ui.registro.3"/>
                 </VBox>
             </ScrollPane>
 
             <!-- Botón inferior -->
-            <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            <Button fx:id="botonAtras" text="%common.back" styleClass="boton-atras"/>
         </VBox>
     </center>
 </BorderPane>

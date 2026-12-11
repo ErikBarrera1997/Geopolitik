@@ -12,6 +12,15 @@ public class loadFlags {
 
     private static Map<Integer, flag> flagCache;
 
+    private static final Map<String, Integer> POWERFLAGS = new HashMap<>();
+    static {
+        POWERFLAGS.put("Estados Unidos de América", 1);
+        POWERFLAGS.put("República Popular China", 2);
+        POWERFLAGS.put("Francia", 3);
+        POWERFLAGS.put("Reino Unido", 4);
+        POWERFLAGS.put("Federación de Rusia", 5);
+    }
+
     private static final Map<String, Integer> FLAGS = new HashMap<>();
     static {
         FLAGS.put("tukiye", 1);

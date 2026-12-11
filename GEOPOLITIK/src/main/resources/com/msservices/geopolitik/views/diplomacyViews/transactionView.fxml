@@ -10,7 +10,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controllers.TreatyConfirmationController">
+            fx:controller="com.msservices.geopolitik.controllers.diplomacy.transactionController">
 
     <center>
         <VBox alignment="CENTER"
@@ -64,10 +64,10 @@
                   spacing="30">
 
                 <Button fx:id="signTreatyButton"
-                        text="Sign Treaty"/>
+                        text="%transaction.signTreaty"/>
 
                 <Button fx:id="backButton"
-                        text="Back"/>
+                        text="%common.back"/>
             </HBox>
 
         </VBox>

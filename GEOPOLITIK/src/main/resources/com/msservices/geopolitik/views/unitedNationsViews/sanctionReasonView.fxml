@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.unitedNations.sanctionReasonController"
+            minWidth="560" minHeight="430"
+            stylesheets="/com/msservices/geopolitik/styles/unitedNationsStyles/sanctionReasonStyles.css">
+
+    <center>
+        <VBox spacing="14" alignment="TOP_CENTER" styleClass="main-container">
+
+            <!-- Encabezado -->
+            <HBox alignment="CENTER" spacing="12">
+                <Label fx:id="iconFlag" prefWidth="130" prefHeight="72" styleClass="icon-flag"/>
+                <Label fx:id="countryNameLabel" text="País" styleClass="subtitle-label"/>
+            </HBox>
+
+            <Label fx:id="punisherLabel" text="Sancionado por la comunidad internacional" styleClass="punisher-label"/>
+
+            <!-- Motivo -->
+            <Label text="Motivo" styleClass="subtitulo-label"/>
+            <ScrollPane prefWidth="460" prefHeight="150" fitToWidth="true" VBox.vgrow="ALWAYS">
+                <VBox styleClass="panel-motivo">
+                    <Label fx:id="reasonLabel" text="Sin detalles" wrapText="true" styleClass="motivo-texto"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- Botón inferior -->
+            <HBox alignment="CENTER_RIGHT" prefWidth="460">
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="backButton" text="Atrás" styleClass="boton-atras"/>
+            </HBox>
+
+        </VBox>
+    </center>
+</BorderPane>

@@ -17,7 +17,7 @@
               spacing="10"
               styleClass="panel-acciones">
 
-            <Label text="Acciones diplomáticas" styleClass="titulo"/>
+            <Label text="%ui.acciones.diplomaticas" styleClass="titulo"/>
 
             <ScrollPane fx:id="allyScroll" fitToWidth="true" prefHeight="250">
                 <VBox fx:id="actionsList" spacing="5" styleClass="lista-acciones"/>
@@ -29,7 +29,7 @@
             </ScrollPane>
 
             <Button fx:id="backButton"
-                    text="Atrás"
+                    text="%common.back"
                     styleClass="boton-atras"/>
 
         </VBox>

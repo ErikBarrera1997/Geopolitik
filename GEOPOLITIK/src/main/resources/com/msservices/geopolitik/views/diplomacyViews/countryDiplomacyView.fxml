@@ -25,12 +25,12 @@
             <HBox spacing="10" alignment="CENTER" VBox.vgrow="ALWAYS">
                 <!-- Lado izquierdo -->
                 <VBox spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                    <Label text="Aliados" styleClass="subtitulo"/>
+                    <Label text="%ui.aliados" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaAliados" spacing="5" styleClass="lista-scroll" fillWidth="true"/>
                     </ScrollPane>
 
-                    <Label text="Enemigos" styleClass="subtitulo"/>
+                    <Label text="%ui.enemigos" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaEnemigos" spacing="5" styleClass="lista-scroll" fillWidth="true"/>
                     </ScrollPane>
@@ -38,7 +38,7 @@
 
                 <!-- Lado derecho -->
                 <VBox spacing="10" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                    <Label text="Estado actual" styleClass="subtitulo"/>
+                    <Label text="%ui.estado.actual" styleClass="subtitulo"/>
                     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minWidth="0">
                         <VBox fx:id="listaEstado" spacing="5" styleClass="lista-scroll" fillWidth="true"/>
                     </ScrollPane>
@@ -46,7 +46,7 @@
             </HBox>
 
             <!-- Botón Atrás -->
-            <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            <Button fx:id="botonAtras" text="%common.back" styleClass="boton-atras"/>
         </VBox>
     </center>
 </BorderPane>

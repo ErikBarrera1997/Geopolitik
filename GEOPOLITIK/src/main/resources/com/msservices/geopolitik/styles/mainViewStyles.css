@@ -175,3 +175,41 @@
 .boton-ejecutar:pressed {
     -fx-background-color: linear-gradient(to bottom, #a8842a, #987420);
 }
+
+/* Barra de estado */
+.barra-estado {
+    -fx-background-color: linear-gradient(to bottom, #3e5e3e, #2e4e2e);
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 5 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, -1);
+}
+.barra-estado .label {
+    -fx-text-fill: #f0ead0;
+    -fx-font-size: 13px;
+    -fx-graphic-text-gap: 5;
+}
+.barra-estado .estado-pais {
+    -fx-text-fill: #fffde0;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+.estado-bandera {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 3, 0, 1, 1);
+}
+.estado-separador .line {
+    -fx-border-color: #5a7a4a;
+    -fx-border-width: 0 1 0 0;
+}
+.barra-estado .estabilidad-alta {
+    -fx-text-fill: #9fd88a;
+    -fx-font-weight: bold;
+}
+.barra-estado .estabilidad-media {
+    -fx-text-fill: #e8c84a;
+    -fx-font-weight: bold;
+}
+.barra-estado .estabilidad-baja {
+    -fx-text-fill: #e8735a;
+    -fx-font-weight: bold;
+}

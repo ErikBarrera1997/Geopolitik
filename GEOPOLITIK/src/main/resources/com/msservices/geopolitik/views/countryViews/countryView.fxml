@@ -21,46 +21,46 @@
             <VBox spacing="10" alignment="TOP_CENTER">
                 <!-- Bandera -->
                 <ImageView fx:id="bandera" fitWidth="120" fitHeight="60" preserveRatio="true" styleClass="bandera"/>
-                <Label fx:id="lblNombrePais" text="Nombre" styleClass="titulo"/>
+                <Label fx:id="lblNombrePais" text="%ui.nombre" styleClass="titulo"/>
 
                 <VBox spacing="8" alignment="CENTER_LEFT">
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <ImageView fx:id="icon1" fitWidth="24" fitHeight="24" preserveRatio="true"/>
-                        <Label text="Capital:"/>
+                        <Label text="%ui.capital"/>
                     </HBox>
-                    <Label fx:id="lblCapital" text="Valor" styleClass="valor"/>
+                    <Label fx:id="lblCapital" text="%ui.valor" styleClass="valor"/>
 
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <ImageView fx:id="icon2" fitWidth="24" fitHeight="24" preserveRatio="true"/>
-                        <Label text="Tipo de gobierno:"/>
+                        <Label text="%ui.tipo.de.gobierno"/>
                     </HBox>
-                    <Label fx:id="lblGobierno" text="Valor" styleClass="valor"/>
+                    <Label fx:id="lblGobierno" text="%ui.valor" styleClass="valor"/>
 
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <ImageView fx:id="icon3" fitWidth="24" fitHeight="24" preserveRatio="true"/>
-                        <Label text="Población:"/>
+                        <Label text="%ui.etiqueta.poblacion"/>
                     </HBox>
-                    <Label fx:id="lblPoblacion" text="Valor" styleClass="valor"/>
+                    <Label fx:id="lblPoblacion" text="%ui.valor" styleClass="valor"/>
 
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <ImageView fx:id="icon4" fitWidth="24" fitHeight="24" preserveRatio="true"/>
-                        <Label text="Ingresos:"/>
+                        <Label text="%ui.ingresos"/>
                     </HBox>
-                    <Label fx:id="lblIngresos" text="Valor" styleClass="valor"/>
+                    <Label fx:id="lblIngresos" text="%ui.valor" styleClass="valor"/>
                 </VBox>
 
                 <!-- Lista de provincias -->
-                <Label text="Provincias" styleClass="subtitulo"/>
+                <Label text="%ui.provincias" styleClass="subtitulo"/>
                 <ScrollPane prefHeight="150" prefWidth="220" fitToWidth="true">
                     <VBox fx:id="provincias" spacing="5" styleClass="lista-provincias"/>
                 </ScrollPane>
 
                 <!-- Diplomacia -->
                 <ImageView fx:id="icon5" fitWidth="24" fitHeight="24" preserveRatio="true" onMouseClicked="#openCountryDiplomacia"/>
-                <Label text="Diplomacia" onMouseClicked="#openCountryDiplomacia"/>
+                <Label text="%ui.diplomacia" onMouseClicked="#openCountryDiplomacia"/>
 
                 <!-- Botón atrás -->
-                <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+                <Button fx:id="botonAtras" text="%common.back" styleClass="boton-atras"/>
             </VBox>
         </HBox>
     </center>

@@ -1,5 +1,6 @@
 package com.msservices.geopolitik.controllers.diplomacy;
 
+import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.init.loadFlags;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
@@ -15,8 +16,8 @@ import javafx.stage.Stage;
 
 public class cancelTreatyController implements interaction {
 
-    private static final String COMMERCIAL_ACTION = "Romper alianza comercial";
-    private static final String MILITARY_ACTION = "Romper alianza militar";
+    private static final String COMMERCIAL_ACTION = "diplomacy.action.breakCommercial";
+    private static final String MILITARY_ACTION = "diplomacy.action.breakMilitary";
 
     @FXML
     private Label titleLabel;
@@ -51,13 +52,15 @@ public class cancelTreatyController implements interaction {
 
     public void setContext(int sourceCountryId, int targetCountryId, String countryName, String action) {
         boolean commercial = COMMERCIAL_ACTION.equals(action);
-        String type = commercial ? "comercial" : "militar";
-        String target = countryName == null || countryName.isBlank() ? "el país seleccionado" : countryName;
+        String type = I18n.text(commercial ? "diplomacy.commercial" : "diplomacy.military");
+        String target = countryName == null || countryName.isBlank()
+                ? I18n.text("diplomacy.selectedCountry")
+                : countryName;
 
-        titleLabel.setText("Romper alianza " + type);
-        infoLabel.setText(commercial
-                ? "Vas a romper la alianza comercial con " + target + ". Se perderá el intercambio de recursos entre ambos países."
-                : "Vas a romper la alianza militar con " + target + ". Se perderá el apoyo militar y la defensa mutua entre ambos países.");
+        titleLabel.setText(I18n.text(
+                commercial ? "diplomacy.breakCommercial.title" : "diplomacy.breakMilitary.title"));
+        infoLabel.setText(I18n.format(
+                commercial ? "diplomacy.breakCommercial.info" : "diplomacy.breakMilitary.info", target));
 
         applyFlag(flag1, sourceCountryId);
         applyFlag(flag2, targetCountryId);
@@ -72,7 +75,8 @@ public class cancelTreatyController implements interaction {
         }
 
         conflictList.getChildren().clear();
-        conflictList.getChildren().add(buildRow("Alianza " + type + " con " + target));
+        conflictList.getChildren().add(buildRow(
+                I18n.format("diplomacy.allianceWith", type, target)));
     }
 
     private HBox buildRow(String text) {
