@@ -13,24 +13,24 @@
         <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel-objetivo">
 
             <!-- Titulo -->
-            <Label text="%ui.seleccionar.objetivo" styleClass="titulo"/>
+            <Label text="Seleccionar objetivo" styleClass="titulo"/>
 
             <!-- Lista con scroll -->
             <ScrollPane prefHeight="200" prefWidth="300" fitToWidth="true">
                 <VBox fx:id="listaObjetivos" spacing="5" styleClass="lista-scroll">
                     <HBox spacing="10" alignment="CENTER_LEFT">
                         <ImageView fitWidth="30" fitHeight="30"/>
-                        <Label text="%ui.objetivo.1" styleClass="texto-dato"/>
+                        <Label text="Objetivo 1" styleClass="texto-dato"/>
                     </HBox>
                     <HBox spacing="10" alignment="CENTER_LEFT">
                         <ImageView fitWidth="30" fitHeight="30"/>
-                        <Label text="%ui.objetivo.2" styleClass="texto-dato"/>
+                        <Label text="Objetivo 2" styleClass="texto-dato"/>
                     </HBox>
                 </VBox>
             </ScrollPane>
 
             <!-- Boton inferior -->
-            <Button fx:id="botonCancelar" text="%ui.mejor.lo.pienso" styleClass="boton-cancelar"/>
+            <Button fx:id="botonCancelar" text="Mejor lo pienso" styleClass="boton-cancelar"/>
         </VBox>
     </center>
 </BorderPane>

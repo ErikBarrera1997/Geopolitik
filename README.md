@@ -39,11 +39,9 @@ El arranque pasa por `App`, que invoca `loadGlobalVariables.load()` para cargar 
 
 ## Idiomas
 
-La interfaz está disponible en español e inglés. Al iniciar, se respeta la selección guardada; en una instalación nueva se usa el idioma del sistema si es inglés y, en los demás casos, español. El menú **Idioma** permite cambiarlo durante la partida y la selección se guarda en las preferencias del usuario.
+La interfaz está únicamente en español. La localización a otros idiomas quedó aplazada: se retiraron los paquetes `i18n` y los textos se escriben directamente en las vistas FXML y en los controladores. Los formatos numéricos se mantienen en español mediante `functions/formatFunctions.java`.
 
-Los recursos son `GEOPOLITIK/src/main/resources/com/msservices/geopolitik/i18n/messages_es.properties` y `messages_en.properties`; `i18n/I18n.java` carga los recursos para FXML y Java, y aplica formatos numéricos de cada idioma. Los nombres del catálogo que aparecen en las pantallas (recursos, armas, mejoras, gobiernos e infraestructuras) tienen traducción. Los nombres propios de países y provincias conservan el valor de los datos. El contenido nuevo de SQLite/JSON que no figure en el catálogo se muestra sin traducir hasta añadir sus equivalencias.
-
-Para añadir textos de interfaz, agrega la misma clave a ambos archivos `.properties`, utiliza `%clave` en FXML y carga vistas mediante `I18n.loader(...)`; desde Java usa `I18n.text(...)`, `I18n.format(...)` o `I18n.catalog(...)`. Mantén las claves equivalentes en los dos idiomas.
+Cuando se retome la traducción habrá que volver a extraer esos textos a recursos por idioma.
 
 ## Documentación adicional
 

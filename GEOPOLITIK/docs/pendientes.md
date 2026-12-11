@@ -8,7 +8,7 @@ Este resumen refleja el código y los datos del repositorio; distingue las panta
 - **La nación del jugador está fijada por código como id `11` (Israel)** en varios controladores. No se resuelve desde `match.json`.
 - **El estado temporal no se guarda entre ejecuciones.** La investigación y parte de la lógica de juego viven en memoria.
 - **No hay pruebas automatizadas del proyecto.** `mvn verify` compila, pero no valida el comportamiento de las pantallas ni la lógica de juego.
-- **La interfaz ofrece español e inglés** con selector persistente y formatos numéricos localizados. Se traducen etiquetas y catálogos visibles conocidos; los nombres propios se conservan y el contenido nuevo de SQLite/JSON sin equivalencia aparece en el idioma de origen.
+- **La interfaz está únicamente en español.** La localización a otros idiomas quedó aplazada; los textos viven directamente en las vistas FXML y en los controladores, y los formatos numéricos se mantienen en español.
 
 ## Funciones visibles que todavía son parciales
 
@@ -22,7 +22,7 @@ Este resumen refleja el código y los datos del repositorio; distingue las panta
 
 ## Problemas técnicos conocidos
 
-- `transactionView.fxml` no forma parte de ningún flujo y su controlador está vacío; por tanto, traducir su texto no implementa la confirmación de transacciones.
+- `transactionView.fxml` no forma parte de ningún flujo y su controlador está vacío; sus textos no se muestran en ninguna pantalla.
 - Las rutas relativas de base de datos, imágenes y JSON hacen obligatorio iniciar desde `GEOPOLITIK/`.
 - El archivo de partida contiene campos que el modelo `Match` no representa; Gson los descarta silenciosamente.
 - El esquema contiene vistas y tablas sin consumidores y algunas inconsistencias históricas. Consultar el esquema real antes de modificar SQL.

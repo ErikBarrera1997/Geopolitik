@@ -1,6 +1,5 @@
 package com.msservices.geopolitik.controllers.diplomacy;
 
-import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.diplomacyQueries.CountryDiplomacyStatus;
 import com.msservices.geopolitik.connection.queries.diplomacyQueries;
@@ -59,19 +58,19 @@ public class RelacionesController implements interaction {
         }
 
         if (status.peaceName() != null) {
-            listaEstado.getChildren().add(buildStatusRow("diplomacy.status.peace", status.peaceId(), status.peaceName()));
+            listaEstado.getChildren().add(buildStatusRow("En paz con", status.peaceId(), status.peaceName()));
         }
         if (status.neutralName() != null) {
-            listaEstado.getChildren().add(buildStatusRow("diplomacy.status.neutral", status.neutralId(), status.neutralName()));
+            listaEstado.getChildren().add(buildStatusRow("Neutral", status.neutralId(), status.neutralName()));
         }
         if (status.vassalName() != null) {
-            listaEstado.getChildren().add(buildStatusRow("diplomacy.status.vassal", status.vassalId(), status.vassalName()));
+            listaEstado.getChildren().add(buildStatusRow("Vasallo", status.vassalId(), status.vassalName()));
         }
         if (status.tradeName() != null) {
-            listaEstado.getChildren().add(buildStatusRow("diplomacy.status.trade", status.tradeId(), status.tradeName()));
+            listaEstado.getChildren().add(buildStatusRow("Acuerdo comercial", status.tradeId(), status.tradeName()));
         }
         if (status.militaryName() != null) {
-            listaEstado.getChildren().add(buildStatusRow("diplomacy.status.military", status.militaryId(), status.militaryName()));
+            listaEstado.getChildren().add(buildStatusRow("Alianza militar", status.militaryId(), status.militaryName()));
         }
     }
 
@@ -94,7 +93,7 @@ public class RelacionesController implements interaction {
     }
 
     private HBox buildStatusRow(String relation, int countryId, String countryName) {
-        Label relationLabel = new Label(I18n.text(relation) + ":");
+        Label relationLabel = new Label(relation + ":");
         relationLabel.setStyle("-fx-text-fill: #1a3a1a; -fx-font-size: 12px; -fx-font-weight: bold;");
 
         ImageView flagView = new ImageView();

@@ -1,10 +1,10 @@
 package com.msservices.geopolitik.controllers.diplomacy;
 
-import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.connection.queries.countryResourceQueries.countryResource;
 import com.msservices.geopolitik.connection.queries.countryResourceQueries;
+import com.msservices.geopolitik.functions.formatFunctions;
 import com.msservices.geopolitik.init.loadFlags;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
@@ -50,13 +50,13 @@ public class treatyController implements interaction {
     @FXML private Button signTreatyButton;
     @FXML private Button backButton;
 
-    private static final String ACTION_COMMERCIAL = "diplomacy.action.trade";
-    private static final String ACTION_NON_AGGRESSION = "diplomacy.action.nonAggression";
-    private static final String ACTION_MILITARY_ALLIANCE = "diplomacy.action.militaryAlliance";
-    private static final String ACTION_AIRSPACE = "diplomacy.action.airspace";
-    private static final String ACTION_ECONOMIC_SUPPORT = "diplomacy.action.economicSupport";
-    private static final String ACTION_MILITARY_SUPPORT = "diplomacy.action.militarySupport";
-    private static final String ACTION_ULTIMATUM = "diplomacy.action.ultimatum";
+    private static final String ACTION_COMMERCIAL = "Acuerdo comercial";
+    private static final String ACTION_NON_AGGRESSION = "Firmar tratado de no agresión";
+    private static final String ACTION_MILITARY_ALLIANCE = "Crear alianza militar";
+    private static final String ACTION_AIRSPACE = "Solicitar acceso a espacio aéreo";
+    private static final String ACTION_ECONOMIC_SUPPORT = "Enviar apoyo económico";
+    private static final String ACTION_MILITARY_SUPPORT = "Enviar apoyo militar";
+    private static final String ACTION_ULTIMATUM = "Enviar ultimátum";
 
     private int sourceCountryId;
     private int targetCountryId;
@@ -65,7 +65,7 @@ public class treatyController implements interaction {
     private countryResource selectedResource;
 
     private boolean actionIs(String actionKey) {
-        return I18n.matches(actionKey, actionName);
+        return actionKey.equals(actionName);
     }
 
     public void setCountryData(int sourceCountryId, int targetCountryId, String actionName) {
@@ -116,7 +116,7 @@ public class treatyController implements interaction {
     private void loadMoney() {
         countryQueries queries = new countryQueries(DatabaseConnection.getInstance().getConnection());
         double money = queries.getCountryMoney(sourceCountryId);
-        moneyLabel.setText("$" + I18n.formatNumber(money, 0));
+        moneyLabel.setText("$" + formatFunctions.formatNumber(money, 0));
     }
 
     private void loadFlags() {
@@ -153,7 +153,7 @@ public class treatyController implements interaction {
                 row.getChildren().add(imageView);
             }
 
-            Label nameLabel = new Label(I18n.catalog(r.resourceName()));
+            Label nameLabel = new Label(r.resourceName());
             row.getChildren().add(nameLabel);
 
             row.setOnMouseClicked(e -> selectResource(row, r));
@@ -182,8 +182,8 @@ public class treatyController implements interaction {
         }
         String percent = percentField.getText();
         agreement.setText(percent.isEmpty()
-                ? I18n.catalog(selectedResource.resourceName())
-                : I18n.catalog(selectedResource.resourceName()) + ": " + percent + "%");
+                ? selectedResource.resourceName()
+                : selectedResource.resourceName() + ": " + percent + "%");
     }
 
     private String resourceIcon(String name) {
