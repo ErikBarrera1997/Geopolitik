@@ -53,7 +53,7 @@
 
             <!-- Casus belli -->
 
-            <Label text="%ui.casus.belli"
+            <Label text="Casus Belli"
                    styleClass="section-title"/>
 
             <ScrollPane fitToWidth="true"
@@ -68,11 +68,11 @@
                   alignment="CENTER">
 
                 <Button fx:id="declareWarButton"
-                        text="%ui.declarar.la.guerra"
+                        text="Declarar la guerra"
                         styleClass="primary-button"/>
 
                 <Button fx:id="rejectButton"
-                        text="%ui.cancelar"
+                        text="Cancelar"
                         styleClass="secondary-button"/>
 
             </HBox>

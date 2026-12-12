@@ -1,12 +1,12 @@
 package com.msservices.geopolitik.controllers.country;
 
-import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.controllers.combat.AttackController;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.provinceQueries.ProvinceData;
 import com.msservices.geopolitik.connection.queries.defenseQueries.ProvinceDefense;
 import com.msservices.geopolitik.connection.queries.defenseQueries;
 import com.msservices.geopolitik.interfaces.interaction;
+import com.msservices.geopolitik.functions.formatFunctions;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -61,9 +61,7 @@ public class ProvinceViewControllers implements interaction {
             HBox row = new HBox(5);
             row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
             row.getStyleClass().add("fila-dato");
-            Label nameLabel = new Label(I18n.format("menu.finance.line",
-                    I18n.catalog(entry.getKey()),
-                    I18n.formatNumber(entry.getValue(), 0)));
+            Label nameLabel = new Label(entry.getKey() + ": " + formatFunctions.formatNumber(entry.getValue(), 0));
             row.getChildren().add(nameLabel);
             listaRecursos.getChildren().add(row);
         }
@@ -91,23 +89,21 @@ public class ProvinceViewControllers implements interaction {
         HBox row = new HBox(5);
         row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         row.getStyleClass().add("fila-dato");
-        Label label = new Label(I18n.format("menu.finance.line",
-                I18n.catalog(defense.weaponName()),
-                I18n.formatNumber(defense.quantity(), 0)));
+        Label label = new Label(defense.weaponName() + ": " + formatFunctions.formatNumber(defense.quantity(), 0));
         row.getChildren().add(label);
         defenseList.getChildren().add(row);
     }
 
     private void openCombatView() {
         try {
-            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/combatViews/combatView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/combatViews/combatView.fxml"));
             Parent root = loader.load();
             AttackController controller = loader.getController();
             controller.setCountryData(currentCountryId, currentCountryName);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(botonAcciones.getScene().getWindow());
-            stage.setTitle(I18n.text("ui.acciones.militares"));
+            stage.setTitle("Acciones militares");
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {

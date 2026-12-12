@@ -22,6 +22,9 @@ target/
 Thumbs.db
 Desktop.ini
 
+# Features
+/features/
+
 # Logs
 *.log
 

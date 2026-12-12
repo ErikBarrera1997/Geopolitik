@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.warMinister.headquartersController"
+            minWidth="640" minHeight="520"
+            stylesheets="/com/msservices/geopolitik/styles/warMinisterStyles/headquartersStyles.css">
+
+    <center>
+        <VBox alignment="TOP_CENTER"
+              spacing="20"
+              styleClass="panel-cuartel">
+
+            <!-- Header -->
+
+            <Label fx:id="headquartersIcon"
+                   prefWidth="70"
+                   prefHeight="70"
+                   styleClass="headquarters-icon"/>
+
+            <Label text="Cuartel General"
+                   fx:id="titleLabel"
+                   styleClass="titulo"/>
+
+            <!-- ComboBoxes -->
+
+            <HBox spacing="50"
+                  alignment="CENTER">
+
+                <VBox spacing="5">
+
+                    <Label text="Frentes"
+                           styleClass="subtitulo"/>
+
+                    <ComboBox fx:id="frontsComboBox"
+                              prefWidth="180"/>
+                </VBox>
+
+                <VBox spacing="5">
+
+                    <Label text="Consejo de guerra"
+                           styleClass="subtitulo"/>
+
+                    <ComboBox fx:id="warCouncilComboBox"
+                              prefWidth="220"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- Content -->
+
+            <HBox spacing="40"
+                  alignment="TOP_CENTER">
+
+                <!-- Situation -->
+
+                <VBox spacing="5">
+
+                    <Label text="Situación"
+                           styleClass="subtitulo"/>
+
+                    <ScrollPane prefWidth="240"
+                                prefHeight="280"
+                                fitToWidth="true">
+
+                        <VBox fx:id="situationList"
+                              spacing="4"
+                              styleClass="situation-list">
+
+                            <!-- Sample row -->
+
+                            <HBox spacing="8"
+                                  alignment="CENTER_LEFT"
+                                  styleClass="fila-cuartel">
+
+                                <Label fx:id="eventIcon"
+                                       prefWidth="25"
+                                       prefHeight="25"
+                                       styleClass="event-icon"/>
+
+                                <Label text="Bombardeo ocurrido en el turno 12"
+                                       wrapText="true"/>
+
+                            </HBox>
+
+                        </VBox>
+
+                    </ScrollPane>
+
+                </VBox>
+
+                <!-- Right side -->
+
+                <VBox spacing="15">
+
+                    <Label text="Bajas"
+                           styleClass="subtitulo"/>
+
+                    <Label fx:id="casualtiesValueLabel"
+                           text="0000"
+                           styleClass="texto-dato"/>
+
+                    <Label text="Bajas enemigas"
+                           styleClass="subtitulo"/>
+
+                    <Label fx:id="enemyCasualtiesValueLabel"
+                           text="0000"
+                           styleClass="texto-dato"/>
+
+                    <Label fx:id="detailsLabel"
+                           prefWidth="230"
+                           prefHeight="90"
+                           wrapText="true"
+                           styleClass="details-label"/>
+
+                </VBox>
+
+            </HBox>
+
+            <!-- Bottom -->
+
+            <HBox alignment="CENTER_RIGHT"
+                  prefWidth="560">
+
+                <Button fx:id="backButton"
+                        text="Atrás"
+                        styleClass="boton-atras"/>
+
+            </HBox>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

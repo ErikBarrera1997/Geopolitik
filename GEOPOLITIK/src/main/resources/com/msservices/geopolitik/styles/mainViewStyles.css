@@ -187,6 +187,7 @@
 .barra-estado .label {
     -fx-text-fill: #f0ead0;
     -fx-font-size: 13px;
+    -fx-graphic-text-gap: 5;
 }
 .barra-estado .estado-pais {
     -fx-text-fill: #fffde0;

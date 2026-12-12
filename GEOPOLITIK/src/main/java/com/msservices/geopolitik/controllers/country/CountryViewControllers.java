@@ -1,6 +1,5 @@
 package com.msservices.geopolitik.controllers.country;
 
-import com.msservices.geopolitik.i18n.I18n;
 import com.msservices.geopolitik.controllers.diplomacy.RelacionesController;
 import com.msservices.geopolitik.functions.provinceMapFunctions.provinceMap;
 import com.msservices.geopolitik.functions.provinceMapFunctions.provinceMapFunctions;
@@ -122,7 +121,7 @@ public class CountryViewControllers implements interaction {
             return;
         }
         boolean conDatos = filasProvincia.containsKey(provincia);
-        lblProvinciaMapa.setText(conDatos ? provincia : I18n.format("province.noData", provincia));
+        lblProvinciaMapa.setText(conDatos ? provincia : provincia + " (sin datos)");
         lblProvinciaMapa.getStyleClass().remove("sin-datos");
         if (!conDatos) {
             lblProvinciaMapa.getStyleClass().add("sin-datos");
@@ -160,7 +159,7 @@ public class CountryViewControllers implements interaction {
 
         if (details != null) {
             lblCapital.setText(details.capitalName());
-            lblGobierno.setText(I18n.catalog(details.government()));
+            lblGobierno.setText(details.government());
             lblPoblacion.setText(String.valueOf(details.totalPopulation()));
             lblIngresos.setText(String.valueOf(details.totalIngresos()));
 
@@ -195,7 +194,7 @@ public class CountryViewControllers implements interaction {
             }
             Label nameLabel = new Label(p.name());
             if (p.isCapital()) {
-                nameLabel.setText(nameLabel.getText() + I18n.text("province.capital"));
+                nameLabel.setText(nameLabel.getText() + " (Capital)");
             }
             row.getChildren().addAll(icon, nameLabel);
             row.setOnMouseClicked(e -> {
@@ -223,7 +222,7 @@ public class CountryViewControllers implements interaction {
             ProvinceData data = pQueries.getProvinceData(provinceName, countryId);
             if (data == null) return;
 
-            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/countryViews/provinceView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/countryViews/provinceView.fxml"));
             Parent root = loader.load();
             ProvinceViewControllers controller = loader.getController();
             controller.setProvinceData(data, countryName);
@@ -241,14 +240,14 @@ public class CountryViewControllers implements interaction {
     @FXML
     private void openCountryDiplomacia() {
         try {
-            FXMLLoader loader = I18n.loader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/countryDiplomacyView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/diplomacyViews/countryDiplomacyView.fxml"));
             Parent root = loader.load();
             RelacionesController controller = loader.getController();
             controller.setCountryId(currentCountryId);
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(provincias.getScene().getWindow());
-            stage.setTitle(I18n.format("diplomacy.title", currentCountryName));
+            stage.setTitle("Diplomacia - " + currentCountryName);
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception e) {

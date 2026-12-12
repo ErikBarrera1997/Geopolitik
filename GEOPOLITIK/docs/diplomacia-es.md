@@ -46,7 +46,7 @@ La nación del jugador se mantiene fijada al id `11` (Israel). Varias acciones c
 - **Apoyo militar / ultimátum:** muestra contenedores que actualmente no reciben datos.
 - **Pacto de no agresión, alianza militar y acceso aéreo:** muestran la probabilidad, que todavía no se calcula.
 
-El nombre de la acción se presenta traducido; las decisiones internas se identifican con claves estables para que cambiar de idioma no altere el comportamiento de los botones.
+El nombre visible de la acción es también el valor que identifica el comportamiento del botón, así que al cambiar esos textos hay que mantener los mismos literales en `diplomacyView.fxml` y `treatyController`.
 
 ## Pendiente en diplomacia
 

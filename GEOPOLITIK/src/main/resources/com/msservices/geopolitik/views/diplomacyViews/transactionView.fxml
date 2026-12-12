@@ -45,7 +45,7 @@
 
             <!-- Transaction amount -->
             <Label fx:id="transaction"
-                   text="$000000000"
+                   text="\$000000000"
                    alignment="CENTER"
                    prefWidth="180"
                    prefHeight="40"
@@ -64,10 +64,10 @@
                   spacing="30">
 
                 <Button fx:id="signTreatyButton"
-                        text="%transaction.signTreaty"/>
+                        text="Firmar tratado"/>
 
                 <Button fx:id="backButton"
-                        text="%common.back"/>
+                        text="Atrás"/>
             </HBox>
 
         </VBox>
