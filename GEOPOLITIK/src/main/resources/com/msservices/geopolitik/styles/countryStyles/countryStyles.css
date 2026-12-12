@@ -5,9 +5,11 @@
 
 /* Panel del mapa */
 .panel-mapa {
-    -fx-background-color: #3a5a3a;
+    -fx-background-color: #d9c97a;
     -fx-border-color: #1a3a1a;
     -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 1, 1);
 }
 
@@ -113,4 +115,30 @@
 }
 .fila-accion:pressed {
     -fx-background-color: #a8944e;
+}
+
+/* Mapa de provincias: nombre al pasar el mouse y fila seleccionada */
+.etiqueta-mapa {
+    -fx-background-color: #d9c97a;
+    -fx-text-fill: #1a3a1a;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 4, 0, 1, 1);
+}
+.etiqueta-mapa.sin-datos {
+    -fx-text-fill: #6a4a2a;
+    -fx-font-style: italic;
+}
+.fila-accion.fila-seleccionada {
+    -fx-background-color: #a8944e;
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 2;
+}
+.fila-accion.fila-seleccionada .label {
+    -fx-font-weight: bold;
 }

@@ -1,0 +1,27 @@
+{
+  "turkey": { "id_country": 1, "iso3": "TUR" },
+  "georgia": { "id_country": 2, "iso3": "GEO" },
+  "azerbaijan": { "id_country": 3, "iso3": "AZE" },
+  "armenia": { "id_country": 4, "iso3": "ARM" },
+  "iraq": { "id_country": 5, "iso3": "IRQ" },
+  "iran": { "id_country": 6, "iso3": "IRN", "names": {
+    "East Azerbaijan": "Azerbaiyán Oriental",
+    "West Azerbaijan": "Azerbaiyán Occidental"
+  } },
+  "turkmenistan": { "id_country": 7, "iso3": "TKM" },
+  "uzbekistan": { "id_country": 8, "iso3": "UZB" },
+  "afghanistan": { "id_country": 9, "iso3": "AFG" },
+  "lebanon": { "id_country": 10, "iso3": "LBN" },
+  "israel": { "id_country": 11, "iso3": "ISR" },
+  "jordan": { "id_country": 12, "iso3": "JOR" },
+  "kuwait": { "id_country": 13, "iso3": "KWT" },
+  "egypt": { "id_country": 14, "iso3": "EGY" },
+  "saudi_arabia": { "id_country": 15, "iso3": "SAU" },
+  "bahrain": { "id_country": 16, "iso3": "BHR" },
+  "qatar": { "id_country": 17, "iso3": "QAT" },
+  "united_arab_emirates": { "id_country": 18, "iso3": "ARE" },
+  "oman": { "id_country": 19, "iso3": "OMN" },
+  "yemen": { "id_country": 20, "iso3": "YEM" },
+  "cyprus": { "id_country": 21, "iso3": "CYP" },
+  "syria": { "id_country": 22, "iso3": "SYR" }
+}

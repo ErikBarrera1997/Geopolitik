@@ -1,0 +1,46 @@
+# Mapas de provincias
+
+Un solo script genera el mapa de provincias de cualquier país para la ventana del país. No hay que crear archivos ni tocar código Java por país.
+
+Por cada país, el script:
+
+1. Descarga los límites de sus provincias de [geoBoundaries](https://www.geoboundaries.org).
+2. Empareja cada provincia con la tabla `Provinces` de `db/middleeastdb.db`. Ignora acentos, el orden de las palabras y las diferencias entre inglés y español (North Khorasan → Jorasán del Norte).
+3. Escribe `img/maps/provinces/<pais>.png`, con un color por provincia, y `data/<pais>_provinces_list.json`, con el número de cada color calculado igual que `provinceMap.java`.
+4. Registra el mapa en `data/province_maps.json`, que es lo que lee el juego.
+
+## Uso
+
+Desde `GEOPOLITIK/` (requiere Pillow: `pip install pillow`):
+
+```bash
+python tools/province-maps/gen_province_map.py lebanon --check   # solo revisa los nombres
+python tools/province-maps/gen_province_map.py lebanon           # genera y registra el mapa
+python tools/province-maps/gen_province_map.py iran lebanon      # varios países
+python tools/province-maps/gen_province_map.py --all             # todos los de countries.json
+```
+
+Los países y su `id_country` están en `countries.json`.
+
+## Si un nombre no coincide
+
+`--check` muestra cada provincia del mapa y con cuál de la base se emparejó:
+
+- `NOT IN DATABASE`: no se encontró en la base.
+- "In the database but not matched": provincias de la base que no se emparejaron con el mapa.
+
+Para corregirlo, agrega el nombre en `names` del país en `countries.json`, con el nombre del mapa a la izquierda y el exacto de `Provinces` a la derecha:
+
+```json
+"kuwait": { "id_country": 13, "iso3": "KWT", "names": {
+  "Al Asimah": "Kuwait City"
+} }
+```
+
+`names` también sirve para dar nombre en español a provincias que no existen en la base. Esas provincias salen en el mapa con "(sin datos)" y no abren ventana, como las dos Azerbaiyán en Irán.
+
+Si la base usa otra división que la del mapa, cambia el nivel con `"adm": "ADM2"`.
+
+## Licencia
+
+Los límites de geoBoundaries salen de OpenStreetMap (ODbL 1.0). Cada JSON generado incluye el crédito "© OpenStreetMap contributors" en su campo `source`. Hay que mantenerlo.
