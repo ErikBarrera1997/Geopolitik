@@ -1,22 +1,45 @@
 # Mapas de provincias
 
-Genera el mapa de provincias de un país (`img/maps/provinces/<pais>.png`) y su lista de colores (`data/<pais>_provinces_list.json`), que usa `functions/provinceMapFunctions` en la ventana del país.
+Un solo script genera el mapa de provincias de cualquier país para la ventana del país. No hay que crear archivos ni tocar código Java por país.
 
-El script pinta cada provincia de un color plano, con bordes blancos y sin suavizado, y calcula el número de cada provincia igual que `provinceMap.java`. No hace falta sacar los números con `print`, y si se cambia algo, basta con volver a correrlo.
+Por cada país, el script:
 
-## Agregar un país
+1. Descarga los límites de sus provincias de [geoBoundaries](https://www.geoboundaries.org).
+2. Empareja cada provincia con la tabla `Provinces` de `db/middleeastdb.db`. Ignora acentos, el orden de las palabras y las diferencias entre inglés y español (North Khorasan → Jorasán del Norte).
+3. Escribe `img/maps/provinces/<pais>.png`, con un color por provincia, y `data/<pais>_provinces_list.json`, con el número de cada color calculado igual que `provinceMap.java`.
+4. Registra el mapa en `data/province_maps.json`, que es lo que lee el juego.
 
-1. Descarga los límites de sus provincias (ADM1) de [geoBoundaries](https://www.geoboundaries.org): `https://www.geoboundaries.org/api/current/gbOpen/<ISO3>/ADM1/` devuelve el enlace `simplifiedGeometryGeoJSON`. No se sube al repo.
-2. Crea `tools/province-maps/<pais>_names.json`, que relaciona cada `shapeName` del GeoJSON con el nombre exacto de la tabla `Provinces`. Mira `iran_names.json`. Si falta algún `shapeName`, el script dice cuál.
-3. Desde `GEOPOLITIK/` (requiere Pillow: `pip install pillow`):
+## Uso
 
-   ```bash
-   python tools/province-maps/gen_province_map.py <limites.geojson> tools/province-maps/<pais>_names.json img/maps/provinces/<pais>.png data/<pais>_provinces_list.json
-   ```
+Desde `GEOPOLITIK/` (requiere Pillow: `pip install pillow`):
 
-4. Registra el país en `MAP_FILES` de `provinceMapFunctions.java` con su `id_country`.
+```bash
+python tools/province-maps/gen_province_map.py lebanon --check   # solo revisa los nombres
+python tools/province-maps/gen_province_map.py lebanon           # genera y registra el mapa
+python tools/province-maps/gen_province_map.py iran lebanon      # varios países
+python tools/province-maps/gen_province_map.py --all             # todos los de countries.json
+```
 
-Las provincias del mapa que no existen en la tabla `Provinces` muestran su nombre con "(sin datos)" y no abren ventana.
+Los países y su `id_country` están en `countries.json`.
+
+## Si un nombre no coincide
+
+`--check` muestra cada provincia del mapa y con cuál de la base se emparejó:
+
+- `NOT IN DATABASE`: no se encontró en la base.
+- "In the database but not matched": provincias de la base que no se emparejaron con el mapa.
+
+Para corregirlo, agrega el nombre en `names` del país en `countries.json`, con el nombre del mapa a la izquierda y el exacto de `Provinces` a la derecha:
+
+```json
+"kuwait": { "id_country": 13, "iso3": "KWT", "names": {
+  "Al Asimah": "Kuwait City"
+} }
+```
+
+`names` también sirve para dar nombre en español a provincias que no existen en la base. Esas provincias salen en el mapa con "(sin datos)" y no abren ventana, como las dos Azerbaiyán en Irán.
+
+Si la base usa otra división que la del mapa, cambia el nivel con `"adm": "ADM2"`.
 
 ## Licencia
 

@@ -1,32 +1,60 @@
-"""Generate a country's province map (PNG) and its colour list (JSON) for the game.
+"""Generate the province maps shown in the country window.
 
-Each province gets a flat colour that stays unique after the game's 32-step
-quantisation, with white borders, a transparent background and no anti-aliasing.
+For each country listed in countries.json it downloads the province borders
+from geoBoundaries, matches every province with the Provinces table of the
+game database, and writes:
+  img/maps/provinces/<country>.png        one flat colour per province
+  data/<country>_provinces_list.json      colour number -> province name
+  data/province_maps.json                 registers the map so the game loads it
+
 Province numbers are computed exactly like provinceMap.java / loadMap.java: rows
 are scanned from the top-left corner, each channel is rounded down to a step of
 32, and colours are numbered in order of first appearance.
 
-Usage (from GEOPOLITIK/):
-    python tools/province-maps/gen_province_map.py <boundaries.geojson> <names.json> \
-        img/maps/provinces/<country>.png data/<country>_provinces_list.json
+Usage (from GEOPOLITIK/, requires Pillow: pip install pillow):
+    python tools/province-maps/gen_province_map.py <country> [<country> ...]
+    python tools/province-maps/gen_province_map.py --all
+    python tools/province-maps/gen_province_map.py <country> --check
+    python tools/province-maps/gen_province_map.py <country> --geojson <file>
 
-<names.json> maps each GeoJSON "shapeName" to the province name stored in the
-Provinces table, so a click on the map can open that province's window.
-Requires Pillow (pip install pillow).
+--check only prints how the provinces were matched with the database.
+--geojson uses a local boundaries file instead of downloading it.
 """
+import argparse
 import colorsys
+import difflib
 import json
 import math
+import os
+import re
+import sqlite3
 import sys
+import tempfile
+import unicodedata
+import urllib.request
 
 from PIL import Image, ImageDraw
+
+TOOL_DIR = os.path.dirname(os.path.abspath(__file__))
+COUNTRIES_FILE = os.path.join(TOOL_DIR, "countries.json")
+DATABASE = "db/middleeastdb.db"
+REGISTRY = "data/province_maps.json"
+API_URL = "https://www.geoboundaries.org/api/current/gbOpen/{iso3}/{adm}/"
+CACHE_DIR = os.path.join(tempfile.gettempdir(), "geopolitik-boundaries")
+SOURCE = "Province borders: geoBoundaries ({adm}), © OpenStreetMap contributors, ODbL 1.0"
 
 COLOR_PRECISION = 32
 WIDTH = 1000
 MARGIN = 12
 NEIGHBOUR_DISTANCE = 260
+MATCH_THRESHOLD = 0.8
 BORDER = (255, 255, 255, 255)
-SOURCE = "Province borders: geoBoundaries (ADM1), © OpenStreetMap contributors, ODbL 1.0"
+GENERIC_WORDS = {"province", "provincia", "governorate", "gobernacion", "region", "district", "distrito",
+                 "state", "estado", "of", "de", "del", "la", "el", "al", "and", "y"}
+DIRECTIONS = {"north": "norte", "northern": "norte", "south": "sur", "southern": "sur",
+              "east": "oriental", "eastern": "oriental", "west": "occidental", "western": "occidental"}
+TRANSLITERATIONS = [("kh", "j"), ("dj", "y"), ("j", "y"), ("sh", "s"), ("ou", "u"), ("w", "u"),
+                    ("q", "k"), ("c", "k"), ("z", "s"), ("ee", "i"), ("ie", "i")]
 
 
 def quantize(rgb):
@@ -56,28 +84,76 @@ def colour_distance(a, b):
     return dh * 3 + abs(ha[1] - hb[1]) + abs(ha[2] - hb[2])
 
 
-def load_provinces(geojson_path, names):
-    data = json.load(open(geojson_path, encoding="utf-8"))
-    provinces = {}
-    missing = set()
-    for feature in data["features"]:
-        shape_name = feature["properties"]["shapeName"]
-        if shape_name not in names:
-            missing.add(shape_name)
+def simplify(name):
+    """Comparable form of a name: no accents or generic words, English and Spanish
+    spellings folded together (North Khorasan / Jorasán del Norte), word order ignored."""
+    text = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    words = []
+    for word in re.findall(r"[a-z]+", text):
+        if word in GENERIC_WORDS:
             continue
-        geom = feature["geometry"]
-        polygons = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
-        # Outer rings only: ADM1 provinces tile the country, so holes are filled by neighbours.
-        provinces.setdefault(names[shape_name], []).extend(p[0] for p in polygons)
+        word = DIRECTIONS.get(word, word)
+        for old, new in TRANSLITERATIONS:
+            word = word.replace(old, new)
+        words.append(word)
+    return "".join(sorted(words))
+
+
+def load_boundaries(country, adm, geojson_path):
+    if geojson_path:
+        return json.load(open(geojson_path, encoding="utf-8"))
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    cached = os.path.join(CACHE_DIR, f"{country['iso3']}_{adm}.geojson")
+    if not os.path.exists(cached):
+        headers = {"User-Agent": "geopolitik-province-maps"}
+        api = urllib.request.Request(API_URL.format(iso3=country["iso3"], adm=adm), headers=headers)
+        with urllib.request.urlopen(api, timeout=60) as response:
+            url = json.load(response)["simplifiedGeometryGeoJSON"]
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as response:
+            data = response.read()
+        with open(cached, "wb") as out:
+            out.write(data)
+    return json.load(open(cached, encoding="utf-8"))
+
+
+def database_provinces(country_id):
+    if not os.path.exists(DATABASE):
+        sys.exit(f"{DATABASE} not found: run the script from GEOPOLITIK/")
+    with sqlite3.connect(f"file:{DATABASE}?mode=ro", uri=True) as db:
+        return [row[0] for row in db.execute("SELECT name FROM Provinces WHERE id_country = ?", (country_id,))]
+
+
+def match_names(shape_names, db_names, overrides):
+    """Returns shapeName -> name shown in the game. Names fixed in countries.json
+    win; the rest are matched with the database by similarity, one to one."""
+    matched = {s: overrides[s] for s in shape_names if s in overrides}
+    free_shapes = [s for s in shape_names if s not in matched]
+    free_db = [d for d in db_names if d not in matched.values()]
+    pairs = sorted(((difflib.SequenceMatcher(None, simplify(s), simplify(d)).ratio(), s, d)
+                    for s in free_shapes for d in free_db), reverse=True)
+    for score, shape, name in pairs:
+        if score >= MATCH_THRESHOLD and shape not in matched and name not in matched.values():
+            matched[shape] = name
+    return matched
+
+
+def report(country_name, shape_names, names, db_names, overrides):
+    print(f"\n{country_name}: {len(shape_names)} provinces on the map, {len(db_names)} in the database")
+    for shape in sorted(shape_names):
+        if shape in overrides:
+            how = "fixed in countries.json"
+        elif shape in names:
+            how = "matched"
+        else:
+            how = "NOT IN DATABASE"
+        print(f"  {shape:35} -> {names.get(shape, shape):35} {how}")
+    missing = sorted(set(db_names) - set(names.values()))
     if missing:
-        sys.exit("Add these shapeName values to the names file: " + ", ".join(sorted(missing)))
-    return provinces
+        print("  In the database but not matched with the map: " + ", ".join(missing))
+        print("  Add them to \"names\" in countries.json (\"<shapeName>\": \"<name in Provinces>\").")
 
 
-def main(geojson_path, names_path, png_path, json_path):
-    names = json.load(open(names_path, encoding="utf-8"))
-    provinces = load_provinces(geojson_path, names)
-
+def draw_map(provinces):
     lons = [lon for rings in provinces.values() for ring in rings for lon, _ in ring]
     lats = [lat for rings in provinces.values() for ring in rings for _, lat in ring]
     lon0, lat_max = min(lons), max(lats)
@@ -112,33 +188,98 @@ def main(geojson_path, names_path, png_path, json_path):
         for ring in rings:
             if len(ring) >= 2:
                 draw.line(ring + [ring[0]], fill=BORDER, width=2)
-    img.save(png_path)
+    return img, assigned
 
+
+def colour_numbers(img):
+    """Same numbering as provinceMap.java."""
     pixels = img.load()
     ids = {}
     for y in range(img.height):
         for x in range(img.width):
             r, g, b, a = pixels[x, y]
             ids.setdefault(quantize((r, g, b)) if a else (0, 0, 0), len(ids) + 1)
+    return ids
 
-    entries = []
-    for name in sorted(assigned, key=str.lower):
-        key = quantize(assigned[name])
-        if key not in ids:
-            sys.exit(f"{name} is too small to appear on the map")
-        entries.append({"name": name, "value": ids[key]})
 
-    with open(json_path, "w", encoding="utf-8", newline="\n") as out:
+def write_list(path, adm, entries):
+    with open(path, "w", encoding="utf-8", newline="\n") as out:
         out.write("{\n")
-        out.write(f'  "source": "{SOURCE}",\n')
+        out.write(f'  "source": "{SOURCE.format(adm=adm)}",\n')
         out.write('  "list": [\n')
         out.write(",\n".join(f'    {{ "name": "{e["name"]}", "value": {e["value"]} }}' for e in entries))
         out.write("\n  ]\n}\n")
-    print(f"{png_path}: {img.width}x{img.height}, {len(entries)} provinces")
-    print(f"{json_path}: written")
+
+
+def register(country_id, image_path, list_path):
+    maps = []
+    if os.path.exists(REGISTRY):
+        maps = [m for m in json.load(open(REGISTRY, encoding="utf-8"))["maps"] if m["country"] != country_id]
+    maps.append({"country": country_id, "image": image_path, "list": list_path})
+    with open(REGISTRY, "w", encoding="utf-8", newline="\n") as out:
+        out.write('{\n  "maps": [\n')
+        out.write(",\n".join(f'    {{ "country": {m["country"]}, "image": "{m["image"]}", "list": "{m["list"]}" }}'
+                             for m in sorted(maps, key=lambda m: m["country"])))
+        out.write("\n  ]\n}\n")
+
+
+def generate(key, country, check_only, geojson_path):
+    adm = country.get("adm", "ADM1")
+    overrides = country.get("names", {})
+    features = load_boundaries(country, adm, geojson_path)["features"]
+    shape_names = sorted({f["properties"]["shapeName"] for f in features})
+    db_names = database_provinces(country["id_country"])
+    names = match_names(shape_names, db_names, overrides)
+    report(key, shape_names, names, db_names, overrides)
+    if check_only:
+        return
+
+    provinces = {}
+    for feature in features:
+        shape = feature["properties"]["shapeName"]
+        geom = feature["geometry"]
+        polygons = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+        # Outer rings only: ADM1 provinces tile the country, so holes are filled by neighbours.
+        provinces.setdefault(names.get(shape, shape), []).extend(p[0] for p in polygons)
+
+    img, assigned = draw_map(provinces)
+    ids = colour_numbers(img)
+    entries = []
+    for name in sorted(assigned, key=str.lower):
+        colour = quantize(assigned[name])
+        if colour not in ids:
+            sys.exit(f"{name} is too small to appear on the map")
+        entries.append({"name": name, "value": ids[colour]})
+
+    image_path = f"img/maps/provinces/{key}.png"
+    list_path = f"data/{key}_provinces_list.json"
+    os.makedirs(os.path.dirname(image_path), exist_ok=True)
+    img.save(image_path)
+    write_list(list_path, adm, entries)
+    register(country["id_country"], image_path, list_path)
+    print(f"  -> {image_path} ({img.width}x{img.height}), {list_path}, registered in {REGISTRY}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate the province maps of the country window.")
+    parser.add_argument("countries", nargs="*", help="keys from countries.json, e.g. iran")
+    parser.add_argument("--all", action="store_true", help="every country in countries.json")
+    parser.add_argument("--check", action="store_true", help="only show how provinces are matched")
+    parser.add_argument("--geojson", help="local boundaries file (one country only)")
+    args = parser.parse_args()
+
+    countries = json.load(open(COUNTRIES_FILE, encoding="utf-8"))
+    keys = list(countries) if args.all else args.countries
+    if not keys:
+        parser.error("name a country from countries.json or use --all")
+    if args.geojson and len(keys) != 1:
+        parser.error("--geojson works with a single country")
+    unknown = [k for k in keys if k not in countries]
+    if unknown:
+        parser.error("not in countries.json: " + ", ".join(unknown))
+    for key in keys:
+        generate(key, countries[key], args.check, args.geojson)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 5:
-        sys.exit(__doc__)
-    main(*sys.argv[1:5])
+    main()
