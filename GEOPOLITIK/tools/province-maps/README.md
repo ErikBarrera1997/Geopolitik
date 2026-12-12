@@ -39,6 +39,8 @@ Para corregirlo, agrega el nombre en `names` del país en `countries.json`, con 
 
 `names` también sirve para dar nombre en español a provincias que no existen en la base. Esas provincias salen en el mapa con "(sin datos)" y no abren ventana, como las dos Azerbaiyán en Irán.
 
+Si el mapa tiene provincias nuevas que en la base siguen siendo parte de otra, ponles a todas las partes el mismo nombre de la base. El script las pinta como una sola provincia, sin borde interior. Por ejemplo, en Líbano Aakkâr y Liban-Nord forman "Norte". Como en `names` cada nombre de la base solo se empareja una vez, hay que escribir todas las partes, incluida la original.
+
 Si la base usa otra división que la del mapa, cambia el nivel con `"adm": "ADM2"`.
 
 ## Licencia
