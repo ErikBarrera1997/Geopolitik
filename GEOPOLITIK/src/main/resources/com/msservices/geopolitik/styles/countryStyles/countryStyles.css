@@ -5,9 +5,11 @@
 
 /* Panel del mapa */
 .panel-mapa {
-    -fx-background-color: #3a5a3a;
+    -fx-background-color: #d9c97a;
     -fx-border-color: #1a3a1a;
     -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 1, 1);
 }
 
