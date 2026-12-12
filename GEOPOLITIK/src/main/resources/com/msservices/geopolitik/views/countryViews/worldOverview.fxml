@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.country.WorldOverviewController"
+            minWidth="620" minHeight="500">
+    <stylesheets>
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/countryStyles/countryStyles.css"/>
+    </stylesheets>
+
+    <center>
+        <VBox spacing="12" alignment="TOP_CENTER" styleClass="panel-ventana">
+            <HBox spacing="12" alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="tarjeta-encabezado">
+                <StackPane styleClass="icono-marco">
+                    <ImageView fx:id="iconSuperior" fitWidth="30" fitHeight="30" preserveRatio="true"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Mundo" styleClass="titulo"/>
+                    <Label fx:id="lblResumen" text="Países y gobiernos" styleClass="texto-dato-claro"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Oriente Medio" styleClass="valor"/>
+            </HBox>
+
+            <TextField fx:id="campoBusqueda" promptText="Buscar país..." maxWidth="Infinity"/>
+
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="panel-scroll">
+                <VBox fx:id="listaPaises" spacing="5" styleClass="lista-provincias" fillWidth="true"/>
+            </ScrollPane>
+
+            <HBox alignment="CENTER_RIGHT" maxWidth="Infinity">
+                <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

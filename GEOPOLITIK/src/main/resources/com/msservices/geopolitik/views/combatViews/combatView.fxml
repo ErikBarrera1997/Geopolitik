@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 <?import javafx.geometry.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.msservices.geopolitik.controllers.combat.AttackController"
-            stylesheets="/com/msservices/geopolitik/styles/combatStyles/combatStyles.css">
+            fx:controller="com.msservices.geopolitik.controllers.combat.AttackController">
+    <stylesheets>
+        <String fx:value="/com/msservices/geopolitik/styles/theme.css"/>
+        <String fx:value="/com/msservices/geopolitik/styles/combatStyles/combatStyles.css"/>
+    </stylesheets>
 
     <center>
         <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel-accion">

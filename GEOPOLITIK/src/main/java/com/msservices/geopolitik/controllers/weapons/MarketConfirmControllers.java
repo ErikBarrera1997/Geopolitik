@@ -4,6 +4,7 @@ import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.countryQueries;
 import com.msservices.geopolitik.functions.formatFunctions;
 import com.msservices.geopolitik.functions.iconHelper;
+import com.msservices.geopolitik.functions.infoDialog;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.init.loadWeapons;
 import com.msservices.geopolitik.interfaces.interaction;
@@ -133,6 +134,9 @@ public class MarketConfirmControllers implements interaction {
 
     @FXML
     private void onComprarClick() {
+        infoDialog.show(botonComprar, "Confirmar la compra", "Compra no disponible",
+                "El pedido se ha preparado correctamente, pero la compra todavía no se aplica a la base de datos "
+                        + "ni descuenta dinero. Consulta docs/pendientes.md para ver el estado de esta función.");
         if (stage != null) {
             stage.close();
         }

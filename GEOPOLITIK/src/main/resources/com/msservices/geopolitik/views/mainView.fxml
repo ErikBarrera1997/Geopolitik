@@ -17,18 +17,29 @@
 
     <top>
         <MenuBar styleClass="menu-bar">
-            <Menu text="Partida"/>
+            <Menu text="Partida">
+                <MenuItem fx:id="miSalir" text="Salir" onAction="#onSalirClick"/>
+            </Menu>
             <Menu fx:id="menuMinistroGuerra" text="Ministro de guerra">
                 <MenuItem fx:id="miFuerzasArmadas" text="Fuerzas armadas" onAction="#openWarMinister"/>
                 <MenuItem fx:id="miCuartelGeneral" text="Cuartel General" onAction="#openHeadquarters"/>
                 <MenuItem fx:id="miReportes" text="Reportes" onAction="#openMilitaryReports"/>
             </Menu>
-            <Menu text="Ministro de economía"/>
+            <Menu text="Ministro de economía">
+                <MenuItem fx:id="miProduccionEconomia" text="Producción" onAction="#openProductionView"/>
+                <MenuItem fx:id="miMercadoEconomia" text="Mercado de armas" onAction="#openWeaponsMarket"/>
+            </Menu>
             <Menu text="Mundo">
                 <MenuItem fx:id="miNacionesUnidas" text="Naciones Unidas" onAction="#openUnitedNations"/>
+                <MenuItem fx:id="miPaisesMundo" text="Países" onAction="#openWorldOverview"/>
             </Menu>
-            <Menu text="Trucos"/>
-            <Menu text="Ayuda"/>
+            <Menu text="Trucos">
+                <MenuItem fx:id="miTrucosNoDisponibles" text="Trucos no disponibles en esta versión" disable="true"/>
+            </Menu>
+            <Menu text="Ayuda">
+                <MenuItem fx:id="miGuiaRapida" text="Guía rápida" onAction="#onGuiaRapidaClick"/>
+                <MenuItem fx:id="miAcercaDe" text="Acerca de Geopolitik" onAction="#onAcercaDeClick"/>
+            </Menu>
         </MenuBar>
     </top>
 

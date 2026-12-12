@@ -39,11 +39,7 @@
 
             <!-- Lista con scroll -->
             <ScrollPane prefHeight="240" prefWidth="440" fitToWidth="true">
-                <VBox fx:id="listaRegistros" spacing="6" styleClass="lista-scroll">
-                    <Label text="Registro 1" styleClass="fila-dato" maxWidth="Infinity"/>
-                    <Label text="Registro 2" styleClass="fila-dato" maxWidth="Infinity"/>
-                    <Label text="Registro 3" styleClass="fila-dato" maxWidth="Infinity"/>
-                </VBox>
+                <VBox fx:id="listaRegistros" spacing="6" styleClass="lista-scroll"/>
             </ScrollPane>
 
             <!-- Botón inferior -->

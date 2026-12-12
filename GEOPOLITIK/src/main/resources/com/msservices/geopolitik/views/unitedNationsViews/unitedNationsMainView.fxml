@@ -23,7 +23,9 @@
             <Menu text="Sanciones">
                 <MenuItem fx:id="miSanciones" text="Sanciones actuales" onAction="#openSanctions"/>
             </Menu>
-            <Menu text="Asamblea"/>
+            <Menu text="Asamblea">
+                <MenuItem fx:id="miAsamblea" text="Asamblea General" onAction="#openAssembly"/>
+            </Menu>
             <Menu text="Conflictos">
                 <MenuItem fx:id="miConflictos" text="Conflictos actuales" onAction="#openConflicts"/>
             </Menu>

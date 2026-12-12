@@ -267,6 +267,64 @@
     -fx-border-width: 1.5;
 }
 
+/* Reusable row typography */
+.fila-titulo {
+    -fx-text-fill: #162e16;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.fila-detalle {
+    -fx-text-fill: #3a3a1a;
+    -fx-font-size: 12.5px;
+}
+
+.etiqueta-tipo {
+    -fx-text-fill: #162e16;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(22, 46, 22, 0.14);
+    -fx-background-radius: 3;
+    -fx-border-color: rgba(22, 46, 22, 0.35);
+    -fx-border-radius: 3;
+    -fx-padding: 1 6;
+}
+
+.lista-vacia {
+    -fx-text-fill: #4a4a2a;
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+    -fx-padding: 12;
+}
+
+.tarjeta-reporte {
+    -fx-background-color: linear-gradient(to bottom, #d8c878, #c9b768);
+    -fx-border-color: #294524;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 8 10;
+}
+
+/* Morale badges */
+.moral-alta {
+    -fx-text-fill: #1d5c24;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+.moral-media {
+    -fx-text-fill: #8a5a10;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+.moral-baja {
+    -fx-text-fill: #8c2a1a;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
 /* Buttons */
 .boton-atras,
 .boton-primario {

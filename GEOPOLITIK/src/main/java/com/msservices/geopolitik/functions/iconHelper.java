@@ -19,6 +19,9 @@ public final class iconHelper {
     public static final String SVG_RESET = "M12 5V2L7 6.5 12 11V8a4 4 0 1 1-4 4H6a6 6 0 1 0 6-7z";
     public static final String SVG_CHEVRON_LEFT = "M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z";
     public static final String SVG_CHEVRON_RIGHT = "M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z";
+    public static final String SVG_CHEVRON_DOWN = "M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z";
+    public static final String SVG_CHEVRON_UP = "M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z";
+    public static final String SVG_ARROW_RIGHT = "M4 11h12.17l-5.58-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z";
 
     private iconHelper() {
     }

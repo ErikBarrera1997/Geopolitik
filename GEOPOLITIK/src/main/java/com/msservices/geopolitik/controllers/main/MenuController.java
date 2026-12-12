@@ -6,9 +6,12 @@ import com.msservices.geopolitik.connection.queries.countryQueries.Country;
 import com.msservices.geopolitik.connection.queries.countryQueries.CountryResources;
 import com.msservices.geopolitik.connection.queries.provinceQueries.Province;
 import com.msservices.geopolitik.controllers.country.CountryViewControllers;
+import com.msservices.geopolitik.controllers.country.ProvincesOverviewController;
+import com.msservices.geopolitik.controllers.country.WorldOverviewController;
 import com.msservices.geopolitik.controllers.population.PopulationController;
 import com.msservices.geopolitik.controllers.mainMenuBar.WarMinisterController;
 import com.msservices.geopolitik.functions.formatFunctions;
+import com.msservices.geopolitik.functions.infoDialog;
 import com.msservices.geopolitik.functions.mapFunctions;
 import com.msservices.geopolitik.init.loadFlags;
 import com.msservices.geopolitik.init.loadImages;
@@ -18,6 +21,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Bounds;
+import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -69,6 +73,15 @@ public class MenuController {
 
     @FXML
     private MenuItem miNacionesUnidas;
+
+    @FXML
+    private MenuItem miProduccionEconomia;
+
+    @FXML
+    private MenuItem miMercadoEconomia;
+
+    @FXML
+    private MenuItem miPaisesMundo;
 
     @FXML
     private VBox listaSuperior;
@@ -215,6 +228,7 @@ public class MenuController {
     @FXML
     public void initialize() {
         loadMap.loadMapFromMatch(imagenPrincipal);
+        imagenPrincipal.setCursor(Cursor.HAND);
 
         cargarDatosPais();
         cargarIconos();
@@ -228,6 +242,32 @@ public class MenuController {
         });
 
         actualizarBarraEstado();
+        configurarBarraLateral();
+    }
+
+    private void configurarBarraLateral() {
+        botonEjecutar.setDisable(true);
+        botonEjecutar.setTooltip(new Tooltip(
+                "El sistema de turnos todavía no está implementado. El estado se actualiza al abrir cada pantalla."));
+
+        List<String> tooltips = List.of(
+                "Abrir el mercado de armas",
+                "Gestionar la producción de armamento",
+                "Consultar el registro de noticias",
+                "Ver las provincias del país",
+                "Abrir el laboratorio de investigación",
+                "Abrir las relaciones diplomáticas",
+                "Explorar los países del mundo");
+        for (int i = 0; i < listaInferior.getChildren().size() && i < tooltips.size(); i++) {
+            Tooltip.install(listaInferior.getChildren().get(i), new Tooltip(tooltips.get(i)));
+        }
+
+        if (lblPoblacion != null && lblPoblacion.getParent() != null) {
+            Tooltip.install(lblPoblacion.getParent(), new Tooltip("Abrir el detalle de población"));
+        }
+        if (lblFinanzas != null && lblFinanzas.getParent() != null) {
+            Tooltip.install(lblFinanzas.getParent(), new Tooltip("Ver el resumen financiero"));
+        }
     }
 
     /**
@@ -275,8 +315,8 @@ public class MenuController {
         lblEstadoIngresos.setTooltip(new Tooltip(
                 "Dinero que producen en total todas las provincias del país."));
 
-        // Population is summed per province: getCountryResources joins ProvinceResources
-        // and repeats each province once per resource, which inflates its population total.
+        // Sum provinces per row: the resources query joins ProvinceResources and
+        // must not be used as a population source.
         List<Province> provincias = countryQueries.getProvincesByCountry(11);
         long poblacion = provincias.stream().mapToLong(Province::population).sum();
         lblEstadoPoblacion.setText("Población: " + formatFunctions.formatNumber(poblacion, 0));
@@ -358,6 +398,9 @@ public class MenuController {
         setMenuItemIcon(miCuartelGeneral, "barracks");
         setMenuItemIcon(miReportes, "news");
         setMenuItemIcon(miNacionesUnidas, "world");
+        setMenuItemIcon(miProduccionEconomia, "factory");
+        setMenuItemIcon(miMercadoEconomia, "weapons");
+        setMenuItemIcon(miPaisesMundo, "world");
     }
 
     private void setMenuItemIcon(MenuItem item, String iconName) {
@@ -396,10 +439,14 @@ public class MenuController {
             openProductionView();
         } else if (index == 2) {
             openNews();
+        } else if (index == 3) {
+            openProvincesOverview();
         } else if (index == 4) {
             openLaboratory();
         } else if (index == 5) {
             openDiplomacia();
+        } else if (index == 6) {
+            openWorldOverview();
         }
     }
 
@@ -445,6 +492,7 @@ public class MenuController {
         alert.showAndWait();
     }
 
+    @FXML
     private void openWeaponsMarket() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/weaponsViews/weaponsMarketView.fxml"));
@@ -571,6 +619,7 @@ public class MenuController {
         }
     }
 
+    @FXML
     private void openProductionView() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/productionViews/productionView.fxml"));
@@ -590,6 +639,74 @@ public class MenuController {
         return selectedInferiorIndex;
     }
 
+    @FXML
+    private void onSalirClick() {
+        boolean confirmed = infoDialog.confirm(imagenPrincipal, "Salir", "¿Cerrar Geopolitik?",
+                "Se cerrará la partida actual. La aplicación no guarda el estado de forma automática.");
+        if (confirmed) {
+            Platform.exit();
+        }
+    }
+
+    @FXML
+    private void onGuiaRapidaClick() {
+        infoDialog.show(imagenPrincipal, "Guía rápida", "Cómo jugar",
+                """
+                • Haz clic sobre un país del mapa para abrir su ficha y sus provincias.
+                • El panel lateral reúne población, finanzas, recursos y módulos de mando.
+                • Desde el panel puedes abrir armamento, producción, noticias, provincias, \
+                investigación, diplomacia y el mundo.
+                • Ministro de guerra agrupa las fuerzas armadas, el cuartel general y los reportes militares.
+                • Ministro de economía da acceso a producción y al mercado de armas.
+                • Naciones Unidas muestra tratados, sanciones y conflictos activos.
+                • El botón Ejecutar está deshabilitado: el sistema de turnos aún no está implementado.""");
+    }
+
+    @FXML
+    private void onAcercaDeClick() {
+        infoDialog.show(imagenPrincipal, "Acerca de Geopolitik", "Geopolitik",
+                "Prototipo de estrategia para un jugador ambientado en Oriente Medio.\n"
+                        + "JavaFX 21 · SQLite · Maven\n\n"
+                        + "La interfaz está en español y parte de los flujos de juego todavía son "
+                        + "prototipos. Consulta docs/pendientes.md para ver el estado real de cada función.");
+    }
+
+    @FXML
+    private void openWorldOverview() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/com/msservices/geopolitik/views/countryViews/worldOverview.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(imagenPrincipal.getScene().getWindow());
+            stage.setTitle("Mundo");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void openProvincesOverview() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/com/msservices/geopolitik/views/countryViews/provincesOverview.fxml"));
+            Parent root = loader.load();
+            ProvincesOverviewController controller = loader.getController();
+            controller.setCountryData(11, lblPaisPanel.getText());
+
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(imagenPrincipal.getScene().getWindow());
+            stage.setTitle("Provincias");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     private void ajustarMapaAlContenedor() {
         if (imagenPrincipal.getImage() == null) return;
         Bounds viewportBounds = scrollMapa.getViewportBounds();
@@ -604,7 +721,19 @@ public class MenuController {
 
     @FXML
     private void onImagenPrincipalClick(MouseEvent event) {
-        double colorValue = mapFunctions.getColor((int) event.getX(), (int) event.getY());
+        Image image = imagenPrincipal.getImage();
+        if (image == null) return;
+
+        // The map is rendered scaled to the viewport, so translate the click
+        // from view coordinates back to the original pixel grid before lookup.
+        Bounds bounds = imagenPrincipal.getLayoutBounds();
+        if (bounds.getWidth() <= 0 || bounds.getHeight() <= 0) return;
+
+        int x = (int) (event.getX() * image.getWidth() / bounds.getWidth());
+        int y = (int) (event.getY() * image.getHeight() / bounds.getHeight());
+        if (x < 0 || y < 0 || x >= image.getWidth() || y >= image.getHeight()) return;
+
+        double colorValue = mapFunctions.getColor(x, y);
         String countryName = mapFunctions.getCountryFromList(colorValue);
         if (countryName.equals("Desconocido"))
             return;

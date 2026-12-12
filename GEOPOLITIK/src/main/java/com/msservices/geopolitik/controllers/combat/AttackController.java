@@ -10,7 +10,8 @@ import com.msservices.geopolitik.init.loadFlags;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.attack;
 import com.msservices.geopolitik.interfaces.interaction;
-import com.msservices.geopolitik.functions.combatFuctions.artilleryAttack;
+import com.msservices.geopolitik.functions.iconHelper;
+import com.msservices.geopolitik.functions.infoDialog;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -19,10 +20,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -40,6 +43,7 @@ public class AttackController implements interaction, attack {
     @FXML private Button botonAtras;
     @FXML private ImageView lblCountryOrigin;
     @FXML private ImageView lblCountryDestiny;
+    @FXML private Label flechaAtaque;
     @FXML private Label descripcion;
     @FXML private ListView<HBox> listaOpciones;
     @FXML private ListView<VBox> listaResultados;
@@ -76,6 +80,13 @@ public class AttackController implements interaction, attack {
         }
         if (botonAtaque != null) {
             botonAtaque.setOnAction(e -> launchAttack());
+            botonAtaque.setTooltip(new Tooltip("Revisar los objetivos fijados antes de lanzar el ataque"));
+        }
+        if (flechaAtaque != null) {
+            flechaAtaque.setGraphic(iconHelper.createVectorIcon(iconHelper.SVG_ARROW_RIGHT, 26, Color.web("#f0ead0")));
+        }
+        if (botonEliminar != null) {
+            Tooltip.install(botonEliminar, new Tooltip("Quitar todos los objetivos fijados"));
         }
         if (listaOpciones != null) {
             loadAttackTypes();
@@ -107,7 +118,7 @@ public class AttackController implements interaction, attack {
     public void setCountryData(int countryId, String countryName) {
         this.countryId = countryId;
         this.countryName = countryName;
-       // loadFlags();
+        loadFlags();
         if (listaResultados != null) {
             loadResultados(selectedQuery != null ? selectedQuery : "CIVIL_INFRA");
         }
@@ -172,8 +183,10 @@ public class AttackController implements interaction, attack {
         encabezado.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         encabezado.getStyleClass().add("fila-encabezado");
 
-        Button botonExpandir = new Button("▼");
+        Button botonExpandir = new Button();
         botonExpandir.getStyleClass().add("boton-expandir");
+        botonExpandir.setGraphic(iconHelper.createVectorIcon(iconHelper.SVG_CHEVRON_DOWN, 14, Color.web("#1a3a1a")));
+        botonExpandir.setTooltip(new Tooltip("Mostrar u ocultar los objetivos de la provincia"));
 
         Label etiquetaProvincia = new Label(first.provinceName());
         etiquetaProvincia.getStyleClass().add("texto-provincia");
@@ -210,7 +223,9 @@ public class AttackController implements interaction, attack {
             boolean show = !subLista.isVisible();
             subLista.setVisible(show);
             subLista.setManaged(show);
-            botonExpandir.setText(show ? "▲" : "▼");
+            botonExpandir.setGraphic(iconHelper.createVectorIcon(
+                    show ? iconHelper.SVG_CHEVRON_UP : iconHelper.SVG_CHEVRON_DOWN,
+                    14, Color.web("#1a3a1a")));
         });
 
         return fila;
@@ -375,7 +390,15 @@ public class AttackController implements interaction, attack {
 
     @Override
     public void launchAttack() {
-        artilleryAttack.launchAttackToMilitaryUnits(2000);
+        if (listaObjetivosFijados == null || listaObjetivosFijados.getItems().isEmpty()) {
+            infoDialog.show(botonAtaque, "Ataque", "Sin objetivos fijados",
+                    "Selecciona al menos una provincia objetivo de la lista de la derecha antes de lanzar el ataque.");
+            return;
+        }
+        infoDialog.show(botonAtaque, "Ataque", "Resolución de combate en desarrollo",
+                "Los objetivos se han fijado correctamente, pero la resolución de daños y bajas "
+                        + "todavía no está conectada a la base de datos, por lo que el ataque no se aplica. "
+                        + "Consulta docs/pendientes.md para ver el estado de esta función.");
     }
 
     @Override

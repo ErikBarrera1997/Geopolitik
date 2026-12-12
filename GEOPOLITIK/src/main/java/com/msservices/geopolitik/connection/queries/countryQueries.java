@@ -57,8 +57,8 @@ public class countryQueries {
     public CountryResources getCountryResources(int idCountry) {
         String sql = """
             SELECT
-                SUM(p.population) AS population,
-                SUM(p.area) AS area,
+                (SELECT COALESCE(SUM(p2.population), 0) FROM Provinces p2 WHERE p2.id_country = p.id_country) AS population,
+                (SELECT COALESCE(SUM(p2.area), 0) FROM Provinces p2 WHERE p2.id_country = p.id_country) AS area,
                 COALESCE(SUM(CASE WHEN r.name = 'Dinero' THEN pr.production ELSE 0 END), 0) AS ingresos,
                 COALESCE(SUM(CASE WHEN r.name = 'Gas natural' THEN pr.production ELSE 0 END), 0) AS gasNatural,
                 COALESCE(SUM(CASE WHEN r.name = 'Petróleo' THEN pr.production ELSE 0 END), 0) AS petroleo,
@@ -148,7 +148,7 @@ public class countryQueries {
         String sql = """
             SELECT
                 c.government,
-                SUM(p.population) AS totalPopulation,
+                (SELECT COALESCE(SUM(p2.population), 0) FROM Provinces p2 WHERE p2.id_country = c.id_country) AS totalPopulation,
                 (SELECT pr2.name FROM Provinces pr2 WHERE pr2.id_country = c.id_country AND pr2.is_capital = 1 LIMIT 1) AS capitalName,
                 COALESCE(SUM(CASE WHEN r.name = 'Dinero' THEN pr.production ELSE 0 END), 0) AS totalIngresos
             FROM Countries c

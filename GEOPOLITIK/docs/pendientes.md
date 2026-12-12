@@ -12,13 +12,26 @@ Este resumen refleja el código y los datos del repositorio; distingue las panta
 
 ## Funciones visibles que todavía son parciales
 
-- **Mercado de armas:** la compra confirma/cierra la ventana, pero no descuenta dinero ni añade armas al estado persistente.
-- **Diplomacia:** varias acciones solo abren pantallas; la declaración de guerra, cancelación de alianzas y firma de tratados no actualizan relaciones. La probabilidad de éxito no se calcula, y las listas de eventos, casus belli y apoyo militar/ultimátum no tienen datos conectados.
-- **Noticias:** la pantalla no tiene una fuente de eventos conectada.
-- **Naciones Unidas:** la vista es una carcasa estática; no hay consultas ni resoluciones funcionales.
+- **Mercado de armas:** el catálogo, el carrito y la vista de confirmación funcionan, pero al confirmar se avisa de que la compra no está disponible: no descuenta dinero ni añade armas al estado persistente.
+- **Mercado negro:** el botón existe y abre un aviso; no hay catálogo, precios ni lógica de compra encubierta.
+- **Diplomacia:** «Status quo» ya resume aliado, enemigo y conflicto activo, y «Últimos sucesos» se alimenta de tratados y sanciones reales. Las acciones (declaración de guerra, cancelación de alianzas, firma de tratados, ultimátum) siguen sin actualizar relaciones ni calcular probabilidades.
+- **Noticias:** la pantalla lee ya de `LastEvents` y navega por fechas. La tabla está vacía, así que se muestra un estado vacío hasta que exista un sistema de turnos que genere eventos.
+- **Naciones Unidas:** la lista de resoluciones resume tratados, sanciones y conflictos reales, y cada fila abre su pantalla. La Asamblea General y el Consejo de Seguridad no permiten presentar ni votar resoluciones.
+- **Reportes militares y Cuartel General:** muestran fuerzas, instalaciones, provincias y bajas reales de la base de datos por provincia y por conflicto activo. No hay simulación de nuevos combates.
+- **Combate:** fijar objetivos funciona; «Al ataque» avisa de que la resolución de daños y bajas todavía no está conectada a la base de datos.
 - **Investigación:** el progreso vive en memoria; `CountryImprovements` está vacío y no hay flujo que lo persista.
-- **Producción y combate:** partes de la experiencia están simuladas o dependen de estado local; revisar sus controladores antes de asumir que alteran datos duraderos.
+- **Producción:** la pantalla es una carcasa; no altera existencias ni consume recursos.
+- **Turnos:** no existe sistema de turnos. El botón «Ejecutar» está deshabilitado y explica el motivo en un tooltip.
 - **Espionaje:** existen tablas de datos, pero no hay consultas ni flujo de interfaz conectado.
+
+## Cambios de esta iteración
+
+- Corregida la población y el área del país: las subconsultas evitan que el `JOIN` con recursos multiplique las filas de provincias.
+- Corregido el clic del mapa: la coordenada se traduce de la vista escalada a la rejilla real de la imagen y se valida antes de consultar.
+- Nuevas ventanas **Provincias** (desde el panel lateral) y **Mundo > Países** (listado de países con bandera, gobierno y búsqueda), que abren las fichas existentes.
+- Menús vacíos completados (`Partida > Salir`, `Ministro de economía`, `Ayuda > Guía rápida/Acerca de`, `Mundo > Países`); `Trucos` queda deshabilitado explícitamente.
+- Añadidos estilos compartidos reutilizables a `theme.css` (filas, tarjetas, moral, listas vacías) y `theme.css` a las vistas de combate.
+- Aviso explícito en lugar de acciones silenciosas: compra, mercado negro, ataque, Asamblea General y «Ejecutar».
 
 ## Problemas técnicos conocidos
 

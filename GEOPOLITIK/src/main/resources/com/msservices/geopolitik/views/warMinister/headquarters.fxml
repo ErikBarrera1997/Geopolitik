@@ -72,21 +72,7 @@
                                 fitToWidth="true">
                         <VBox fx:id="situationList"
                               spacing="5"
-                              styleClass="situation-list">
-
-                            <!-- Sample row -->
-                            <HBox spacing="8"
-                                  alignment="CENTER_LEFT"
-                                  styleClass="fila-cuartel">
-                                <Label fx:id="eventIcon"
-                                       prefWidth="26"
-                                       prefHeight="26"
-                                       alignment="CENTER"
-                                       styleClass="event-icon"/>
-                                <Label text="Bombardeo ocurrido en el turno 12"
-                                       wrapText="true"/>
-                            </HBox>
-                        </VBox>
+                              styleClass="situation-list"/>
                     </ScrollPane>
                 </VBox>
 

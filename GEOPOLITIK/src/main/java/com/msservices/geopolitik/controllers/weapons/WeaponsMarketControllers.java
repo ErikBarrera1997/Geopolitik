@@ -1,6 +1,7 @@
 package com.msservices.geopolitik.controllers.weapons;
 
 import com.msservices.geopolitik.functions.formatFunctions;
+import com.msservices.geopolitik.functions.infoDialog;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.init.loadWeapons;
 import com.msservices.geopolitik.interfaces.interaction;
@@ -87,6 +88,11 @@ public class WeaponsMarketControllers implements interaction {
                 iv.setPreserveRatio(true);
                 botonNegro.setGraphic(iv);
             }
+            botonNegro.setTooltip(new Tooltip(
+                    "El mercado negro todavía no está implementado en esta versión"));
+            botonNegro.setOnAction(e -> infoDialog.show(botonNegro, "Mercado negro", "Mercado negro no disponible",
+                    "El mercado negro (armamento de segunda mano, sobornos y envíos encubiertos) todavía no tiene "
+                            + "lógica de compra ni catálogo propio. Por ahora solo está disponible el mercado oficial."));
         }
         gridArmas.getChildren().clear();
 
@@ -252,7 +258,11 @@ public class WeaponsMarketControllers implements interaction {
 
     @FXML
     private void onComprarClick() {
-        if (cartIndices.isEmpty()) return;
+        if (cartIndices.isEmpty()) {
+            infoDialog.show(botonComprar, "Mercado de armas", "El carrito está vacío",
+                    "Selecciona uno o varios modelos del catálogo para preparar un pedido.");
+            return;
+        }
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/msservices/geopolitik/views/weaponsViews/marketConfirmView.fxml"));

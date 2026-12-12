@@ -3,6 +3,8 @@ package com.msservices.geopolitik.controllers.diplomacy;
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.diplomacyQueries.CountryDiplomacyStatus;
 import com.msservices.geopolitik.connection.queries.diplomacyQueries;
+import com.msservices.geopolitik.connection.queries.unitedNationsQueries;
+import com.msservices.geopolitik.functions.infoDialog;
 import com.msservices.geopolitik.init.loadFlags;
 import com.msservices.geopolitik.init.loadImages;
 import com.msservices.geopolitik.interfaces.interaction;
@@ -40,11 +42,17 @@ public class diplomacyCountryController implements interaction {
 
     private static final int COUNTRY_ID = 11;
 
+    private CountryDiplomacyStatus status;
+
     @FXML
     public void initialize() {
         cargarIconosAcciones();
         botonAtras.setOnAction(e -> goBack());
         botonStatus.setOnAction(e -> onStatusClick());
+        if (botonStatus != null) {
+            botonStatus.setTooltip(new javafx.scene.control.Tooltip(
+                    "Ver el resumen completo de relaciones exteriores"));
+        }
         loadData();
 
         if (listaDiplomacia != null) {
@@ -84,7 +92,7 @@ public class diplomacyCountryController implements interaction {
         }
 
         diplomacyQueries spy = new diplomacyQueries(DatabaseConnection.getInstance().getConnection());
-        CountryDiplomacyStatus status = spy.getCountryDiplomacyStatus(COUNTRY_ID);
+        status = spy.getCountryDiplomacyStatus(COUNTRY_ID);
         if (status == null) return;
 
         listaAliados.getChildren().clear();
@@ -95,6 +103,8 @@ public class diplomacyCountryController implements interaction {
             alliedRow.setCursor(Cursor.HAND);
             alliedRow.setOnMouseClicked(e -> openDiplomacyActions(status.alliedId(), status.alliedName(), true));
             listaAliados.getChildren().add(alliedRow);
+        } else {
+            listaAliados.getChildren().add(buildEmptyLabel("Sin aliados registrados"));
         }
 
         if (status.enemyName() != null) {
@@ -109,7 +119,76 @@ public class diplomacyCountryController implements interaction {
             warRow.setOnMouseClicked(e -> openDiplomacyActions(status.warId(), status.warName(), false));
             listaEnemigos.getChildren().add(warRow);
         }
+        if (listaEnemigos.getChildren().isEmpty()) {
+            listaEnemigos.getChildren().add(buildEmptyLabel("Sin enemigos registrados"));
+        }
 
+        cargarSucesos();
+    }
+
+    private Label buildEmptyLabel(String text) {
+        Label label = new Label(text);
+        label.getStyleClass().add("texto-dato");
+        return label;
+    }
+
+    private void cargarSucesos() {
+        if (listaSucesos == null) return;
+        listaSucesos.getChildren().clear();
+
+        unitedNationsQueries un = new unitedNationsQueries(DatabaseConnection.getInstance().getConnection());
+        for (unitedNationsQueries.TradeAgreement agreement : un.getActiveTradeAgreements()) {
+            if (agreement.firstCountryId() != COUNTRY_ID && agreement.secondCountryId() != COUNTRY_ID) {
+                continue;
+            }
+            String socio = agreement.firstCountryId() == COUNTRY_ID
+                    ? agreement.secondCountryName()
+                    : agreement.firstCountryName();
+            listaSucesos.getChildren().add(buildSucesoRow(
+                    loadImages.getIcon("gold"),
+                    "Acuerdo comercial con " + socio
+                            + (agreement.resourceName() == null ? "" : " sobre " + agreement.resourceName())));
+        }
+
+        for (unitedNationsQueries.Sanction sanction : un.getActiveSanctions()) {
+            if (sanction.countryId() != COUNTRY_ID) {
+                continue;
+            }
+            listaSucesos.getChildren().add(buildSucesoRow(
+                    loadImages.getIcon("black_market"),
+                    "Sanción impuesta por " + (sanction.punisherName() == null ? "la comunidad internacional" : sanction.punisherName())
+                            + ": " + sanction.reason()));
+        }
+
+        if (status != null && status.warName() != null) {
+            listaSucesos.getChildren().add(buildSucesoRow(
+                    loadImages.getIcon("weapons"), "Conflicto activo con " + status.warName()));
+        }
+
+        if (listaSucesos.getChildren().isEmpty()) {
+            listaSucesos.getChildren().add(buildEmptyLabel(
+                    "Sin sucesos diplomáticos registrados. El historial aparecerá cuando se generen eventos."));
+        }
+    }
+
+    private HBox buildSucesoRow(javafx.scene.image.Image image, String text) {
+        HBox row = new HBox(8);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.getStyleClass().add("hbox-fila");
+
+        if (image != null) {
+            ImageView view = new ImageView(image);
+            view.setFitWidth(18);
+            view.setFitHeight(18);
+            view.setPreserveRatio(true);
+            row.getChildren().add(view);
+        }
+
+        Label label = new Label(text);
+        label.setWrapText(true);
+        label.getStyleClass().add("texto-dato");
+        row.getChildren().add(label);
+        return row;
     }
 
     private HBox buildRow(int countryId, String countryName) {
@@ -139,6 +218,18 @@ public class diplomacyCountryController implements interaction {
     }
 
     private void onStatusClick() {
+        if (status == null) {
+            infoDialog.show(botonStatus, "Status quo", "Sin datos diplomáticos",
+                    "No se pudo recuperar el estado de las relaciones exteriores.");
+            return;
+        }
+
+        StringBuilder resumen = new StringBuilder();
+        resumen.append("Aliado principal: ").append(status.alliedName() == null ? "ninguno" : status.alliedName()).append('\n');
+        resumen.append("Enemigo principal: ").append(status.enemyName() == null ? "ninguno" : status.enemyName()).append('\n');
+        resumen.append("Conflicto activo: ").append(status.warName() == null ? "ninguno" : status.warName());
+
+        infoDialog.show(botonStatus, "Status quo", "Relaciones exteriores de Israel", resumen.toString());
     }
 
     @Override
