@@ -14,12 +14,7 @@
   "lebanon": { "id_country": 10, "iso3": "LBN", "names": {
     "Beyrouth": "Beirut",
     "Liban-Nord": "Norte",
-    "Aakkâr": "Norte",
-    "Liban-Sud": "Sur",
-    "Béqaa": "Bekaa",
-    "Baalbek-Hermel": "Bekaa",
-    "Mont-Liban": "Mont Líbano",
-    "Keserwan-Jbeil": "Mont Líbano"
+    "Liban-Sud": "Sur"
   } },
   "israel": { "id_country": 11, "iso3": "ISR" },
   "jordan": { "id_country": 12, "iso3": "JOR" },
