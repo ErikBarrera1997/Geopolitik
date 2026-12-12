@@ -1,5 +1,6 @@
 {
   "maps": [
-    { "country": 6, "image": "img/maps/provinces/iran.png", "list": "data/iran_provinces_list.json" }
+    { "country": 6, "image": "img/maps/provinces/iran.png", "list": "data/iran_provinces_list.json" },
+    { "country": 10, "image": "img/maps/provinces/lebanon.png", "list": "data/lebanon_provinces_list.json" }
   ]
 }

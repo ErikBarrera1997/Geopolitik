@@ -1,0 +1,11 @@
+{
+  "source": "Province borders: geoBoundaries (ADM1), © OpenStreetMap contributors, ODbL 1.0",
+  "list": [
+    { "name": "Beirut", "value": 6 },
+    { "name": "Bekaa", "value": 4 },
+    { "name": "Mont Líbano", "value": 5 },
+    { "name": "Nabatíyeh", "value": 8 },
+    { "name": "Norte", "value": 3 },
+    { "name": "Sur", "value": 7 }
+  ]
+}

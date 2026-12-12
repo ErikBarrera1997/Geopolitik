@@ -11,7 +11,16 @@
   "turkmenistan": { "id_country": 7, "iso3": "TKM" },
   "uzbekistan": { "id_country": 8, "iso3": "UZB" },
   "afghanistan": { "id_country": 9, "iso3": "AFG" },
-  "lebanon": { "id_country": 10, "iso3": "LBN" },
+  "lebanon": { "id_country": 10, "iso3": "LBN", "names": {
+    "Beyrouth": "Beirut",
+    "Liban-Nord": "Norte",
+    "Aakkâr": "Norte",
+    "Liban-Sud": "Sur",
+    "Béqaa": "Bekaa",
+    "Baalbek-Hermel": "Bekaa",
+    "Mont-Liban": "Mont Líbano",
+    "Keserwan-Jbeil": "Mont Líbano"
+  } },
   "israel": { "id_country": 11, "iso3": "ISR" },
   "jordan": { "id_country": 12, "iso3": "JOR" },
   "kuwait": { "id_country": 13, "iso3": "KWT" },
