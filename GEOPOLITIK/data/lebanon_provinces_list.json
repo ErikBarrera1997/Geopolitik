@@ -1,0 +1,14 @@
+{
+  "source": "Province borders: geoBoundaries (ADM1), © OpenStreetMap contributors, ODbL 1.0",
+  "list": [
+    { "name": "Akkar", "value": 3 },
+    { "name": "Baalbek-Hermel", "value": 4 },
+    { "name": "Beirut", "value": 9 },
+    { "name": "Bekaa", "value": 8 },
+    { "name": "Keserwan-Jbeil", "value": 6 },
+    { "name": "Mont Líbano", "value": 7 },
+    { "name": "Nabatíyeh", "value": 11 },
+    { "name": "Norte", "value": 5 },
+    { "name": "Sur", "value": 10 }
+  ]
+}

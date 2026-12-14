@@ -153,7 +153,7 @@ def report(country_name, shape_names, names, db_names, overrides):
         print("  Add them to \"names\" in countries.json (\"<shapeName>\": \"<name in Provinces>\").")
 
 
-def draw_map(provinces):
+def draw_map(provinces, merged):
     lons = [lon for rings in provinces.values() for ring in rings for lon, _ in ring]
     lats = [lat for rings in provinces.values() for ring in rings for _, lat in ring]
     lon0, lat_max = min(lons), max(lats)
@@ -171,10 +171,14 @@ def draw_map(provinces):
         centroids[name] = (sum(x for x, _ in points) / len(points), sum(y for _, y in points) / len(points))
 
     # Greedy assignment, largest provinces first: nearby provinces get colours that look different.
+    # "Nearby" grows with the provinces' size, so countries with few large provinces also get contrast.
+    area = sum(abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]))) / 2
+               for rings in projected.values() for ring in rings)
+    neighbour_distance = max(NEIGHBOUR_DISTANCE, 1.5 * math.sqrt(area / len(projected)))
     colours = palette(len(projected))
     assigned = {}
     for name in sorted(projected, key=lambda n: -len(max(projected[n], key=len))):
-        near = [assigned[o] for o in assigned if math.dist(centroids[name], centroids[o]) < NEIGHBOUR_DISTANCE]
+        near = [assigned[o] for o in assigned if math.dist(centroids[name], centroids[o]) < neighbour_distance]
         assigned[name] = max((c for c in colours if c not in assigned.values()),
                              key=lambda c: min((colour_distance(c, n) for n in near), default=9))
 
@@ -184,11 +188,29 @@ def draw_map(provinces):
         for ring in rings:
             if len(ring) >= 3:
                 draw.polygon(ring, fill=assigned[name] + (255,))
+    fills = img.copy()
     for rings in projected.values():
         for ring in rings:
             if len(ring) >= 2:
                 draw.line(ring + [ring[0]], fill=BORDER, width=2)
+    if merged:
+        erase_inner_borders(img, fills, {assigned[name] + (255,) for name in merged})
     return img, assigned
+
+
+def erase_inner_borders(img, fills, merged_colours, radius=2):
+    """Removes the border lines drawn inside a province made of several shapes
+    (e.g. a recent governorate joined to the one it was split from)."""
+    pixels, fill_pixels = img.load(), fills.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            if pixels[x, y] != BORDER:
+                continue
+            around = {fill_pixels[i, j]
+                      for j in range(max(0, y - radius), min(img.height, y + radius + 1))
+                      for i in range(max(0, x - radius), min(img.width, x + radius + 1))}
+            if len(around) == 1 and next(iter(around)) in merged_colours:
+                pixels[x, y] = next(iter(around))
 
 
 def colour_numbers(img):
@@ -241,8 +263,9 @@ def generate(key, country, check_only, geojson_path):
         polygons = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
         # Outer rings only: ADM1 provinces tile the country, so holes are filled by neighbours.
         provinces.setdefault(names.get(shape, shape), []).extend(p[0] for p in polygons)
+    merged = {name for name in provinces if sum(names.get(s, s) == name for s in shape_names) > 1}
 
-    img, assigned = draw_map(provinces)
+    img, assigned = draw_map(provinces, merged)
     ids = colour_numbers(img)
     entries = []
     for name in sorted(assigned, key=str.lower):
