@@ -13,8 +13,15 @@
     <center>
         <HBox spacing="10" alignment="CENTER">
             <!-- Mapa de provincias -->
-            <Pane fx:id="mapaProvincias" prefWidth="500" prefHeight="400" styleClass="panel-mapa">
-                <ImageView fitWidth="500" fitHeight="400" preserveRatio="true"/>
+            <Pane fx:id="mapaProvincias" prefWidth="560" prefHeight="520" styleClass="panel-mapa">
+                <ImageView fx:id="imagenProvincias" fitWidth="560" fitHeight="520" preserveRatio="true"
+                           onMouseClicked="#onMapaProvinciasClick" onMouseMoved="#onMapaProvinciasMoved"
+                           onMouseExited="#onMapaProvinciasExited"/>
+                <ImageView fx:id="resaltadoSeleccion" fitWidth="560" fitHeight="520" preserveRatio="true"
+                           mouseTransparent="true"/>
+                <ImageView fx:id="resaltadoHover" fitWidth="560" fitHeight="520" preserveRatio="true"
+                           mouseTransparent="true"/>
+                <Label fx:id="lblProvinciaMapa" styleClass="etiqueta-mapa" visible="false" mouseTransparent="true"/>
             </Pane>
 
             <!-- Panel derecho -->
