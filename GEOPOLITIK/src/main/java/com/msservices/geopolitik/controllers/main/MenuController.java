@@ -6,6 +6,7 @@ import com.msservices.geopolitik.connection.queries.countryQueries.Country;
 import com.msservices.geopolitik.connection.queries.countryQueries.CountryResources;
 import com.msservices.geopolitik.connection.queries.provinceQueries.Province;
 import com.msservices.geopolitik.controllers.country.CountryViewControllers;
+import com.msservices.geopolitik.controllers.country.ProvinceDetailController;
 import com.msservices.geopolitik.controllers.population.PopulationController;
 import com.msservices.geopolitik.controllers.mainMenuBar.WarMinisterController;
 import com.msservices.geopolitik.functions.formatFunctions;
@@ -345,10 +346,29 @@ public class MenuController {
             openProductionView();
         } else if (index == 2) {
             openNews();
+        } else if (index == 3) {
+            openProvinceDetail();
         } else if (index == 4) {
             openLaboratory();
         } else if (index == 5) {
             openDiplomacia();
+        }
+    }
+
+    private void openProvinceDetail() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/com/msservices/geopolitik/views/countryViews/provinceDetailView.fxml"));
+            Parent root = loader.load();
+            ProvinceDetailController controller = loader.getController();
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(imagenPrincipal.getScene().getWindow());
+            stage.setTitle("Ficha de Provincia");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

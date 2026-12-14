@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msservices.geopolitik.controllers.country.ProvinceDetailController"
+            stylesheets="/com/msservices/geopolitik/styles/theme.css
+                         /com/msservices/geopolitik/styles/countryStyles/countryStyles.css">
+
+    <center>
+        <HBox spacing="12" alignment="TOP_CENTER" styleClass="panel-ventana">
+
+            <!-- Panel izquierdo: mapa del país (vacío hasta que Caleb lo implemente) -->
+            <Pane fx:id="mapaPanel" prefWidth="560" prefHeight="520" styleClass="panel-mapa">
+                <Label text="Mapa del país (pendiente de implementación)"
+                       styleClass="etiqueta-mapa sin-datos"
+                       alignment="CENTER"/>
+            </Pane>
+
+            <!-- Panel derecho: datos de la provincia -->
+            <VBox spacing="10" alignment="TOP_LEFT" maxWidth="340">
+                <Label text="&lt;Provincia&gt;" styleClass="titulo"/>
+
+                <VBox spacing="8" alignment="CENTER_LEFT">
+                    <!-- Población -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkPoblacion"/>
+                        <Label text="Población" styleClass="label"/>
+                    </HBox>
+                    <Label fx:id="lblPoblacion" text="--" styleClass="valor"/>
+
+                    <!-- Área -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkArea"/>
+                        <Label text="Área" styleClass="label"/>
+                    </HBox>
+                    <Label fx:id="lblArea" text="--" styleClass="valor"/>
+
+                    <!-- Bioma -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="chkBioma"/>
+                        <Label text="Bioma" styleClass="label"/>
+                    </HBox>
+                    <Label fx:id="lblBioma" text="--" styleClass="valor"/>
+
+                    <Separator/>
+
+                    <!-- Recursos presentes -->
+                    <Label text="Recursos presentes" styleClass="subtitulo"/>
+                    <ListView fx:id="listaRecursos" styleClass="lista-provincias">
+                        <!-- filas generadas por el controlador -->
+                    </ListView>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <!-- Botón atrás -->
+                <Button fx:id="botonAtras" text="Atrás" styleClass="boton-atras"
+                        alignment="CENTER_RIGHT"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
