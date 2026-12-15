@@ -50,6 +50,8 @@ public class loadMatch {
             Map<String, Object> root = gson.fromJson(json, Map.class);
             List<Map<String, Object>> list = (List<Map<String, Object>>) root.get("list");
             for (Map<String, Object> entry : list) {
+                // Countries without a colour are not on the main map.
+                if (entry.get("value") == null) continue;
                 String key = String.format(Locale.US, "%.2f", entry.get("value"));
                 colorList.put(key, (String) entry.get("name"));
             }
