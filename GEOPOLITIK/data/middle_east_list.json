@@ -1,26 +1,95 @@
 {
   "list": [
-    { "name": "Armenia", "value": 80 },
-    { "name": "Azerbaijan", "value": 54 },
-    { "name": "Bahrain", "value": 12 },
-    { "name": "Cyprus", "value": 99 },
-    { "name": "Egypt", "value": 122 },
-    { "name": "Georgia", "value": 24 },
-    { "name": "Iran", "value": 91 },
-    { "name": "Iraq", "value": 104 },
-    { "name": "Israel", "value": 112 },
-    { "name": "Jordan", "value": 7 },
-    { "name": "Kuwait", "value": 118 },
-    { "name": "Lebanon", "value": 24 },
-    { "name": "Oman", "value": 113 },
+    { "name": "Afghanistan", "id_country": 9, "iso3": "AFG" },
+    { "name": "Armenia", "value": 80, "id_country": 4, "iso3": "ARM" },
+    { "name": "Azerbaijan", "value": 54, "id_country": 3, "iso3": "AZE" },
+    { "name": "Bahrain", "value": 12, "id_country": 16, "iso3": "BHR", "names": {
+      "Capital Governorate": "Manama"
+    } },
+    { "name": "Cyprus", "value": 99, "id_country": 21, "iso3": "CYP", "names": {
+      "Kyrenia": "Kyrenia (Girne)"
+    } },
+    { "name": "Egypt", "value": 122, "id_country": 14, "iso3": "EGY", "names": {
+      "Luxor Governate": "Luxor",
+      "Al Sharqia Governorate": "Sharqia",
+      "Asyut Governorate": "Asiut",
+      "Beheira Governorate": "Behera",
+      "Beni Suef Governorate": "Beni Suef",
+      "Dakahlia Governorate": "Dacalia",
+      "Damietta Governorate": "Damieta",
+      "Faiyum Governorate": "Fayún",
+      "Gharbiyya Governorate": "Garbia",
+      "Kafr el-Sheikh Governorate": "Kafr el Sheij",
+      "Matrouh Governorate": "Matrú",
+      "Minya Governate": "Menia",
+      "Monufia Governorate": "Menufia",
+      "New Valley Governorate": "Nuevo Valle",
+      "North Sinai Governorate": "Sinaí del Norte",
+      "Qalyubia Governorate": "Caliubia",
+      "Qena Governorate": "Quena",
+      "Red Sea Governorate": "Mar Rojo",
+      "Sohag Governorate": "Sohag",
+      "South Sinai Governorate": "Sinaí del Sur"
+    } },
+    { "name": "Georgia", "value": 24, "id_country": 2, "iso3": "GEO" },
+    { "name": "Iran", "value": 91, "id_country": 6, "iso3": "IRN", "names": {
+      "East Azerbaijan": "Azerbaiyán Oriental",
+      "West Azerbaijan": "Azerbaiyán Occidental"
+    } },
+    { "name": "Iraq", "value": 104, "id_country": 5, "iso3": "IRQ", "names": {
+      "Ninawa": "Nínive",
+      "Salah al-Din": "Saladino"
+    } },
+    { "name": "Israel", "value": 112, "id_country": 11, "iso3": "ISR", "names": {
+      "Central District": "Centro",
+      "Northern District": "Norte"
+    } },
+    { "name": "Jordan", "value": 7, "id_country": 12, "iso3": "JOR" },
+    { "name": "Kuwait", "value": 118, "id_country": 13, "iso3": "KWT", "names": {
+      "Al Asimah": "Kuwait City"
+    } },
+    { "name": "Lebanon", "value": 24, "id_country": 10, "iso3": "LBN", "names": {
+      "Beyrouth": "Beirut",
+      "Liban-Nord": "Norte",
+      "Liban-Sud": "Sur"
+    } },
+    { "name": "Oman", "value": 113, "id_country": 19, "iso3": "OMN", "names": {
+      "Az Zahirah": "Al Dhahirah"
+    } },
     { "name": "Palestine", "value": 0 },
-    { "name": "Qatar", "value": 28 },
-    { "name": "Saudi Arabia", "value": 54 },
-    { "name": "Syria", "value": 54 },
-    { "name": "Turkey", "value": 7 },
-    { "name": "Turkmenistan", "value": 31 },
-    { "name": "United Arab Emirates", "value": 7 },
-    { "name": "Uzbekistan", "value": 0 },
-    { "name": "Yemen", "value": 34 }
+    { "name": "Qatar", "value": 28, "id_country": 17, "iso3": "QAT", "names": {
+      "Al Khor and Al Thakhira": "Al Khor"
+    } },
+    { "name": "Saudi Arabia", "value": 54, "id_country": 15, "iso3": "SAU", "names": {
+      "Al Madinah Region": "Medina",
+      "Hayel Region": "Hail",
+      "Makkah Region": "Meca"
+    } },
+    { "name": "Syria", "value": 54, "id_country": 22, "iso3": "SYR", "names": {
+      "As-Sweida": "As-Suwayda",
+      "Dar'a": "Daraa"
+    } },
+    { "name": "Turkey", "value": 7, "id_country": 1, "iso3": "TUR" },
+    { "name": "Turkmenistan", "value": 31, "id_country": 7, "iso3": "TKM", "names": {
+      "Ahai": "Ahal"
+    } },
+    { "name": "United Arab Emirates", "value": 7, "id_country": 18, "iso3": "ARE", "names": {
+      "Umm al-Quwain": "Umm al-Qaywayn"
+    } },
+    { "name": "Uzbekistan", "value": 0, "id_country": 8, "iso3": "UZB", "names": {
+      "Republic of Karakalpakstan": "Karakalpakstan",
+      "Surxondaryo Region": "Surkhandarya",
+      "Xorazm Region": "Khorezm",
+      "Tashkent": "Tashkent",
+      "Tashkent Region": "Tashkent"
+    } },
+    { "name": "Yemen", "value": 34, "id_country": 20, "iso3": "YEM", "names": {
+      "Ad Dali' Governorate": "Al Dhale'e",
+      "Sa'dah Governorate": "Saada",
+      "Ta'izz Governorate": "Taiz",
+      "‘Adan Governorate": "Aden",
+      "Sanʿaʾ": "Saná",
+      "Sanʿaʾ Governorate": "Saná"
+    } }
   ]
 }

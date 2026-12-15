@@ -1,6 +1,7 @@
 """Generate the province maps shown in the country window.
 
-For each country listed in countries.json it downloads the province borders
+For each country of data/middle_east_list.json (the same list the main map
+uses) it downloads the province borders
 from geoBoundaries, matches every province with the Provinces table of the
 game database, and writes:
   img/maps/provinces/<country>.png        one flat colour per province
@@ -35,8 +36,7 @@ import urllib.request
 
 from PIL import Image, ImageDraw
 
-TOOL_DIR = os.path.dirname(os.path.abspath(__file__))
-COUNTRIES_FILE = os.path.join(TOOL_DIR, "countries.json")
+COUNTRIES_FILE = "data/middle_east_list.json"
 DATABASE = "db/middleeastdb.db"
 REGISTRY = "data/province_maps.json"
 API_URL = "https://www.geoboundaries.org/api/current/gbOpen/{iso3}/{adm}/"
@@ -99,6 +99,14 @@ def simplify(name):
     return "".join(sorted(words))
 
 
+def load_countries():
+    """Countries of the main map's list that exist in the database, by key ("Saudi Arabia" -> saudi_arabia)."""
+    if not os.path.exists(COUNTRIES_FILE):
+        sys.exit(f"{COUNTRIES_FILE} not found: run the script from GEOPOLITIK/")
+    entries = json.load(open(COUNTRIES_FILE, encoding="utf-8"))["list"]
+    return {e["name"].lower().replace(" ", "_"): e for e in entries if "id_country" in e}
+
+
 def load_boundaries(country, adm, geojson_path):
     if geojson_path:
         return json.load(open(geojson_path, encoding="utf-8"))
@@ -124,7 +132,7 @@ def database_provinces(country_id):
 
 
 def match_names(shape_names, db_names, overrides):
-    """Returns shapeName -> name shown in the game. Names fixed in countries.json
+    """Returns shapeName -> name shown in the game. Names fixed in middle_east_list.json
     win; the rest are matched with the database by similarity, one to one."""
     matched = {s: overrides[s] for s in shape_names if s in overrides}
     free_shapes = [s for s in shape_names if s not in matched]
@@ -141,7 +149,7 @@ def report(country_name, shape_names, names, db_names, overrides):
     print(f"\n{country_name}: {len(shape_names)} provinces on the map, {len(db_names)} in the database")
     for shape in sorted(shape_names):
         if shape in overrides:
-            how = "fixed in countries.json"
+            how = "fixed in middle_east_list.json"
         elif shape in names:
             how = "matched"
         else:
@@ -150,7 +158,7 @@ def report(country_name, shape_names, names, db_names, overrides):
     missing = sorted(set(db_names) - set(names.values()))
     if missing:
         print("  In the database but not matched with the map: " + ", ".join(missing))
-        print("  Add them to \"names\" in countries.json (\"<shapeName>\": \"<name in Provinces>\").")
+        print("  Add them to \"names\" in middle_east_list.json (\"<shapeName>\": \"<name in Provinces>\").")
 
 
 def draw_map(provinces, merged):
@@ -285,21 +293,21 @@ def generate(key, country, check_only, geojson_path):
 
 def main():
     parser = argparse.ArgumentParser(description="Generate the province maps of the country window.")
-    parser.add_argument("countries", nargs="*", help="keys from countries.json, e.g. iran")
-    parser.add_argument("--all", action="store_true", help="every country in countries.json")
+    parser.add_argument("countries", nargs="*", help="keys from middle_east_list.json, e.g. iran")
+    parser.add_argument("--all", action="store_true", help="every country in middle_east_list.json")
     parser.add_argument("--check", action="store_true", help="only show how provinces are matched")
     parser.add_argument("--geojson", help="local boundaries file (one country only)")
     args = parser.parse_args()
 
-    countries = json.load(open(COUNTRIES_FILE, encoding="utf-8"))
+    countries = load_countries()
     keys = list(countries) if args.all else args.countries
     if not keys:
-        parser.error("name a country from countries.json or use --all")
+        parser.error("name a country from middle_east_list.json or use --all")
     if args.geojson and len(keys) != 1:
         parser.error("--geojson works with a single country")
     unknown = [k for k in keys if k not in countries]
     if unknown:
-        parser.error("not in countries.json: " + ", ".join(unknown))
+        parser.error("not in middle_east_list.json: " + ", ".join(unknown))
     for key in keys:
         generate(key, countries[key], args.check, args.geojson)
 
