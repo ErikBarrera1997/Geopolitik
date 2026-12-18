@@ -28,6 +28,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.effect.Glow;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -40,6 +41,9 @@ public class MenuController {
 
     @FXML
     private ImageView imagenPrincipal;
+
+    @FXML
+    private ImageView contornoPais;
 
     @FXML
     private ScrollPane scrollMapa;
@@ -114,6 +118,7 @@ public class MenuController {
     private ImageView iconElectricidad;
 
     private int selectedInferiorIndex = -1;
+    private loadMap.CountryOutline hoveredCountryOutline;
 
     @FXML
     private Button botonEjecutar;
@@ -549,11 +554,48 @@ public class MenuController {
 
         imagenPrincipal.setFitWidth(viewportWidth);
         imagenPrincipal.setFitHeight(0);
+        contornoPais.setFitWidth(viewportWidth);
+        contornoPais.setFitHeight(0);
+    }
+
+    @FXML
+    private void onImagenPrincipalHover(MouseEvent event) {
+        int[] coordinates = getMapCoordinates(event);
+        if (coordinates == null) {
+            hoveredCountryOutline = null;
+            contornoPais.setImage(null);
+            return;
+        }
+
+        if (hoveredCountryOutline != null
+                && hoveredCountryOutline.contains(coordinates[0], coordinates[1])) {
+            return;
+        }
+
+        double colorValue = mapFunctions.getColor(coordinates[0], coordinates[1]);
+        String countryName = mapFunctions.getCountryFromList(colorValue);
+        if (countryName.equals("Desconocido")) {
+            hoveredCountryOutline = null;
+            contornoPais.setImage(null);
+            return;
+        }
+
+        hoveredCountryOutline = loadMap.createCountryOutline(coordinates[0], coordinates[1]);
+        contornoPais.setImage(hoveredCountryOutline == null ? null : hoveredCountryOutline.getImage());
+    }
+
+    @FXML
+    private void onImagenPrincipalExit() {
+        hoveredCountryOutline = null;
+        contornoPais.setImage(null);
     }
 
     @FXML
     private void onImagenPrincipalClick(MouseEvent event) {
-        double colorValue = mapFunctions.getColor((int) event.getX(), (int) event.getY());
+        int[] coordinates = getMapCoordinates(event);
+        if (coordinates == null) return;
+
+        double colorValue = mapFunctions.getColor(coordinates[0], coordinates[1]);
         String countryName = mapFunctions.getCountryFromList(colorValue);
         if (countryName.equals("Desconocido"))
             return;
@@ -580,5 +622,22 @@ public class MenuController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private int[] getMapCoordinates(MouseEvent event) {
+        if (imagenPrincipal.getImage() == null || loadMap.getMapWidth() <= 0 || loadMap.getMapHeight() <= 0) {
+            return null;
+        }
+
+        Bounds imageBounds = imagenPrincipal.getBoundsInLocal();
+        if (imageBounds.getWidth() <= 0 || imageBounds.getHeight() <= 0
+                || event.getX() < 0 || event.getY() < 0
+                || event.getX() >= imageBounds.getWidth() || event.getY() >= imageBounds.getHeight()) {
+            return null;
+        }
+
+        int x = (int) (event.getX() * loadMap.getMapWidth() / imageBounds.getWidth());
+        int y = (int) (event.getY() * loadMap.getMapHeight() / imageBounds.getHeight());
+        return new int[]{x, y};
     }
 }
