@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
@@ -37,7 +38,15 @@
             </padding>
             <ScrollPane fx:id="scrollMapa" HBox.hgrow="ALWAYS" styleClass="panel-principal">
                 <Pane minWidth="400">
-                    <ImageView fx:id="imagenPrincipal" preserveRatio="true" onMouseClicked="#onImagenPrincipalClick"/>
+                    <ImageView fx:id="imagenPrincipal" preserveRatio="true"
+                               onMouseClicked="#onImagenPrincipalClick"
+                               onMouseMoved="#onImagenPrincipalHover"
+                               onMouseExited="#onImagenPrincipalExit"/>
+                    <ImageView fx:id="contornoPais" preserveRatio="true" mouseTransparent="true">
+                        <effect>
+                            <Glow level="0.75"/>
+                        </effect>
+                    </ImageView>
                 </Pane>
             </ScrollPane>
 
