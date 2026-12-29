@@ -13,24 +13,23 @@
         <VBox spacing="10" alignment="TOP_CENTER" styleClass="panel-objetivo">
 
             <!-- Titulo -->
-            <Label text="Seleccionar objetivo" styleClass="titulo"/>
+            <Label fx:id="tituloObjetivos" text="Seleccionar objetivo" styleClass="titulo"/>
 
-            <!-- Lista con scroll -->
-            <ScrollPane prefHeight="200" prefWidth="300" fitToWidth="true">
-                <VBox fx:id="listaObjetivos" spacing="5" styleClass="lista-scroll">
-                    <HBox spacing="10" alignment="CENTER_LEFT">
-                        <ImageView fitWidth="30" fitHeight="30"/>
-                        <Label text="Objetivo 1" styleClass="texto-dato"/>
-                    </HBox>
-                    <HBox spacing="10" alignment="CENTER_LEFT">
-                        <ImageView fitWidth="30" fitHeight="30"/>
-                        <Label text="Objetivo 2" styleClass="texto-dato"/>
-                    </HBox>
-                </VBox>
+            <!-- Mensaje informativo opcional (p. ej. indicacion de seleccion) -->
+            <Label fx:id="lblMensajeObjetivos" text="" wrapText="true" prefWidth="380" maxWidth="380"
+                   styleClass="mensaje-objetivo" visible="false" managed="false"/>
+
+            <!-- Lista con scroll: su altura se ajusta al numero de filas en el controlador -->
+            <ScrollPane fx:id="scrollObjetivos" prefWidth="380" fitToWidth="true"
+                        hbarPolicy="NEVER" styleClass="scroll-pane">
+                <VBox fx:id="listaObjetivos" spacing="5" styleClass="lista-scroll"/>
             </ScrollPane>
 
-            <!-- Boton inferior -->
-            <Button fx:id="botonCancelar" text="Mejor lo pienso" styleClass="boton-cancelar"/>
+            <!-- Botones inferiores -->
+            <HBox spacing="20" alignment="CENTER">
+                <Button fx:id="botonAceptarObjetivos" text="Aceptar" styleClass="boton-accion"/>
+                <Button fx:id="botonCancelar" text="Mejor lo pienso" styleClass="boton-cancelar"/>
+            </HBox>
         </VBox>
     </center>
 </BorderPane>

@@ -15,17 +15,17 @@ public class provinceQueries {
         private int idProvince;
         private String name;
         private int idCountry;
-        private long totalCountryPopulation;
+        private long population;
         private int totalCountryIngresos;
         private Map<String, Integer> resources;
 
         public ProvinceData(int idProvince, String name, int idCountry,
-                            long totalCountryPopulation, int totalCountryIngresos,
+                            long population, int totalCountryIngresos,
                             Map<String, Integer> resources) {
             this.idProvince = idProvince;
             this.name = name;
             this.idCountry = idCountry;
-            this.totalCountryPopulation = totalCountryPopulation;
+            this.population = population;
             this.totalCountryIngresos = totalCountryIngresos;
             this.resources = resources;
         }
@@ -33,7 +33,7 @@ public class provinceQueries {
         public int getIdProvince() { return idProvince; }
         public String getName() { return name; }
         public int getIdCountry() { return idCountry; }
-        public long getTotalCountryPopulation() { return totalCountryPopulation; }
+        public long getPopulation() { return population; }
         public int getTotalCountryIngresos() { return totalCountryIngresos; }
         public Map<String, Integer> getResources() { return resources; }
     }
@@ -56,7 +56,7 @@ public class provinceQueries {
                 p.id_province,
                 p.name,
                 p.id_country,
-                (SELECT COALESCE(SUM(population), 0) FROM Provinces WHERE id_country = p.id_country) AS totalPopulation,
+                COALESCE(p.population, 0) AS population,
                 (SELECT COALESCE(SUM(pr2.production), 0)
                  FROM ProvinceResources pr2
                  JOIN Provinces p2 ON pr2.id_province = p2.id_province
@@ -74,10 +74,10 @@ public class provinceQueries {
                 int idProvince = rs.getInt("id_province");
                 String name = rs.getString("name");
                 int idCountry = rs.getInt("id_country");
-                long totalPopulation = rs.getLong("totalPopulation");
+                long population = rs.getLong("population");
                 int totalIngresos = rs.getInt("totalIngresos");
                 Map<String, Integer> resources = getProvinceResources(idProvince);
-                return new ProvinceData(idProvince, name, idCountry, totalPopulation, totalIngresos, resources);
+                return new ProvinceData(idProvince, name, idCountry, population, totalIngresos, resources);
             }
         } catch (SQLException e) {
             e.printStackTrace();
