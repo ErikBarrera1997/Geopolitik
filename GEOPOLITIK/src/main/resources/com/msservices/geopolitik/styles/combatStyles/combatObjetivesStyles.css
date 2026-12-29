@@ -81,3 +81,61 @@
 .boton-cancelar:pressed {
     -fx-background-color: linear-gradient(to bottom, #a8842a, #987420);
 }
+
+.boton-accion {
+    -fx-background-color: linear-gradient(to bottom, #4e7a3a, #3a5a2a);
+    -fx-text-fill: #f0ead0;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8 24;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 1, 1);
+}
+.boton-accion:hover {
+    -fx-background-color: linear-gradient(to bottom, #5e8a4a, #4a6a3a);
+}
+.boton-accion:pressed {
+    -fx-background-color: linear-gradient(to bottom, #3a5a2a, #2e4e22);
+}
+.boton-accion:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}
+
+.mensaje-objetivo {
+    -fx-text-fill: #f0ead0;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-background-color: #5a3a2a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 8 10;
+}
+
+.fila-objetivo {
+    -fx-background-color: #c4b06a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 6 8;
+}
+.fila-objetivo .label {
+    -fx-text-fill: #1a3a1a;
+    -fx-font-size: 13px;
+}
+.fila-objetivo:disabled {
+    -fx-opacity: 0.55;
+}
+
+.fila-seleccionada {
+    -fx-border-color: #8b2020;
+    -fx-border-width: 2;
+}

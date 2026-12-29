@@ -148,7 +148,7 @@ public class countryQueries {
         String sql = """
             SELECT
                 c.government,
-                SUM(p.population) AS totalPopulation,
+                (SELECT COALESCE(SUM(population), 0) FROM Provinces WHERE id_country = c.id_country) AS totalPopulation,
                 (SELECT pr2.name FROM Provinces pr2 WHERE pr2.id_country = c.id_country AND pr2.is_capital = 1 LIMIT 1) AS capitalName,
                 COALESCE(SUM(CASE WHEN r.name = 'Dinero' THEN pr.production ELSE 0 END), 0) AS totalIngresos
             FROM Countries c

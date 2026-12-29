@@ -3,8 +3,6 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
-<?import javafx.geometry.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.msservices.geopolitik.controllers.combat.AttackController"
@@ -21,20 +19,67 @@
             </HBox>
 
             <!-- Descripcion -->
-            <Label fx:id="descripcion" text="" wrapText="true" prefWidth="560" maxWidth="560" styleClass="descripcion"/>
+            <Label fx:id="descripcion" text="" wrapText="true" prefWidth="700" maxWidth="700" styleClass="descripcion"/>
 
-            <!-- Listas lado a lado -->
-            <HBox spacing="20" alignment="CENTER">
-                <ListView fx:id="listaOpciones" prefHeight="210" prefWidth="280" styleClass="lista-seleccion"/>
-                <ListView fx:id="listaResultados" prefHeight="210" prefWidth="280" styleClass="lista-seleccion"/>
-            </HBox>
+            <HBox spacing="20" alignment="TOP_CENTER">
 
-            <!-- Objetivos fijados (tercera lista) -->
-            <Label text="Objetivos fijados" styleClass="subtitulo"/>
-            <HBox spacing="10" alignment="CENTER">
-                <ListView fx:id="listaObjetivosFijados" prefHeight="40" prefWidth="530" styleClass="lista-seleccion"/>
-                <Rectangle fx:id="botonEliminar" width="36" height="36" pickOnBounds="true"
-                           styleClass="boton-rojo" onMouseClicked="#borrarObjetivos"/>
+                <!-- Columna izquierda: mapa del pais objetivo y objetivos -->
+                <VBox spacing="6" alignment="TOP_CENTER" prefWidth="380">
+
+                    <!-- Mapa ajustado casi al tamano exacto del mapa dibujado (se calcula en el controlador) -->
+                    <HBox alignment="CENTER">
+                        <Pane fx:id="mapaProvincias" prefWidth="204" prefHeight="264" styleClass="panel-mapa">
+                            <ImageView fx:id="imagenProvincias" fitWidth="200" fitHeight="260" preserveRatio="true"
+                                       onMouseClicked="#onMapaProvinciasClick" onMouseMoved="#onMapaProvinciasMoved"
+                                       onMouseExited="#onMapaProvinciasExited"/>
+                            <ImageView fx:id="resaltadoSeleccion" fitWidth="200" fitHeight="260" preserveRatio="true"
+                                       mouseTransparent="true"/>
+                            <ImageView fx:id="resaltadoHover" fitWidth="200" fitHeight="260" preserveRatio="true"
+                                       mouseTransparent="true"/>
+                            <Label fx:id="lblProvinciaMapa" styleClass="etiqueta-mapa" visible="false" mouseTransparent="true"/>
+                        </Pane>
+                    </HBox>
+
+                    <!-- Lista de objetivos (VBox: solo filas reales, sin celdas vacias) -->
+                    <Label text="Objetivos" styleClass="subtitulo"/>
+                    <ScrollPane prefHeight="160" prefWidth="380" fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane">
+                        <VBox fx:id="listaOpciones" spacing="4" styleClass="lista-scroll"/>
+                    </ScrollPane>
+
+                    <!-- Provincias objetivo fijadas -->
+                    <Label text="Objetivos fijados" styleClass="subtitulo"/>
+                    <HBox spacing="10" alignment="CENTER">
+                        <ScrollPane prefHeight="130" prefWidth="334" fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane">
+                            <VBox fx:id="listaObjetivosFijados" spacing="4" styleClass="lista-scroll"/>
+                        </ScrollPane>
+                        <javafx.scene.shape.Rectangle fx:id="botonEliminar" width="36" height="36" pickOnBounds="true"
+                                                      styleClass="boton-rojo" onMouseClicked="#borrarObjetivos"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Columna derecha: fuerzas disponibles y arma de la accion -->
+                <VBox spacing="8" alignment="CENTER_LEFT" prefWidth="300">
+
+                    <Label text="Fuerzas disponibles" styleClass="subtitulo"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Arma:" styleClass="subtitulo"/>
+                        <Label fx:id="lblArmaAccion" text="-" styleClass="texto-resaltado" wrapText="true"/>
+                    </HBox>
+
+                    <ScrollPane prefHeight="330" prefWidth="300" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" styleClass="scroll-pane">
+                        <VBox fx:id="listaProvinciasPropias" spacing="5" styleClass="lista-scroll"/>
+                    </ScrollPane>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Total de armas:" styleClass="subtitulo"/>
+                        <Label fx:id="totalArmas" text="0" styleClass="texto-resaltado"/>
+                    </HBox>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="A atacar" styleClass="subtitulo"/>
+                        <Label fx:id="toAttack" text="0" styleClass="texto-to-attack"/>
+                    </HBox>
+                </VBox>
             </HBox>
 
             <!-- Botones -->

@@ -49,7 +49,7 @@ public class ProvinceViewControllers implements interaction {
         currentCountryId = data.getIdCountry();
         currentCountryName = countryName;
         lblNombreProvincia.setText(data.getName());
-        valorPoblacion.setText(String.valueOf(data.getTotalCountryPopulation()));
+        valorPoblacion.setText(String.valueOf(data.getPopulation()));
         valorPIB.setText(String.valueOf(data.getTotalCountryIngresos()));
         valorSoberania.setText(countryName);
         populateResources(data.getResources());

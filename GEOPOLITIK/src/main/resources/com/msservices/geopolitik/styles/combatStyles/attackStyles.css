@@ -50,34 +50,7 @@
     -fx-text-fill: #1a3a1a;
 }
 
-/* ListView de objetivos */
-.lista-seleccion {
-    -fx-background-color: #d9c97a;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-    -fx-padding: 5;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
-}
-.lista-seleccion .list-cell {
-    -fx-background-color: #c4b06a;
-    -fx-text-fill: #1a3a1a;
-    -fx-font-family: "Georgia";
-    -fx-font-size: 13px;
-    -fx-padding: 4 6;
-    -fx-border-color: #1a3a1a;
-    -fx-border-width: 1;
-    -fx-border-radius: 3;
-    -fx-background-radius: 3;
-}
-.lista-seleccion .list-cell:hover {
-    -fx-background-color: #b8a45e;
-}
-.lista-seleccion .list-cell:selected {
-    -fx-background-color: #a8944e;
-    -fx-text-fill: #1a3a1a;
-}
+/* Filas dentro de VBox (sin ListView para evitar celdas vacias de relleno) */
 
 .boton-accion {
     -fx-background-color: linear-gradient(to bottom, #c49a3a, #a8842a);
@@ -95,6 +68,10 @@
 .boton-accion:hover {
     -fx-background-color: linear-gradient(to bottom, #d4aa4a, #b8943a);
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 1, 1);
+}
+.boton-accion:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
 }
 .boton-accion:pressed {
     -fx-background-color: linear-gradient(to bottom, #a8842a, #987420);
@@ -165,7 +142,12 @@
 }
 
 .fila-seleccion {
-    -fx-padding: 2;
+    -fx-background-color: #c4b06a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 4 6;
 }
 
 .boton-rojo {
@@ -179,4 +161,97 @@
 }
 .boton-rojo:hover {
     -fx-fill: linear-gradient(to bottom, #c4604a, #9a3a2a);
+}
+
+/* ---- Mapa de provincias (mismo estilo que countryView/provinceView) ---- */
+.panel-mapa {
+    -fx-background-color: #d9c97a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 1, 1);
+}
+
+.etiqueta-mapa {
+    -fx-background-color: #d9c97a;
+    -fx-text-fill: #1a3a1a;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 4, 0, 1, 1);
+}
+.etiqueta-mapa.sin-datos {
+    -fx-text-fill: #6a4a2a;
+    -fx-font-style: italic;
+}
+
+.etiqueta-sin-mapa {
+    -fx-text-fill: #1a3a1a;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* ---- Listas verticales y filas propias ---- */
+.scroll-pane {
+    -fx-background: #d9c97a;
+    -fx-background-color: #d9c97a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 3, 0, 1, 1);
+}
+.scroll-pane .viewport {
+    -fx-background-color: #d9c97a;
+}
+
+.lista-scroll {
+    -fx-background-color: transparent;
+    -fx-padding: 5;
+}
+.lista-scroll .label {
+    -fx-text-fill: #1a3a1a;
+    -fx-font-size: 13px;
+}
+
+.fila-accion {
+    -fx-background-color: #c4b06a;
+    -fx-border-color: #1a3a1a;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 4 6;
+    -fx-cursor: hand;
+}
+.fila-accion:hover {
+    -fx-background-color: #b8a45e;
+}
+.fila-accion.fila-seleccionada {
+    -fx-background-color: #a8944e;
+    -fx-border-color: #c49a3a;
+    -fx-border-width: 2;
+}
+.fila-accion.fila-seleccionada .label {
+    -fx-font-weight: bold;
+}
+.fila-sin-arma {
+    -fx-opacity: 0.6;
+    -fx-cursor: default;
+}
+
+.texto-resaltado {
+    -fx-text-fill: #d9c97a;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.texto-to-attack {
+    -fx-text-fill: #f0c040;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
 }
